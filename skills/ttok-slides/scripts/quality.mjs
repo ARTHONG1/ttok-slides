@@ -11,11 +11,13 @@ export function review(d, { lesson = false } = {}) {
   const wordCount = (s) => Array.from(s.replaceAll("**", "")).length;
   requireLesson(d.duration, "Set duration and per-slide minutes for a timed lesson");
   requireLesson(
-    d.slides.some((s) => ["lab", "sequence", "quiz"].includes(s.type)),
+    d.slides.some((s) => ["lab", "sequence", "quiz", "scene"].includes(s.type)),
     "Include an activity where learners respond",
   );
   requireLesson(
-    d.slides.some((s) => ["chart", "lab", "sequence"].includes(s.type) || s.image || s.svg || s.phases),
+    d.slides.some(
+      (s) => ["chart", "lab", "sequence", "scene"].includes(s.type) || s.image || s.svg || s.phases,
+    ),
     "Show the concept with a visual or model",
   );
   d.slides.forEach((s, i) => {
@@ -39,6 +41,7 @@ export function review(d, { lesson = false } = {}) {
       s.value,
       s.caption,
       s.explain,
+      s.fallback,
     ].filter((v) => typeof v === "string");
     if (
       visible.some((x) => /\b(?:TODO|TBD|Lorem ipsum)\b|제목을 입력|내용을 입력|예시 텍스트/i.test(x))
@@ -50,7 +53,15 @@ export function review(d, { lesson = false } = {}) {
       )
     )
       errors.push(at + "unpaired emphasis marks");
-    const wide = ["points", "focus", "lab", "timeline", "compare"].includes(s.type);
+    if (
+      ["scene", "lab"].includes(s.type) &&
+      /<(?:button|input|select)\b/i.test(s.html) &&
+      !s.checks?.length
+    )
+      warn(
+        "Interactive controls need a rehearsal. Add checks for starting, changed, boundary and reset states.",
+      );
+    const wide = ["points", "focus", "lab", "timeline", "compare", "scene"].includes(s.type);
     const ko = d.lang === "ko";
     if (wordCount(s.title) > (ko ? (wide ? 40 : 28) : wide ? 80 : 53) || s.title.split("\n").length > 3)
       warn("check title wrap at projector size");
@@ -66,14 +77,19 @@ export function review(d, { lesson = false } = {}) {
       !/(?:<button|<select|<input|<canvas|<details|pointerdown|onclick|addEventListener)/i.test(s.html)
     )
       warn("lab has no obvious input. Check the interaction");
-    if (i >= 2 && [i - 2, i - 1].every((j) => d.slides[j].type === s.type))
+    if (s.type !== "scene" && i >= 2 && [i - 2, i - 1].every((j) => d.slides[j].type === s.type))
       warn("three similar layouts in a row");
     if (s.type === "chart" && s.unit === "%" && !s.max && Math.max(...s.items.map((v) => v[1])) < 100)
       warn("set max to 100 for a part-of-whole percentage scale");
   });
   if ((count("chart") || count("metric")) && !d.sources?.length)
     warnings.push("Credit data or identify illustrative values");
-  if (!lesson && d.slides.length >= 4 && new Set(d.slides.map((s) => s.type)).size < 3)
+  if (
+    !lesson &&
+    !count("scene") &&
+    d.slides.length >= 4 &&
+    new Set(d.slides.map((s) => s.type)).size < 3
+  )
     warnings.push(
       "Review layout variety. Choose a presentation-specific visual instead of repeating an outline.",
     );
@@ -86,6 +102,8 @@ export function review(d, { lesson = false } = {}) {
     minutes: d.duration,
     quizzes: count("quiz"),
     labs: count("lab"),
+    scenes: count("scene"),
+    plannedChecks: d.slides.reduce((t, s) => t + (s.checks?.length || 0), 0),
     speakerNotes: d.slides.filter((s) => s.notes?.trim()).length,
     ...(lesson ? { teacherNotes: notes.size } : {}),
   };

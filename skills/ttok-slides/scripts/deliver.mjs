@@ -45,8 +45,9 @@ export async function deliver(
   }
   if (browser) {
     const { audit } = await import("./screen.mjs");
-    await audit(join(dir, privateName));
-    await audit(join(dir, sharedName));
+    const first = await audit(join(dir, privateName), { source: d });
+    const second = await audit(join(dir, sharedName), { source: d });
+    receipt.passedChecks = first.checks + second.checks;
     receipt.browser = "passed";
     json("delivery.json", receipt);
   }

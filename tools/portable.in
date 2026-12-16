@@ -33,8 +33,8 @@ input{box-sizing:border-box;width:100%;background:#051020;color:#fff;padding:10p
 <section>
 <label for="source">발표 원고 JSON · Presentation JSON</label>
 <textarea id="source" spellcheck="false" placeholder='{"title":"발표 제목","slides":[{"type":"focus","title":"첫 문장"}]}'></textarea>
-<div class="line"><button id="create">HTML 만들기</button><button id="sample">예시 넣기</button></div>
-<small>원고에는 이미지와 모형을 직접 포함하세요. 파일 경로 대신 svg 또는 html 필드를 사용합니다.</small>
+<div class="line"><button id="create">HTML 만들기</button><button id="sample">예시 넣기</button><button id="interactive">시뮬레이션 예시</button></div>
+<small>원고에는 이미지와 모형을 직접 포함하세요. 파일 경로 대신 svg 또는 html 필드를 사용합니다. 자유 장면은 scene, 대체 설명은 fallback, 동작 검사는 checks에 담으세요.</small>
 <p id="result" role="status" aria-live="polite"></p>
 </section>
 <section><label>공유용 미리보기</label>
@@ -67,7 +67,9 @@ const resize=()=>frame.style.transform="scale("+find("window").clientWidth/1280+
 new ResizeObserver(resize).observe(find("window"));
 __HANDOFF__
 find("publish").open=location.hash==="#auto";
+let generation=0;
 function clearFiles(){
+ generation++;
  current=null; clearReceipt();find("proof").value="";
  for(const id of ["speaker","audience","upload"]){
   const a=find(id);if(a.href)URL.revokeObjectURL(a.href);a.removeAttribute("href")
@@ -75,14 +77,20 @@ function clearFiles(){
  frame.remove();frame.removeAttribute("srcdoc");output.hidden=true;find("empty").hidden=false;find("result").textContent=""
 }
 source.oninput=clearFiles;
-find("create").onclick=()=>{
+find("create").onclick=async()=>{
  clearFiles();
+ const ticket=generation;
  try{
   const d=JSON.parse(source.value.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,""));
   d.theme??="midnight";d.lang??="ko";
   validate(d);
   const report=review(d);
   if(report.errors.length)throw Error(report.errors.join("\n"));
+  let count=0;
+  if(d.slides.some(s=>s.type==="scene"||s.checks?.length)){
+   count=await rehearsal(d, msg=>find("result").textContent=msg, ()=>ticket===generation);
+   if(ticket!==generation)return;
+  }
   const p=formatDeck(player,d),a=formatDeck(player,d,{publicCopy:true});
   current={deck:d,presenter:p,audience:a,data:JSON.parse(a.split('id="deck">')[1].split("<"+"/script>")[0])};
   setFile("speaker",p);setFile("audience",a);
@@ -99,8 +107,11 @@ find("create").onclick=()=>{
   find("previous").onclick=()=>{if(index>0){index--;present()}};
   find("next").onclick=()=>{if(index+1<report.slides){index++;present()}};
   present();
-  find("result").textContent=report.slides+"장 · 발표자용과 공유용 HTML이 준비됐습니다."+(report.warnings.length?"\n"+report.warnings.join("\n"):"")
- }catch(e){clearFiles();find("result").textContent="원고 확인 · "+e.message}
+  find("result").textContent=report.slides+"장 · 발표자용과 공유용 HTML이 준비됐습니다."+(count?" · 동작 검사 "+count+"건 통과":"")+(report.warnings.length?"\n"+report.warnings.join("\n"):"")
+ }catch(e){if(ticket!==generation)return;clearFiles();find("result").textContent="원고 확인 · "+e.message}
+};
+find("interactive").onclick=()=>{
+ clearFiles();source.value=JSON.stringify(__CAFE__,null,2)
 };
 find("sample").onclick=()=>{
  clearFiles();source.value=JSON.stringify({title:"작은 전시를 여는 두 가지 방법",theme:"paper",brand:"전시 기획안",slides:[

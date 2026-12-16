@@ -250,3 +250,41 @@ test("a blocked upload never sends a false success packet", async (t) => {
   assert.ok(existsSync(join(dir, "audience.html")));
   assert.ok(!existsSync(join(dir, "send.json")) && !existsSync(join(dir, "qr.png")));
 });
+
+test("scene source contains checks while exports omit author metadata and protect speaker notes", () => {
+  const deck = prepare("skills/ttok-slides/assets/examples/cafe.json");
+  const s = deck.slides[1];
+  assert.deepEqual(review(deck).errors, []);
+  assert.equal(s.checks.length, 4);
+  for (const publicCopy of [true, false]) {
+    const out = payload(render(deck, { publicCopy })).slides[1];
+    assert.equal(out.fallback, s.fallback);
+    assert.equal("notes" in out, !publicCopy);
+    assert.equal("checks" in out, false);
+    assert.ok(out.html.includes("staff2"));
+  }
+  assert.equal(s.checks.length, 4);
+  for (const fields of [
+    { fallback: "" },
+    { html: "<script src='//example.org/script'></script>" },
+    { checks: [{ click: "btn", set: "slider", value: "3", read: "out", expect: "ok" }] },
+    { checks: [{ read: "#out", expect: "ok" }] },
+    { checks: [{ read: "out", expect: "ok", script: "no" }] },
+  ]) {
+    const copy = structuredClone(deck);
+    Object.assign(copy.slides[1], fields);
+    assert.throws(() => validate(copy));
+  }
+});
+test("published examples and quickstart JSON validate against the shared authoring model", () => {
+  for (const doc of ["docs/start.md", "skills/ttok-slides/references/authoring.md"]) {
+    for (const [, sample] of read(doc).matchAll(/```json\s*([\s\S]*?)```/g)) {
+      const value = JSON.parse(sample);
+      const d = value.slides
+        ? value
+        : { lang: "ko", theme: "clear", title: "Example", slides: [value] };
+      validate(d);
+      assert.deepEqual(review(d).errors, []);
+    }
+  }
+});

@@ -7,7 +7,8 @@ const fields = {
   focus: [],
   points: ["items", "phases"],
   chart: ["items", "unit", "max"],
-  lab: ["html"],
+  lab: ["html", "checks"],
+  scene: ["html", "fallback", "checks", "svg", "alt"],
   quiz: ["options", "answer", "explain"],
   sequence: ["items"],
   compare: ["columns", "rows"],
@@ -154,8 +155,34 @@ export function validate(d) {
           "one phase angle per item",
         );
     }
-    if (s.type === "lab")
-      must(goodLab(s.html), "use self-contained lab HTML without external dependencies");
+    if (s.type === "scene" || s.type === "lab") {
+      must(goodLab(s.html), "use self-contained HTML without external dependencies");
+      if (s.type === "scene") {
+        must(text(s.fallback), "give the audience a meaningful fallback");
+        must(!s.alt || s.svg, "use alt with a fallback svg");
+      }
+      if (s.checks !== undefined) {
+        must(
+          Array.isArray(s.checks) && s.checks.length > 0 && s.checks.length <= 64,
+          "checks must have 1–64 steps",
+        );
+        const id = (v) => text(v) && /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(v);
+        for (const step of s.checks) {
+          must(step && typeof step === "object" && !Array.isArray(step), "invalid check");
+          exactKeys(step, ["click", "set", "value", "read", "expect"], where + " check");
+          must(id(step.read) && text(step.expect), "checks require read ID and expected text");
+          must(
+            !("click" in step) || (id(step.click) && !("set" in step)),
+            "click must be one element ID",
+          );
+          must(
+            "set" in step === "value" in step &&
+              (!("set" in step) || (id(step.set) && typeof step.value === "string")),
+            "set needs input ID and string value",
+          );
+        }
+      }
+    }
   });
   if (d.duration !== undefined) {
     const total = d.slides.reduce((sum, s) => sum + (s.minutes || 0), 0);
@@ -168,6 +195,7 @@ export function validate(d) {
 export function formatDeck(template, source, { publicCopy = false, sharing } = {}) {
   const d = structuredClone(source);
   validate(d);
+  for (const slide of d.slides) delete slide.checks;
   if (publicCopy) {
     for (const s of d.slides) delete s.notes;
   } else if (sharing) d.sharing = sharing;
@@ -182,7 +210,10 @@ export { check, text, goodLab };
 // An extra check for common identifiers, never a substitute for reviewing slides and artwork.
 export function checkPublic(d) {
   const copy = structuredClone(d);
-  for (const slide of copy.slides) delete slide.notes;
+  for (const slide of copy.slides) {
+    delete slide.notes;
+    delete slide.checks;
+  }
   const content = JSON.stringify(copy);
   check(
     !/(?:대외비|공개\s*금지|비공개\s*(?:문서|자료)|외부\s*(?:공유|배포)\s*금지|사내\s*(?:전용|한정)|strictly confidential|internal use only|do not (?:publish|distribute))/i.test(

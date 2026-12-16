@@ -9,6 +9,10 @@ Give Pickle, Meta Muse or another AI agent a topic. The skill guides the agent t
 | [![A five-minute proposal](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![A short story about a city](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
 | Six slides. [Change preparation time](https://arthong1.github.io/ttok-slides/meeting.html#4) and see how much time the team saves. | Five slides. [Play three synthesized sounds](https://arthong1.github.io/ttok-slides/city.html#3) and picture the places they suggest. |
 
+## One café, three talks
+
+Version 3 plans the story around the audience before selecting a layout. Try a [staffing decision](https://arthong1.github.io/ttok-slides/cafe.html#2), a [live experiment with arrival patterns](https://arthong1.github.io/ttok-slides/rush.html) or [fiction with original SVG artwork](https://arthong1.github.io/ttok-slides/writing.html). You can also [compare three compositions of the same idea](https://arthong1.github.io/ttok-slides/styles.html).
+
 ## Start with one message
 
 Copy the text below to your agent. Change the topic and attach any material you want to include. The example enables automatic public sharing for this conversation. Replace that permission with “Keep this offline” for private presentations.
@@ -47,6 +51,10 @@ One note-free file goes to [here.now](https://here.now/docs) or, in a browser-on
 - [AI agents and vibe coding](https://arthong1.github.io/ai-agent-vibecoding/) is the original 40-slide workshop created by the author that inspired this project. [Try the whale demo](https://arthong1.github.io/ai-agent-vibecoding/#30).
 - [Moon phases](https://arthong1.github.io/ttok-slides/moon.html#5) and [comparing fractions](https://arthong1.github.io/ttok-slides/fractions.html#3) are interactive lessons created with the skill.
 
+## Design credits
+
+The workflow combines preview techniques from [Frontend Slides](https://github.com/zarazhangrui/frontend-slides), subject-specific direction from [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), diagram selection from [Visual Explainer](https://github.com/nicobailon/visual-explainer), live controls from [Anthropic Playground](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/playground/skills/playground/SKILL.md) and visual review from [Impeccable](https://github.com/pbakaus/impeccable). These ideas were implemented independently. No third-party skill installation is necessary. See [pinned sources and implementation notes](skills/ttok-slides/CREDITS.md).
+
 ## Agent setup
 
 Install with a compatible [Agent Skills](https://agentskills.io/) client or load the [skill folder](skills/ttok-slides).
@@ -62,11 +70,13 @@ Node.js 20+ can build, publish and generate QR codes without additional packages
 ```sh
 git clone https://github.com/ARTHONG1/ttok-slides.git
 cd ttok-slides/skills/ttok-slides
-node scripts/draft.mjs assets/examples/meeting.json preview.html
+node scripts/draft.mjs assets/examples/opening-1.json preview.html assets/examples/opening-2.json assets/examples/opening-3.json
 node scripts/deliver.mjs assets/examples/meeting.json pack
 ```
 
 Review pack/delivery.json. For authorized automatic publishing run `node scripts/auto.mjs assets/examples/meeting.json final`. Check final/send.json for the verified message and attachments. The verified pack includes link.txt, qr.png and qr.svg. For development, run `npm test` at the repo root. Browser tests require `npm ci`, Chrome and `npm run test:browser`.
+
+**Version 3** adds a full-stage scene with a static summary. Include source-only checks for interactive outcomes. The converter runs them automatically. With Node, use --browser and local Playwright with Chromium. See [model checks](skills/ttok-slides/references/simulation.md).
 
 **Version 2** defaults to presenter.html and audience.html. Use `--lesson` for a timed interactive class with extra checks and the previous teacher.html and student.html filenames.
 

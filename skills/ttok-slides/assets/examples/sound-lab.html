@@ -7,9 +7,9 @@ button[aria-pressed=true]{color:#2c123a;background:#ffa4c5}canvas{width:100%;fle
 output{word-break:keep-all}small{opacity:.8}
 @media(max-width:500px){button{padding:.34em .72em}}
 </style>
-<nav><button>버스</button><button>구두</button><button>풍경</button><button>멈춤</button></nav>
+<nav><button>버스</button><button>구두</button><button>풍경</button><button id="mute">멈춤</button></nav>
 <canvas aria-label="엔진의 낮은 진동, 구두의 두 박자, 종소리의 긴 여운을 나타낸 그림"></canvas>
-<output aria-live="polite">언덕 너머로 멀어지는 낮은 울림</output>
+<output id="caption" aria-live="polite">언덕 너머로 멀어지는 낮은 울림</output>
 <small>장면을 표현한 소리 그림 · 실제 녹음 아님</small>
 <script>
 const b=[...document.querySelectorAll('button')],canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),desc=document.querySelector('output');

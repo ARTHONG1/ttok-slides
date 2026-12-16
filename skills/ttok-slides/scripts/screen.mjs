@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
+import { runChecks } from "./rehearse.mjs";
 export async function openBrowser() {
   const req = createRequire(import.meta.url);
   const local = createRequire(process.cwd() + "/package.json");
@@ -32,6 +33,7 @@ export async function audit(
   file,
   {
     screens,
+    source,
     viewports = [
       [1280, 720],
       [390, 844],
@@ -40,7 +42,8 @@ export async function audit(
 ) {
   const browser = await openBrowser(),
     issues = [];
-  let current = "load";
+  let current = "load",
+    checks = 0;
   try {
     const p = await browser.newPage({ reducedMotion: "reduce" });
     p.setDefaultTimeout(6000);
@@ -54,6 +57,14 @@ export async function audit(
     });
     await p.goto(pathToFileURL(file).href);
     const d = await p.locator("#deck").evaluate((e) => JSON.parse(e.textContent));
+    if (source) {
+      const reviewed = structuredClone(source);
+      for (const slide of reviewed.slides) delete slide.checks;
+      if (!d.slides.some((s) => "notes" in s)) for (const slide of reviewed.slides) delete slide.notes;
+      const actual = structuredClone(d);
+      delete actual.sharing;
+      assert.deepEqual(actual, reviewed, "Rehearsal source differs from this deck");
+    }
     const inspect = async (frame, suffix) => {
       const size = await frame.evaluate(() => [
         document.documentElement.scrollWidth - innerWidth,
@@ -67,19 +78,45 @@ export async function audit(
       for (const [j, s] of d.slides.entries()) {
         current = width + "px slide " + (j + 1);
         await p.evaluate((n) => jump(n), j);
-        await p.locator("h1").waitFor();
+        await p.locator("h1").first().waitFor({ state: "attached" });
         assert.equal(await p.locator("#notesBtn").isVisible(), !!s.notes, current + " note visibility");
         if (s.image || s.svg) await p.locator("img.art").evaluate((el) => el.decode());
-        if (s.type === "lab") {
+        if (["lab", "scene"].includes(s.type)) {
           const f = await p.locator("iframe").elementHandle();
           const frame = await f.contentFrame();
           await frame.waitForFunction(
             () => document.readyState === "complete" && !!document.body?.children.length,
           );
-          await inspect(frame, "lab");
+          if (s.type === "scene") await p.locator("#stage iframe").waitFor({ state: "visible" });
+          await inspect(frame, s.type);
+          const steps = source?.slides[j].checks;
+          if (screens)
+            await p.screenshot({
+              path: screens + "/" + width + "-" + (j + 1) + ".png",
+              fullPage: true,
+            });
+          if (steps?.length) {
+            try {
+              checks += await frame.evaluate(runChecks, steps);
+            } catch (e) {
+              throw Error(current + " " + e.message);
+            }
+          }
+          if (s.type === "scene") {
+            await p.click("#recap");
+            assert.equal(await p.locator("#summaryText").innerText(), s.fallback);
+            assert.equal(await p.locator("#stage iframe").count(), 0);
+            await inspect(p, "fallback");
+            await p.click("#recap");
+            await p.locator("#stage iframe").waitFor({ state: "visible" });
+            if (steps?.[0] && !steps[0].click && !steps[0].set)
+              await (
+                await (await p.locator("#stage iframe").elementHandle()).contentFrame()
+              ).evaluate(runChecks, [steps[0]]);
+          }
         }
         await inspect(p, "default");
-        if (screens)
+        if (screens && !["lab", "scene"].includes(s.type))
           await p.screenshot({ path: screens + "/" + width + "-" + (j + 1) + ".png", fullPage: true });
         if (s.type === "quiz") {
           const buttons = p.locator(".opt");
@@ -114,7 +151,7 @@ export async function audit(
       }
     }
     if (issues.length) throw Error([...new Set(issues)].join("\n"));
-    return { pages: d.slides.length, viewports };
+    return { pages: d.slides.length, viewports, checks };
   } finally {
     await browser.close();
   }

@@ -4,9 +4,9 @@ Apply [the Korean guide](https://arthong1.github.io/ttok-slides/start.md) in thi
 
 ## Browser and download tools
 
-1. Write the entire presentation following [authoring](authoring.md). Use inline svg plus alt for custom illustrations and html for self-contained demonstrations. Local file paths cannot be read by the converter. Do not paste any unreviewed executable content.
-2. Open [the converter](https://arthong1.github.io/ttok-slides/make.html#auto) or the downloaded make.html. Fill the textarea #source with the JSON string. Click #create. Read #result and fix errors in the source. The conversion runs in the page.
-3. Use #next and #previous to check slides. Save the downloads from #speaker and #audience. Open the actual downloads and check navigation and notes. For design choices, generate short samples with the same message before producing full copies. Retain the chosen source for edits.
+1. Write the entire presentation following [authoring](authoring.md). Use inline svg plus alt for custom illustrations and html for self-contained demonstrations. A full custom scene needs a plain text fallback. Include source checks for model outputs. Local file paths cannot be read by the converter. Do not paste any unreviewed executable content.
+2. Open [the converter](https://arthong1.github.io/ttok-slides/make.html#auto) or the downloaded make.html. Fill the textarea #source with the JSON string. Click #create. Wait for scene rehearsal at both sizes. A failure or a changed input invalidates the downloads. Read #result and fix errors in the source. The conversion runs in the page.
+3. Use #next and #previous to check slides. Save the downloads from #speaker and #audience. Open the actual downloads and check navigation and notes. For requested design choices, create one private preview with three independently composed versions of the same scene. Keep only the selected direction when producing final copies. Retain the chosen source for edits.
 4. For automatic sharing continue to the publishing procedure below before attaching the final presenter.html and audience.html. For offline mode, attach both files now. Never give a converter address or a temporary blob URL as the presentation.
 
 ## File or web-app tools only

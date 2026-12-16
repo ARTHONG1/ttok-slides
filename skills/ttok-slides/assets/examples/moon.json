@@ -70,7 +70,7 @@
       "label": "05   /   움직이는 모형",
       "title": "달을 움직여 **밝은 부분**을 비교해 봐요.",
       "body": "초승달 → 상현달 → 보름달 순서로 눌러 보세요. 밝은 부분이 절반일 때 달의 위치를 찾아보세요.",
-      "file": "moon-lab.html",
+      "file": "moon-lab.html","checks":[{"read":"portion","expect":"밝은 면 15%"},{"set":"phase","value":"0","read":"portion","expect":"밝은 면 0%"},{"set":"phase","value":"180","read":"portion","expect":"밝은 면 100%"},{"set":"phase","value":"360","read":"portion","expect":"밝은 면 0%"},{"set":"phase","value":"45","read":"portion","expect":"밝은 면 15%"}],
       "notes": "삭에서 시작해 보름달까지 조금씩 움직여 보세요. 지구에서 보이는 밝은 면은 얼마나 달라지나요?\n예상 답변 — 햇빛은 오른쪽에서 계속 오는데 달의 위치가 바뀌니까 보이는 밝은 부분이 넓어져요.\n이 모형은 크기, 거리, 공전 속도, 궤도 기울기를 단순화했습니다. 삭과 보름은 각각 햇빛이 오는 방향과 그 반대 방향입니다. 월식과 일식은 생략했습니다.",
       "minutes": 5
     },

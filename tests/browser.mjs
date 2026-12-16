@@ -1,6 +1,6 @@
 import { audit, openBrowser } from "../skills/ttok-slides/scripts/screen.mjs";
 import { deliver } from "../skills/ttok-slides/scripts/deliver.mjs";
-import { build } from "../skills/ttok-slides/scripts/build.mjs";
+import { build, prepare } from "../skills/ttok-slides/scripts/build.mjs";
 import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -14,11 +14,17 @@ const dir = mkdtempSync(join(tmpdir(), "ttok-ui-"));
 const href = (path, n = 1) => pathToFileURL(resolve(path)).href + "#" + n;
 const skill = "skills/ttok-slides";
 const example = skill + "/assets/examples/moon.json";
-for (const name of ["meeting", "city", "moon", "fractions"]) {
+let totalChecks = 0;
+for (const name of ["meeting", "city", "moon", "fractions", "cafe", "rush", "writing"]) {
   const target = "docs/" + name + ".html";
   assert.equal(build(skill + "/assets/examples/" + name + ".json"), readFileSync(target, "utf8"));
-  console.log(name, await audit(target));
+  const auditResult = await audit(target, {
+    source: prepare(skill + "/assets/examples/" + name + ".json"),
+  });
+  console.log(name, auditResult);
+  totalChecks += auditResult.checks;
 }
+assert.ok(totalChecks >= 54);
 const browser = await openBrowser();
 try {
   const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
@@ -57,6 +63,16 @@ try {
     assert.match(await p.inputValue("#prompt"), /시안 세 개/);
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
   }
+  await p.goto(href("docs/styles.html"));
+  assert.equal(await p.locator("main iframe").count(), 3);
+  await p.locator("section button").nth(1).click();
+  await p.frameLocator("section.large iframe").frameLocator("iframe").locator("#staff2").click();
+  assert.equal(
+    await p.frameLocator("section.large iframe").frameLocator("iframe").locator("#last").innerText(),
+    "0분",
+  );
+  await p.locator("section.large button").click();
+  assert.equal(await p.locator("section.large").count(), 0);
   await p.goto(href("docs/meeting.html", 4));
   const model = p.frameLocator("iframe");
   for (const [minutes, diff] of [
@@ -73,6 +89,20 @@ try {
   await model.locator("button").nth(3).click();
   assert.match(await model.locator("output").innerText(), /멈췄/);
   await p.goto(href("docs/make.html"));
+  await p.click("#interactive");
+  await p.click("#create");
+  await p.getByText(/동작 검사 8건 통과/).waitFor();
+  const trial = JSON.parse(await p.inputValue("#source"));
+  await download("#speaker", join(dir, "auto-scene.html"));
+  assert.equal(
+    readFileSync(join(dir, "auto-scene.html"), "utf8"),
+    readFileSync("docs/cafe.html", "utf8"),
+  );
+  trial.slides[1].checks[1].expect = "wrong";
+  await p.fill("#source", JSON.stringify(trial));
+  await p.click("#create");
+  await p.getByText(/expected wrong/).waitFor();
+  assert.ok(!(await p.isVisible("#speaker")));
   await p.click("#sample");
   await p.click("#create");
   await p.click("#next");
@@ -146,7 +176,10 @@ try {
     [180, 100],
     [270, 50],
   ]) {
-    await f.locator('[data-pos="' + pos + '"]').click();
+    const stop = f.locator('[data-pos="' + pos + '"]');
+    if (pos === 0) await stop.press("Enter");
+    else await stop.click();
+    await f.getByText("밝은 면 " + percent + "%", { exact: true }).waitFor();
     assert.equal(await f.locator("#portion").innerText(), "밝은 면 " + percent + "%");
   }
   await p.goto(href("docs/fractions.html", 3));
@@ -220,9 +253,34 @@ try {
   await p.goto(href(join(kit, "audience.html"), 5));
   assert.equal(await p.locator("#share").isVisible(), false);
   assert.equal(await p.locator("#notesBtn").isVisible(), false);
+  await p.goto(href("docs/cafe.html", 2));
+  const scene = p.frameLocator("#stage iframe");
+  await scene.locator("#staff2").click();
+  assert.equal(await scene.locator("#last").innerText(), "0분");
+  await p.click("#recap");
+  assert.equal(await p.locator("iframe").count(), 0);
+  await p.click("#recap");
+  assert.equal(await scene.locator("#last").innerText(), "11분");
+  await scene.locator("h2").click();
+  await p.keyboard.press("ArrowRight");
+  await p.locator("article.focus").waitFor();
+  await p.click("#prev");
+  await scene.locator("h2").waitFor();
+  await p.locator("#stage iframe").evaluate((el) => {
+    el.srcdoc = "<body><p id='broken'>Broken</p></body>";
+  });
+  await scene.locator("#broken").waitFor();
+  await p.evaluate(() => {
+    const el = document.querySelector("#stage iframe");
+    window.dispatchEvent(
+      new MessageEvent("message", { source: el.contentWindow, data: { ttok: 3, event: "error" } }),
+    );
+  });
+  await p.locator("#summaryText").waitFor();
+  assert.ok((await p.innerText("#summaryText")).includes("11분"));
   assert.deepEqual(errors, []);
   console.log(
-    "Verified general and classroom decks, browser-only builds, four models, offline save, slide sequence, themes, notes, mobile/desktop views, QR readback and expiration.",
+    "Verified scene checks, previews, static recovery, new and legacy decks, browser-only builds, offline save, mobile/desktop views, QR readback and expiration.",
   );
 } finally {
   await browser.close();

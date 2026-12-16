@@ -1,0 +1,32 @@
+<meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;letter-spacing:-.03em;color:white;font:18px/1.55 system-ui,sans-serif;word-break:keep-all}button,input{font:inherit;cursor:pointer}button{color:inherit;background:none;border:none;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #ff8358}h2,p{margin:0}h2{line-height:1.16;letter-spacing:-.05em}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stage{padding:clamp(22px,4vw,55px);background:var(--bg);color:#fff;min-height:417px;position:relative;overflow:hidden;border-radius:0 14px 14px 14px}.stage h2{font-size:clamp(30px,3.75vw,53px);margin-bottom:16px}.stage p{opacity:.9;max-width:35em}.stage small{display:block;opacity:.81;margin-top:16px;font-size:14px}.mono{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.13em}.stage .mono{margin-bottom:24px;display:block;color:var(--accent)}.twocol{display:grid;grid-template-columns:42% 53%;justify-content:space-between;align-items:center}#story{background:#f1e2ca;color:#3f3027;padding:0}#story .twocol{grid-template-columns:46% 54%}#story .words{padding:clamp(25px,4vw,54px)}#story .mono{color:#9d4526}#story h2{font:600 clamp(31px,3.4vw,52px)/1.35 "Nanum Myeongjo","AppleMyungjo",serif;letter-spacing:-.05em}#story p{font:18px/1.95 "AppleMyungjo",serif}#story svg{display:block;width:100%;height:100%;min-height:415px;object-fit:cover}
+
+.stage{border-radius:0;min-height:100dvh;display:grid;align-content:center;padding:4vh 5vw}.twocol{width:90vw}
+.stage h2{font-size:clamp(31px,min(4.25vw,9vh),78px)}.stage p{font-size:clamp(17px,min(1.7vw,3.7vh),33px)}
+.bars{height:31vh}.tools{margin-top:2.6vh}.stage small{font-size:clamp(14px,min(1.25vw,3.3vh),24px)}.wave small{font-size:14px}
+@media(max-width:760px),(max-aspect-ratio:1/1){.twocol,#story .twocol{grid-template-columns:1fr;gap:2.6vh}.stage{padding:2vh 5vw}.stage .mono{margin-bottom:10px;font-size:12px}.stage h2{font-size:clamp(25px,8vw,40px);margin:0 0 10px}.stage p{font-size:clamp(14px,3.95vw,23px)}.stage small{font-size:13px;margin-top:9px}.tools{margin:11px 0 0}.tools button{padding:5px 16px}.big{font-size:44px}.bars{height:18vh;margin:22px 0 6px}.wave{padding:8px 0}.wave small{margin:0}.wave b{font-size:16px}.track{margin:6px 0}.track i{height:58px}.track em{height:9px;width:9px}.range{margin-top:16px}#story .twocol{gap:0;width:100vw}#story{align-content:stretch}#story .words{padding:6vw;align-self:center}#story svg{min-height:0;max-height:51vh}#story h2{font-size:clamp(32px,8vw,69px)}#story p{font-size:17px}}
+@media(max-height:600px) and (min-aspect-ratio:1/1){.stage{padding-block:2vh}.stage .mono{margin-bottom:2.5vh}.stage small{margin-top:1.8vh}.wave small{margin-top:0}.wave{padding-top:2vh}.stage h2{font-size:clamp(28px,8vh,50px)}.range{margin-top:2vh}.wave .track{margin:1vh 0}}
+
+#story .twocol{width:100vw}#story svg{min-height:0}#story{align-content:stretch}#story .words{align-self:center}#story h2{font-size:clamp(28px,min(4vw,8vh),68px)}#story p{font-size:clamp(16px,min(1.7vw,4vh),27px)}
+</style>
+<section class="stage" id="story">
+<div class="twocol"><div class="words"><span class="mono">08:10　/　창작 산문</span>
+<h2>첫 손님은 늘<br>창가에 앉는다.</h2>
+<p>여덟 시 십 분쯤,<br>햇빛이 거기 꼭 맞게 앉는다.</p>
+</div>
+<svg viewBox="0 0 620 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="푸른 창문 사이로 아침 햇살이 들어와 카페의 빈 의자를 비춘다">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#599596"/><stop offset="1" stop-color="#e0ddb0"/></linearGradient><linearGradient id="floor" x2=".3" y2="1"><stop stop-color="#a45434"/><stop offset="1" stop-color="#622f28"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<path fill="#d79658" d="M0 0h620v470H0z"/><path fill="url(#floor)" d="M0 349h620v121H0z"/>
+<path d="M0 291L310 0h277L215 349H0z" fill="#efba69"/>
+<path fill="#314b46" d="M90 0h491v244H90z"/><path fill="url(#sky)" d="M105 0h462v232H105z"/>
+<circle cx="448" cy="77" r="43" fill="#fff2cb"/><path fill="#749087" d="M105 186h64v-34h48v16h93v-32h94v43h69v-27h94v80H105z"/>
+<path stroke="#314b46" stroke-width="12" d="M105 112h462M261 0v240M413 0v240"/><path fill="#633524" d="M68 244h534v18H68z"/>
+<path d="M104 262h134L0 470H0V354zM265 262h123L167 470H33zM413 262h145L341 470H195z" fill="#ffcc74" opacity=".83"/>
+<path fill="#603721" opacity=".6" d="M337 442H68l91-82h238z"/>
+<g stroke="#482521" stroke-width="14" stroke-linecap="round" fill="none"><path d="M247 430l15-89-12-93q-3-27 25-33l76-9q31-4 30 25l-2 99 19 84M277 357l19 77M349 336l-6 59"/></g>
+<path fill="#7e3020" d="M249 234Q318 201 383 220l-1 55q-65-15-127 17z"/><path fill="#b55828" d="M254 238q68-31 126-15l1 43q-66-11-125 16z"/>
+<path fill="#65281a" d="M252 335l120-12 51 25v15l-132 14-39-27z"/><path fill="#e48837" d="M252 335l120-12 51 25-132 14z"/><path fill="#ffe19a" d="M269 343l28-12 75-8 35 17-19 12-74 9z"/>
+<path d="M620 328H460v18h77v124h26V346h57z" fill="#362a25"/><ellipse cx="577" cy="321" rx="118" ry="18" fill="#6e402c"/>
+<ellipse cx="524" cy="318" rx="40" ry="6" fill="#e8c7a0"/><path fill="none" stroke="#fbe7c4" stroke-width="6" d="M543 292q30-5 18 12-5 7-19 7"/><path d="M500 286h48l-4 27q-14 13-38 1z" fill="#fff0d5"/><ellipse cx="524" cy="286" rx="24" ry="4" fill="#9a4527"/>
+<path filter="url(#grain)" opacity=".1" d="M0 0h620v470H0z"/></svg>
+</div></section>

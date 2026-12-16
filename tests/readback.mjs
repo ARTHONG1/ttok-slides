@@ -29,16 +29,28 @@ const browser = await openBrowser();
 try {
   const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
   p.setDefaultTimeout(10000);
-  const r = await p.goto(scan.data + "#4", { waitUntil: "domcontentloaded" });
+  const cafe = presenter.slides[1]?.type === "scene";
+  const r = await p.goto(scan.data + (cafe ? "#2" : "#4"), { waitUntil: "domcontentloaded" });
   assert.equal(r.status(), 200);
   const model = p.frameLocator("iframe");
-  await model.getByRole("button", { name: "30분", exact: true }).click();
-  assert.equal(await model.locator("#sum").innerText(), "0시간 차이");
-  await p.click("#next");
-  assert.equal(await p.locator(".road li").count(), 4);
+  if (cafe) {
+    assert.equal(receipt.browser, "passed");
+    assert.equal(receipt.passedChecks, 16);
+    await model.locator("#staff2").click();
+    assert.equal(await model.locator("#last").innerText(), "0분");
+    await p.click("#recap");
+    assert.ok((await p.innerText("#summaryText")).includes("11분"));
+    await p.click("#next");
+    await p.locator(".focus").waitFor();
+  } else {
+    await model.getByRole("button", { name: "30분", exact: true }).click();
+    assert.equal(await model.locator("#sum").innerText(), "0시간 차이");
+    await p.click("#next");
+    assert.equal(await p.locator(".road li").count(), 4);
+  }
   assert.ok(!(await p.isVisible("#notesBtn")));
   console.log(
-    "PNG matched the text link, speaker deck and audience copy. Tested the calculator and timeline at",
+    "PNG matched the text link, speaker deck and audience copy. Tested the calculator and navigation at",
     scan.data,
     receipt.expiryKST,
   );

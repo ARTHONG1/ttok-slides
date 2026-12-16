@@ -34,9 +34,26 @@ All slides take type, title and optionally label, body, notes, minutes. In title
 | compare | columns contains two short alternative names. rows contains 2 to 4 [criterion, left, right] string triples. |
 | timeline | items holds 2 to 4 [when, heading, detail] string triples in chronological order. |
 | quiz | options is an array of 2 to 5 distinct strings. answer is the zero-based index. explain is the reason. No correctness marks in options. Manual reveal and reset. |
-| lab | file is a sibling .html document, or html is the entire self-contained markup. Use only one. |
+| lab | A framed demonstration below the main heading. Supply file or html. Optional source-only checks. |
+| scene | A full custom composition inside the shared player. Supply file or html, a required plain text fallback and optional static svg plus alt for the summary. Supply checks for interactive results. |
 
 Inline SVG should start with <svg and include xmlns="http://www.w3.org/2000/svg". Keep scripts and event handlers out of static illustrations. Images may be PNG, JPEG, GIF, WebP or static SVG with a viewBox and no remote references. Attach only reviewed content. Compress photos. A custom diagram works well as an SVG with one short heading in the player, two visually comparable objects, and directly labeled quantities. Use legible labels at 330 px width. For interactive diagrams use lab.
+
+## Whole-page scenes
+
+Compose freely within the stage between the player's header and footer. Use a local sibling .html file in Node or an inline html string in either path. Supply exactly one. The player title is available to assistive technology and the overview. Draw any visible heading, explanation, credits and controls inside the scene. The common body and label are not painted in this mode. Fit approximately 1280×576 and 390×732. Use the iframe's actual dimensions and reflow for smaller devices. Include inline CSS and scripts. Keep external references, navigation, storage and parent access out of the scene. The frame is destroyed on navigation and restarts on re-entry. Use a concise factual fallback when no script runs in the frame.
+
+```json
+{
+  "type":"scene",
+  "title":"The twelfth order",
+  "html":"<style>body{margin:0;display:grid;place-content:center;min-height:100dvh;background:#122952;color:white;font:5vmin system-ui}strong{font-size:17vmin}</style><strong>08:11</strong><p>Order 12 arrives.</p>",
+  "fallback":"With one order per minute from 08:00, order 12 arrives at 08:11.",
+  "notes":"Ask the audience when the team can start making this drink."
+}
+```
+
+[Staffing](../assets/examples/cafe.json) and [arrival patterns](../assets/examples/rush.json) show real optional checks. [Short prose](../assets/examples/writing.json) uses a still SVG composition. For checks, read [model design](simulation.md). Checks are never embedded in final files. For alternate page designs supply three separate JSON files to draft.mjs as shown in [visual design](visual-design.md).
 
 ## Lab contract
 
@@ -47,4 +64,4 @@ Inline SVG should start with <svg and include xmlns="http://www.w3.org/2000/svg"
 
 ## Visual choices
 
-Use midnight for luminous illustrations, paper for a warm serif treatment, signal for high-energy contrast, chalk for board work, orchid for a deep plum field, clear for bright diagrams. Match the artwork and palette together. A preview compares three real renderings in one file. Keep draft decks short so repeated media stays small. The player can change theme from the overview and save the resulting HTML. For revisions edit source JSON and sibling files.
+Use midnight for luminous illustrations, paper for a warm serif treatment, signal for high-energy contrast, chalk for board work, orchid for a deep plum field, clear for bright diagrams. Match the artwork and palette together. A preview can compare three independently authored compositions or three palette variants in one file. Keep draft decks short so repeated media stays small. The player can change theme from the overview and save the resulting HTML. For revisions edit source JSON and sibling files.

@@ -4,11 +4,16 @@
 
 [**내 주제로 요청문 만들기 ↗**](https://arthong1.github.io/ttok-slides/)　·　[시작 파일](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/start.md)　·　[스킬 ZIP](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip)　·　[English](README.en.md)　·　[MIT](LICENSE)
 
-| [금요일 회의, 30분으로 줄여볼까요?](https://arthong1.github.io/ttok-slides/meeting.html) | [도시를 소리로 기억하는 법](https://arthong1.github.io/ttok-slides/city.html) |
-|---|---|
-| [![금요일 회의 안건과 달력](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![도시의 밤과 소리](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
-| **5분 제안 · 6장**　준비 시간이 길어져도 회의를 줄인 효과가 있을까요? [계산해 보기](https://arthong1.github.io/ttok-slides/meeting.html#4) | **4분 이야기 · 5장**　눈을 감으면 어떤 장소가 떠오르나요? [코드로 만든 소리 듣기](https://arthong1.github.io/ttok-slides/city.html#3) |
-| [원고](skills/ttok-slides/assets/examples/meeting.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/meeting.html) | [원고](skills/ttok-slides/assets/examples/city.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/city.html) |
+## 같은 카페, 전혀 다른 발표
+
+**3.0에서는 청중과 목적을 먼저 읽고 전개와 장면을 매번 설계합니다.** 같은 카페 이야기도 점주에게는 손님 한 명의 대기 시간이, 처음 원리를 배우는 사람에게는 주문이 몰린 순간이, 낭독회에서는 아침 햇살이 첫 장면의 이유가 됩니다.
+
+| [운영 제안 · 열두 번째 주문](https://arthong1.github.io/ttok-slides/cafe.html) | [원리 설명 · 같은 평균, 다른 줄](https://arthong1.github.io/ttok-slides/rush.html) | [창작 산문 · 첫 손님](https://arthong1.github.io/ttok-slides/writing.html) |
+|---|---|---|
+| [![직원 수에 따라 바뀌는 대기 시간](docs/cafe.jpg)](https://arthong1.github.io/ttok-slides/cafe.html#2) | [![두 주문 패턴을 같은 눈금으로 비교](docs/rush.jpg)](https://arthong1.github.io/ttok-slides/rush.html) | [![아침 햇살을 받는 카페의 빈 의자](docs/writing.jpg)](https://arthong1.github.io/ttok-slides/writing.html#2) |
+| [직원 수 바꾸기](https://arthong1.github.io/ttok-slides/cafe.html#2) · [원고](skills/ttok-slides/assets/examples/cafe.json) | [시간 움직이기](https://arthong1.github.io/ttok-slides/rush.html) · [원고](skills/ttok-slides/assets/examples/rush.json) | [SVG 삽화 보기](https://arthong1.github.io/ttok-slides/writing.html#2) · [원고](skills/ttok-slides/assets/examples/writing.json) |
+
+[하나의 주제로 디자인 시안 3개 비교하기 ↗](https://arthong1.github.io/ttok-slides/styles.html)　·　[참고한 다섯 스킬과 적용 내역](skills/ttok-slides/CREDITS.md)
 
 ## 처음 쓰는 분께
 
@@ -61,9 +66,22 @@ https://github.com/ARTHONG1/ttok-slides
 
 ## 더 많은 발표 예시
 
+| [금요일 회의, 30분으로 줄여볼까요?](https://arthong1.github.io/ttok-slides/meeting.html) | [도시를 소리로 기억하는 법](https://arthong1.github.io/ttok-slides/city.html) |
+|---|---|
+| [![금요일 회의 안건과 달력](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![도시의 밤과 소리](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
+| **5분 제안 · 6장**　준비 시간이 길어져도 회의를 줄인 효과가 있을까요? [계산해 보기](https://arthong1.github.io/ttok-slides/meeting.html#4) | **4분 이야기 · 5장**　눈을 감으면 어떤 장소가 떠오르나요? [코드로 만든 소리 듣기](https://arthong1.github.io/ttok-slides/city.html#3) |
+| [원고](skills/ttok-slides/assets/examples/meeting.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/meeting.html) | [원고](skills/ttok-slides/assets/examples/city.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/city.html) |
+
+
 - [AI 에이전트와 바이브코딩](https://arthong1.github.io/ai-agent-vibecoding/)은 제작자가 직접 만든 40장짜리 원작으로, 이 스킬을 만들게 된 계기입니다. [고래 시연](https://arthong1.github.io/ai-agent-vibecoding/#30)과 [전송 항목 퀴즈](https://arthong1.github.io/ai-agent-vibecoding/#38)를 열어 보세요.
 - [달은 왜 매일 다른 모양으로 보일까요?](https://arthong1.github.io/ttok-slides/moon.html)　스킬로 만든 9장짜리 과학 수업입니다. [5쪽 모형](https://arthong1.github.io/ttok-slides/moon.html#5)은 [NASA의 달 설명](https://science.nasa.gov/moon/top-moon-questions/)을 참고해 거리와 밝기를 단순화했습니다.
 - [분모가 다른 분수 비교](https://arthong1.github.io/ttok-slides/fractions.html)　6장짜리 수학 수업입니다. [3쪽 막대](https://arthong1.github.io/ttok-slides/fractions.html#3)의 칸을 바꿔 보세요.
+
+## 다섯 공개 스킬에서 배운 제작 방식
+
+[Frontend Slides](https://github.com/zarazhangrui/frontend-slides)의 시안 비교, [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)의 주제 중심 디자인, [Visual Explainer](https://github.com/nicobailon/visual-explainer)의 도식 선택, [Anthropic Playground](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/playground/skills/playground/SKILL.md)의 실시간 조작, [Impeccable](https://github.com/pbakaus/impeccable)의 디자인 검토 방법을 똑딱슬라이드 제작 흐름에 결합했습니다.
+
+**똑딱슬라이드 하나만 사용하면 됩니다.** 다섯 프로젝트의 지침과 코드는 복사하거나 자동으로 설치하지 않습니다. 자체 지침과 코드로 구현한 부분, 검토한 원문 버전, 함께 배포하는 QR 라이브러리는 [출처 문서](skills/ttok-slides/CREDITS.md)에 정리했습니다.
 
 ## 다른 에이전트와 개발자
 
@@ -80,13 +98,15 @@ npx skills add ARTHONG1/ttok-slides --skill ttok-slides
 ```sh
 git clone https://github.com/ARTHONG1/ttok-slides.git
 cd ttok-slides/skills/ttok-slides
-node scripts/draft.mjs assets/examples/meeting.json preview.html
-node scripts/deliver.mjs assets/examples/meeting.json pack
+node scripts/draft.mjs assets/examples/opening-1.json preview.html assets/examples/opening-2.json assets/examples/opening-3.json
+node scripts/deliver.mjs assets/examples/cafe.json pack
 ```
 
-결과 폴더의 `delivery.json`에서 검사 결과를 확인하세요. 위 명령은 오프라인 검토용입니다. 자동 공유를 허용한 최종본은 `node scripts/auto.mjs assets/examples/meeting.json final`로 게시합니다. `final/send.json`에 확인된 주소와 만료 시각, 대화에 첨부할 파일 목록이 나옵니다. 수정본을 공개할 때는 새 주소와 QR을 사용하세요.
+결과 폴더의 `delivery.json`에서 검사 결과를 확인하세요. 위 명령은 오프라인 검토용입니다. 자동 공유를 허용한 최종본은 `node scripts/auto.mjs assets/examples/cafe.json final`로 게시합니다. `final/send.json`에 확인된 주소와 만료 시각, 대화에 첨부할 파일 목록이 나옵니다. 수정본을 공개할 때는 새 주소와 QR을 사용하세요.
 
-**2.0 변경 사항**　기본 파일명은 `presenter.html`과 `audience.html`입니다. 시간과 활동이 있는 수업은 `--lesson`을 지정하면 수업 검사와 기존 파일명 `teacher.html`, `student.html`을 사용합니다.
+**3.0 제작과 검사**　한 장 전체를 자유롭게 그리는 `scene`과 설명 아래에서 모형을 조작하는 `lab`을 지원합니다. `scene`에 대체 설명을 넣고, 원고에는 조작과 예상 결과를 `checks`로 적습니다. 브라우저 변환기에서는 파일 생성 전에 검사합니다. 명령줄에서 동작을 확인하려면 Playwright와 Chromium을 준비하고 `--browser`를 붙이세요. 검사 정보는 완성된 HTML에서 제거됩니다. [검사 작성 예시](skills/ttok-slides/references/simulation.md)
+
+**2.0 호환성**　기본 파일명은 `presenter.html`과 `audience.html`입니다. 시간과 활동이 있는 수업은 `--lesson`을 지정하면 수업 검사와 기존 파일명 `teacher.html`, `student.html`을 사용합니다.
 
 [스킬 지침](skills/ttok-slides/SKILL.md) · [발표 설계](skills/ttok-slides/references/design.md) · [원고 형식](skills/ttok-slides/references/authoring.md) · [브라우저 사용법](skills/ttok-slides/references/portable.md) · [공개 배포](skills/ttok-slides/references/publishing.md)
 

@@ -18,7 +18,7 @@ export function prepare(file, { theme } = {}) {
     return fs.readFileSync(path);
   }
   for (const s of d.slides || []) {
-    if (s.type === "lab" && s.file) {
+    if (["lab", "scene"].includes(s.type) && s.file) {
       check(/\.html$/i.test(s.file) && !("html" in s), "Use one .html file for each lab");
       s.html = local(s.file).toString();
       delete s.file;
