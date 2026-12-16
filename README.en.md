@@ -31,10 +31,13 @@ Or clone this repository. From its root, with Node.js 20+ and no package install
 ```sh
 node --test tests/*.test.mjs
 cd skills/ttok-slides
-node scripts/build.mjs assets/examples/moon.json lesson.html --theme=paper
+node scripts/draft.mjs assets/examples/moon.json preview.html
+node scripts/deliver.mjs assets/examples/moon.json classroom --lesson --theme=paper
 ```
 
-[Authoring guide](skills/ttok-slides/references/authoring.md) · [Publishing guide](skills/ttok-slides/references/publishing.md)
+Open **teacher.html** for speaker cues and timing, or **student.html** to keep notes off the projector. Add `--public-24h` with a new output folder for authorized sharing. A verified delivery includes a QR button in the teacher file, PNG and SVG codes, the URL and the expiry time. Review delivery.json for warnings. Optional browser checks run with `--browser` when Playwright and Chromium are available.
+
+Try the [fraction lab](https://arthong1.github.io/ttok-slides/fractions.html#3). Predict whether two thirds is greater than three fifths, then divide both bars into fifteenths. [Teaching design](skills/ttok-slides/references/design.md) · [Authoring guide](skills/ttok-slides/references/authoring.md) · [Publishing guide](skills/ttok-slides/references/publishing.md)
 
 Optional anonymous publishing on [here.now](https://here.now/docs) requires command execution and outbound uploads. A public link lasts up to 24 hours. Save the offline file. Notes are stripped from this public copy, but answers and other embedded content remain accessible. Never publish student information. Available tools vary by assistant.
 

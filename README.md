@@ -25,6 +25,7 @@ https://github.com/ARTHONG1/ttok-slides
 달을 움직이면 지구에서 보는 모양도 바뀌게 해 줘.
 퀴즈는 정답을 공개할 때까지 색으로 힌트를 주지 말고,
 각 장의 노트에는 내가 던질 질문과 아이들의 예상 답변을 적어 줘.
+완성되면 교사용 HTML과 노트를 뺀 학생용 HTML을 각각 첨부해 줘.
 ```
 
 | 원하는 것 | 이어서 보낼 문장 |
@@ -32,7 +33,7 @@ https://github.com/ARTHONG1/ttok-slides
 | 첫 시안부터 완성까지 | “디자인은 알아서 골라서 바로 완성해 줘.” |
 | 부분 수정 | “5쪽에 보름달로 바로 가는 버튼을 추가해 줘. 나머지는 유지해 줘.” |
 | 오프라인 발표 | “인터넷 없이 열리는 HTML 한 파일과 수정용 원본을 줘.” |
-| 링크와 QR | “개인정보는 제외하고 24시간 공개 링크와 QR도 만들어 줘.” |
+| 링크와 QR | “개인정보는 제외하고 학생용 자료를 24시간 공개해 줘. 주소, QR 이미지, 만료 시각과 QR 버튼이 있는 교사용 HTML도 줘.” |
 
 공개 배포에는 [here.now](https://here.now/docs)를 사용합니다. 외부 실행과 업로드가 가능한 환경에서 별도 호스팅 로그인 없이 링크를 만들 수 있어요. **누구나 열 수 있고 최대 24시간 후 만료됩니다.** 원본 HTML은 미리 저장하세요. 배포 스크립트는 노트를 제외하지만 본문, 사진, 퀴즈 정답은 공개될 수 있습니다. 학생 개인정보와 비공개 자료를 넣지 마세요.
 
@@ -44,9 +45,15 @@ https://github.com/ARTHONG1/ttok-slides
 | **제작자가 직접 만든 원작 · 40장** | **이 스킬로 만든 수업 예제 · 9장** |
 | [30쪽 고래 시연](https://arthong1.github.io/ai-agent-vibecoding/#30) · [38쪽 전송 항목 퀴즈](https://arthong1.github.io/ai-agent-vibecoding/#38) | [5쪽 달 움직이기](https://arthong1.github.io/ttok-slides/moon.html#5) · [7쪽 확인 문제](https://arthong1.github.io/ttok-slides/moon.html#7) · [HTML 받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/moon.html) |
 
-첫 번째 교안에서 영감을 얻어 이 스킬을 만들었습니다. 두 번째 교안은 [수업 원고](skills/ttok-slides/assets/examples/moon.json)와 [모형 코드](skills/ttok-slides/assets/examples/moon-lab.html)를 합쳐 만든 약 27KB의 HTML입니다. 과학 내용은 [NASA의 달 설명](https://science.nasa.gov/moon/top-moon-questions/)을 참고했습니다. 달의 위치, 거리, 밝기는 수업용으로 단순화했어요.
+첫 번째 교안에서 영감을 얻어 이 스킬을 만들었습니다. 두 번째 교안은 [수업 원고](skills/ttok-slides/assets/examples/moon.json)와 [모형 코드](skills/ttok-slides/assets/examples/moon-lab.html)를 합쳐 만든 약 32KB의 HTML입니다. 과학 내용은 [NASA의 달 설명](https://science.nasa.gov/moon/top-moon-questions/)을 참고했습니다. 달의 위치, 거리, 밝기는 수업용으로 단순화했어요.
 
 **발표 조작**　← → 또는 좌우 스와이프로 이동 · F 전체화면 · N 노트 · O 목차와 테마 · 첫 장과 끝 장은 Home과 End
+
+### 수학 수업도 열어 보세요
+
+[![2/3와 3/5를 같은 단위로 잘라 보는 수학 수업](docs/fractions.jpg)](https://arthong1.github.io/ttok-slides/fractions.html)
+
+[6장 전체 보기](https://arthong1.github.io/ttok-slides/fractions.html) · [3쪽 막대 조작하기](https://arthong1.github.io/ttok-slides/fractions.html#3) · [원고와 교사 발문](skills/ttok-slides/assets/examples/fractions.json)
 
 ### 다른 주제에도 이렇게 요청하세요
 
@@ -71,11 +78,16 @@ git clone https://github.com/ARTHONG1/ttok-slides.git
 cd ttok-slides
 node --test tests/*.test.mjs
 cd skills/ttok-slides
-node scripts/build.mjs assets/examples/moon.json lesson.html
+node scripts/draft.mjs assets/examples/moon.json preview.html
+node scripts/deliver.mjs assets/examples/moon.json classroom --lesson
 ```
 
-[제작 규칙](skills/ttok-slides/references/authoring.md) · [공개 배포](skills/ttok-slides/references/publishing.md) · [스킬 지침](skills/ttok-slides/SKILL.md)
+교사용 `classroom/teacher.html`에는 발표 노트와 장별 시간이 있고, `classroom/student.html`에는 학생이 볼 자료만 들어 있습니다. `delivery.json`에서 검사 결과를 확인하세요. 학생용 파일을 공개할 때는 새 폴더 이름과 `--public-24h` 옵션을 사용하세요.
+
+공개본이 확인되면 **교사용 HTML 오른쪽 위 QR 버튼**에서 주소 복사, QR 저장과 만료 시각 확인이 가능합니다. 휴대폰에는 `qr.png`, 인쇄에는 `qr.svg`를 쓰세요. 코드는 공개 자료에 교사용 노트를 넣지 않습니다. 수정 후에는 새 주소와 QR을 함께 배포하세요.
+
+[수업 설계와 검토](skills/ttok-slides/references/design.md) · [제작 규칙](skills/ttok-slides/references/authoring.md) · [공개 배포](skills/ttok-slides/references/publishing.md) · [스킬 지침](skills/ttok-slides/SKILL.md)
 
 수업 아이디어나 개선점을 [Issues](https://github.com/ARTHONG1/ttok-slides/issues)에 남겨 주세요. 수업에서 유용했다면 ⭐로 저장해 두세요.
 
-코드와 달 수업 예제에는 [MIT 라이선스](LICENSE)를 적용합니다. [QR 코드 라이브러리](skills/ttok-slides/scripts/vendor/LICENSE)는 별도 MIT 고지를 따릅니다. 링크한 기존 교안과 해당 미리보기의 권리는 각 저작권자에게 있습니다.
+코드와 달·분수 수업 예제에는 [MIT 라이선스](LICENSE)를 적용합니다. [QR 코드 라이브러리](skills/ttok-slides/scripts/vendor/LICENSE)는 별도 MIT 고지를 따릅니다. 링크한 기존 교안과 해당 미리보기의 권리는 각 저작권자에게 있습니다.
