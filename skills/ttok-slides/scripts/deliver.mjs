@@ -18,31 +18,35 @@ export async function deliver(
   const put = (name, data) => fs.writeFileSync(join(dir, name), data);
   const json = (name, obj) => put(name, JSON.stringify(obj, null, 2) + "\n");
   const pendingPath = join(dir, ".pending.json");
-  const teacher = render(d),
-    student = render(d, { publicCopy: true });
+  const privateName = lesson ? "teacher.html" : "presenter.html",
+    sharedName = lesson ? "student.html" : "audience.html";
+  const presenter = render(d),
+    audience = render(d, { publicCopy: true });
   const receipt = {
     ...reviewResult,
-    teacher: "teacher.html",
-    student: "student.html",
+    presenter: privateName,
+    audience: sharedName,
+    ...(lesson ? { teacher: privateName, student: sharedName } : {}),
     theme: d.theme,
     mode: "offline",
     browser: "not run",
-    studentSHA256: digest(student),
+    audienceSHA256: digest(audience),
+    ...(lesson ? { studentSHA256: digest(audience) } : {}),
   };
-  const pending = (record) => json(".pending.json", { ...record, teacherHash: digest(teacher) });
+  const pending = (record) => json(".pending.json", { ...record, presenterHash: digest(presenter) });
   if (recheck) {
     if (online || !fs.existsSync(pendingPath) || fs.existsSync(join(dir, "qr.png")))
       throw Error("Use --recheck only on an unverified delivery folder");
   } else {
     fs.mkdirSync(dir); // A new folder prevents stale QR codes or links from a previous run.
-    put("teacher.html", teacher);
-    put("student.html", student);
+    put(privateName, presenter);
+    put(sharedName, audience);
     json("delivery.json", receipt);
   }
   if (browser) {
     const { audit } = await import("./screen.mjs");
-    await audit(join(dir, "teacher.html"));
-    await audit(join(dir, "student.html"));
+    await audit(join(dir, privateName));
+    await audit(join(dir, sharedName));
     receipt.browser = "passed";
     json("delivery.json", receipt);
   }
@@ -51,13 +55,13 @@ export async function deliver(
   if (recheck) {
     status = JSON.parse(fs.readFileSync(pendingPath, "utf8"));
     if (
-      status.hash !== digest(student) ||
-      status.teacherHash !== digest(teacher) ||
-      fs.readFileSync(join(dir, "student.html"), "utf8") !== student ||
-      fs.readFileSync(join(dir, "teacher.html"), "utf8") !== teacher
+      status.hash !== digest(audience) ||
+      (status.presenterHash ?? status.teacherHash) !== digest(presenter) ||
+      fs.readFileSync(join(dir, sharedName), "utf8") !== audience ||
+      fs.readFileSync(join(dir, privateName), "utf8") !== presenter
     )
       throw Error("The source, theme or output changed since publishing");
-    status.verified = await verify(student, status, request);
+    status.verified = await verify(audience, status, request);
   } else status = await publishDeck(d, { request, pending });
   if (!status.verified)
     throw Error(
@@ -79,7 +83,7 @@ export async function deliver(
   put("qr.png", png);
   put("qr.svg", qr(url));
   put("link.txt", url + "\n" + notice + "\n" + (d.lang === "ko" ? expiryKST : expiresAt) + "\n");
-  put("teacher.html", render(d, { sharing }));
+  put(privateName, render(d, { sharing }));
   Object.assign(receipt, {
     verified: true,
     mode: "public",

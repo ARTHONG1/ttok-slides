@@ -1,4 +1,4 @@
-// Report observable issues. A human or agent still reviews meaning, accuracy, teaching value and aesthetics.
+// Report observable issues. A human or agent still reviews meaning, accuracy, audience fit and aesthetics.
 export function review(d, { lesson = false } = {}) {
   const errors = [],
     warnings = [];
@@ -15,7 +15,7 @@ export function review(d, { lesson = false } = {}) {
     "Include an activity where learners respond",
   );
   requireLesson(
-    d.slides.some((s) => ["chart", "lab", "sequence"].includes(s.type) || s.image || s.phases),
+    d.slides.some((s) => ["chart", "lab", "sequence"].includes(s.type) || s.image || s.svg || s.phases),
     "Show the concept with a visual or model",
   );
   d.slides.forEach((s, i) => {
@@ -26,7 +26,7 @@ export function review(d, { lesson = false } = {}) {
     titles.add(key);
     const note = s.notes?.trim();
     requireLesson(note && note.length >= 12, at + "provide a teacher cue and likely response");
-    if (note && notes.has(note)) warn("repeated teacher note");
+    if (note && notes.has(note)) warn("repeated speaker note");
     if (note) notes.add(note);
     const visible = [
       s.title,
@@ -34,6 +34,10 @@ export function review(d, { lesson = false } = {}) {
       s.label,
       ...(s.options || []),
       ...(s.items || []).flat(),
+      ...(s.rows || []).flat(),
+      ...(s.columns || []),
+      s.value,
+      s.caption,
       s.explain,
     ].filter((v) => typeof v === "string");
     if (
@@ -46,7 +50,7 @@ export function review(d, { lesson = false } = {}) {
       )
     )
       errors.push(at + "unpaired emphasis marks");
-    const wide = ["points", "focus", "lab"].includes(s.type);
+    const wide = ["points", "focus", "lab", "timeline", "compare"].includes(s.type);
     const ko = d.lang === "ko";
     if (wordCount(s.title) > (ko ? (wide ? 40 : 28) : wide ? 80 : 53) || s.title.split("\n").length > 3)
       warn("check title wrap at projector size");
@@ -61,14 +65,20 @@ export function review(d, { lesson = false } = {}) {
       s.type === "lab" &&
       !/(?:<button|<select|<input|<canvas|<details|pointerdown|onclick|addEventListener)/i.test(s.html)
     )
-      warn("lab has no obvious input; check learner interaction");
+      warn("lab has no obvious input. Check the interaction");
     if (i >= 2 && [i - 2, i - 1].every((j) => d.slides[j].type === s.type))
       warn("three similar layouts in a row");
     if (s.type === "chart" && s.unit === "%" && !s.max && Math.max(...s.items.map((v) => v[1])) < 100)
       warn("set max to 100 for a part-of-whole percentage scale");
   });
-  if (count("chart") && !d.sources?.length)
-    warnings.push("Credit chart data or identify illustrative model values");
+  if ((count("chart") || count("metric")) && !d.sources?.length)
+    warnings.push("Credit data or identify illustrative values");
+  if (!lesson && d.slides.length >= 4 && new Set(d.slides.map((s) => s.type)).size < 3)
+    warnings.push(
+      "Review layout variety. Choose a presentation-specific visual instead of repeating an outline.",
+    );
+  if (!lesson && notes.size && notes.size < d.slides.length && d.slides.some((s) => !s.notes?.trim()))
+    warnings.push("Review gaps in speaker notes");
   return {
     errors,
     warnings,
@@ -76,6 +86,7 @@ export function review(d, { lesson = false } = {}) {
     minutes: d.duration,
     quizzes: count("quiz"),
     labs: count("lab"),
-    teacherNotes: notes.size,
+    speakerNotes: d.slides.filter((s) => s.notes?.trim()).length,
+    ...(lesson ? { teacherNotes: notes.size } : {}),
   };
 }

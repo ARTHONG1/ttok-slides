@@ -101,7 +101,7 @@ test("offline default never uploads and cannot reuse a stale folder", async (t) 
     },
   });
   assert.ok(!sent && !r.url && !existsSync(join(dir, "qr.png")));
-  assert.ok(existsSync(join(dir, "teacher.html")) && existsSync(join(dir, "student.html")));
+  assert.ok(existsSync(join(dir, "presenter.html")) && existsSync(join(dir, "audience.html")));
   await assert.rejects(
     deliver(file, dir, {
       online: true,
@@ -140,7 +140,7 @@ test("uncertain finalize preserves files, no stale QR, recheck is GET only", asy
   await assert.rejects(deliver(file, dir, { online: true, request }));
   assert.ok(!existsSync(join(dir, "qr.png")) && !existsSync(join(dir, "link.txt")));
   assert.ok(
-    existsSync(join(dir, "teacher.html")) && !read(join(dir, ".pending.json")).includes("sensitive"),
+    existsSync(join(dir, "presenter.html")) && !read(join(dir, ".pending.json")).includes("sensitive"),
   );
   await assert.rejects(deliver(file, dir, { theme: "paper", recheck: true, request }));
   const r = await deliver(file, dir, { recheck: true, request });
@@ -160,4 +160,55 @@ test("read-back rejects wrong player, missing HTML and expired links", async () 
     verify(h, { url, expiresAt: "2020-01-01" }, () => assert.fail("should not fetch")),
   );
   await assert.rejects(publishDeck(prepare(file), { request: host({ expiresAt: "invalid" }) }));
+});
+import { standalone } from "../tools/site.mjs";
+test("web converter and installed skill use one player and one validator", () => {
+  assert.equal(read("docs/make.html"), standalone());
+});
+test("ordinary talks require no classroom fields or student activities", async (t) => {
+  const dir = tmp(t),
+    request = host();
+  const r = await deliver("skills/ttok-slides/assets/examples/meeting.json", dir, {
+    request,
+    online: true,
+  });
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.warnings, []);
+  assert.equal(r.presenter, "presenter.html");
+  assert.equal(r.audience, "audience.html");
+  assert.equal(r.quizzes, 0);
+  assert.equal(r.speakerNotes, 6);
+  assert.equal(read(join(dir, r.audience)), request.html);
+  assert.equal(payload(read(join(dir, r.presenter))).sharing.url, r.url);
+  assert.equal(
+    payload(request.html).slides.some((s) => s.notes),
+    false,
+  );
+  assert.doesNotMatch(read(join(dir, r.presenter)), /수업|교사용|학생용/);
+  assert.equal("teacher" in r, false);
+  assert.equal("student" in r, false);
+});
+test("reject malformed comparison, timeline, metric or unsafe SVG", () => {
+  const deck = { lang: "en", theme: "clear", title: "A talk" };
+  for (const slide of [
+    {
+      type: "compare",
+      columns: ["First", "Second"],
+      rows: [
+        ["Cost", "x"],
+        ["Time", "A", "B"],
+      ],
+    },
+    {
+      type: "timeline",
+      items: [
+        ["Now", "Here"],
+        ["Next", "There"],
+      ],
+    },
+    { type: "metric", value: "45" },
+    { type: "visual", svg: "<svg><script>alert(1)</script></svg>", alt: "x" },
+  ])
+    assert.throws(() => validate({ ...deck, slides: [{ title: "Claim", ...slide }] }));
+  validate({ ...deck, slides: [{ type: "focus", title: "Open the gallery in May" }] });
 });

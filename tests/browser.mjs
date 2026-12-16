@@ -14,7 +14,7 @@ const dir = mkdtempSync(join(tmpdir(), "ttok-ui-"));
 const href = (path, n = 1) => pathToFileURL(resolve(path)).href + "#" + n;
 const skill = "skills/ttok-slides";
 const example = skill + "/assets/examples/moon.json";
-for (const name of ["moon", "fractions"]) {
+for (const name of ["meeting", "city", "moon", "fractions"]) {
   const target = "docs/" + name + ".html";
   assert.equal(build(skill + "/assets/examples/" + name + ".json"), readFileSync(target, "utf8"));
   console.log(name, await audit(target));
@@ -30,6 +30,59 @@ try {
     await p.locator(selector).click();
     await (await download).saveAs(filename);
   }
+  await p.goto(href("docs/index.html"));
+  for (const width of [390, 1280]) {
+    await p.setViewportSize({ width, height: width === 390 ? 844 : 720 });
+    await p.reload();
+    await p.fill("#topic", "친구들과 떠나는 기차 여행, 4분");
+    await p.locator(".tabs button").nth(1).click();
+    const before = await p.inputValue("#prompt");
+    assert.ok(
+      before.startsWith("뮤즈야") &&
+        before.includes("친구들과 떠나는 기차 여행") &&
+        !before.includes("수업") &&
+        before.includes("외부에 공개하지 마"),
+    );
+    await p.check("#online");
+    await p.check("#draft");
+    assert.match(await p.inputValue("#prompt"), /24시간/);
+    assert.match(await p.inputValue("#prompt"), /시안 세 개/);
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  await p.goto(href("docs/meeting.html", 4));
+  const model = p.frameLocator("iframe");
+  for (const [minutes, diff] of [
+    [5, "20시간 절감"],
+    [30, "0시간 차이"],
+    [45, "12시간 추가"],
+  ]) {
+    await model.getByRole("button", { name: minutes + "분", exact: true }).click();
+    assert.equal(await model.locator("#sum").innerText(), diff);
+  }
+  await p.goto(href("docs/city.html", 3));
+  await model.locator("button").nth(1).click();
+  assert.match(await model.locator("output").innerText(), /돌담/);
+  await model.locator("button").nth(3).click();
+  assert.match(await model.locator("output").innerText(), /멈췄/);
+  await p.goto(href("docs/make.html"));
+  await p.click("#sample");
+  await p.click("#create");
+  await p.click("#next");
+  await model.locator("table").waitFor({ state: "attached" });
+  const meeting = readFileSync("docs/meeting.html", "utf8");
+  await p.fill("#source", meeting.split('id="deck">')[1].split("</script>")[0]);
+  assert.ok(!(await p.isVisible("#speaker")));
+  await p.click("#create");
+  await download("#speaker", join(dir, "talk.html"));
+  await download("#audience", join(dir, "talk-public.html"));
+  assert.equal(readFileSync(join(dir, "talk.html"), "utf8"), meeting);
+  assert.equal(
+    readFileSync(join(dir, "talk-public.html"), "utf8"),
+    build(skill + "/assets/examples/meeting.json", { publicCopy: true }),
+  );
+  await p.fill("#source", "{}");
+  await p.click("#create");
+  assert.ok(!(await p.isVisible("#audience")));
   await p.goto(href("docs/moon.html", 5));
   const f = p.frameLocator("iframe");
   for (const [pos, percent] of [
@@ -95,8 +148,8 @@ try {
     return new Response(html, { headers: { "content-type": "text/html" } });
   };
   const kit = join(dir, "kit");
-  await deliver(example, kit, { online: true, lesson: true, request });
-  await p.goto(href(join(kit, "teacher.html"), 5));
+  await deliver(example, kit, { online: true, request });
+  await p.goto(href(join(kit, "presenter.html"), 5));
   await p.click("#share");
   assert.equal(await p.locator("#link").getAttribute("href"), url);
   await download("#saveQR", join(dir, "saved.png"));
@@ -110,12 +163,12 @@ try {
   await p.click("#hideShare");
   await p.click("#share");
   assert.equal(await p.locator("#link").isVisible(), false);
-  await p.goto(href(join(kit, "student.html"), 5));
+  await p.goto(href(join(kit, "audience.html"), 5));
   assert.equal(await p.locator("#share").isVisible(), false);
   assert.equal(await p.locator("#notesBtn").isVisible(), false);
   assert.deepEqual(errors, []);
   console.log(
-    "Verified both models, offline save, slide sequence, themes, notes, mobile/desktop views, QR readback and expiration.",
+    "Verified general and classroom decks, browser-only builds, four models, offline save, slide sequence, themes, notes, mobile/desktop views, QR readback and expiration.",
   );
 } finally {
   await browser.close();

@@ -1,0 +1,54 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;color:#ffe5fa;font:500 clamp(15px,1.76vw,28px)/1.5 system-ui;text-align:center;background:radial-gradient(ellipse at 50% 80%,#552056,#150e2a 88%);padding:4vh 3vw;display:flex;flex-direction:column;align-items:center}
+nav{display:flex;gap:1.2vw;flex-wrap:wrap;justify-content:center}
+button{font:inherit;cursor:pointer;color:inherit;padding:.39em 1em;min-height:44px;border-radius:2em;border:1px solid #ffffff66;background:transparent}
+button[aria-pressed=true]{color:#2c123a;background:#ffa4c5}canvas{width:100%;flex:1;min-height:0}
+output{word-break:keep-all}small{opacity:.8}
+@media(max-width:500px){button{padding:.34em .72em}}
+</style>
+<nav><button>버스</button><button>구두</button><button>풍경</button><button>멈춤</button></nav>
+<canvas aria-label="엔진의 낮은 진동, 구두의 두 박자, 종소리의 긴 여운을 나타낸 그림"></canvas>
+<output aria-live="polite">언덕 너머로 멀어지는 낮은 울림</output>
+<small>장면을 표현한 소리 그림 · 실제 녹음 아님</small>
+<script>
+const b=[...document.querySelectorAll('button')],canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),desc=document.querySelector('output');
+const texts=['언덕 너머로 멀어지는 낮은 울림','돌담에 튕겨 돌아오는 두 걸음','현관 앞 풍경의 길고 맑은 여운'];
+let state=0,ac,sounds=[],raf;
+function draw(t){
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ for(let j=0;j<12;j++){
+  ctx.strokeStyle=j%2?'#ffa4c5':'#a89bff';ctx.globalAlpha=.85-j*.052;ctx.lineWidth=2.3;ctx.beginPath();
+  for(let x=0;x<=w;x+=2){
+   const u=x/w, envelope=[Math.sin(u*3.14)*(1.15-u*.65),Math.exp(-600*(u-.3)**2)+Math.exp(-600*(u-.64)**2),Math.exp(-3*u)*Math.sin(Math.min(u*11,1.57))][state];
+   const v=Math.sin(u*[46,184,108][state]+j*.24-t*9)*envelope;
+   ctx.lineTo(x,h*(.5+.4*v))
+  }
+  ctx.stroke()
+ }
+}
+function stop(){cancelAnimationFrame(raf);for(const o of sounds)try{o.stop()}catch{};sounds=[];draw(0)}
+function tone(freq,end,delay,duration,vol){
+ const o=ac.createOscillator(),g=ac.createGain(),start=ac.currentTime+delay;
+ o.frequency.setValueAtTime(freq,start);o.frequency.exponentialRampToValueAtTime(end,start+duration);
+ g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.017);
+ g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(ac.destination);
+ o.start(start);o.stop(start+duration);sounds.push(o)
+}
+function show(){canvas.width=canvas.clientWidth*2;canvas.height=canvas.clientHeight*2;draw(0)}
+b.forEach((button,i)=>button.onclick=async()=>{
+ stop();b.forEach((x,n)=>x.setAttribute('aria-pressed',i===n));
+ if(i===3){desc.textContent='재생을 멈췄어요.';return}
+ state=i;desc.textContent=texts[i];draw(0);
+ try{
+  ac??=new AudioContext();await ac.resume();if(button.getAttribute('aria-pressed')!=='true')return;
+  if(i===0){tone(165,76,0,2,.105);tone(333,158,0,2,.04)}
+  if(i===1){for(let s of [0,.48]){tone(850,105,s,.12,.08);tone(310,85,s+.035,.21,.1)}}
+  if(i===2){tone(880,880,0,2.6,.064);tone(1319,1319,.01,1.6,.028);tone(1764,1764,0,1.9,.013)}
+ }catch{desc.textContent=texts[i]+' · 소리를 사용할 수 없습니다.'}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let start=performance.now();function play(t){draw((t-start)/1000);if(t-start<2200)raf=requestAnimationFrame(play)}raf=requestAnimationFrame(play)
+});
+new ResizeObserver(show).observe(canvas);show()
+</script></html>

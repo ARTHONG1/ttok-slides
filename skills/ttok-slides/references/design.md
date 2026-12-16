@@ -1,34 +1,37 @@
-# A rehearsal before delivery
+# Design a talk for this audience
 
-## Build around one observable outcome
+## Before writing slides
 
-For a 20-minute class, an effective arc is 2 min to notice a puzzle, 3 min to predict, 4 min to explain with a model, 5 min to change one variable, 4 min to try an unfamiliar case, 2 min to explain the result independently. Adapt rather than repeating this outline. A 10-minute staff presentation might instead open with a decision, show the cost of inaction, compare two options on the same evidence, demonstrate one, and close with an owner and date.
+In one sentence, name the audience, what they already know, the occasion and what should change by the end. Honor a supplied outline. Read supporting materials for evidence, dates and exceptions. Use the same language and level of formality as the intended audience. Never invent a speaker's experiences. When a brief is broad and choices are delegated, select one useful angle and state the assumption in the handoff.
 
-Keep the following decisions in your planning. Avoid printing a rubric or process checklist on the slides.
+## Choose a structure
 
-| Design decision | Useful example |
-|---|---|
-| Goal the listener can demonstrate | Given a position of the Moon, sketch the illuminated part we see and explain why. |
-| A plausible wrong idea | Students might think an ordinary crescent is Earth's shadow. Ask for a prediction before showing the explanation. |
-| What the visual must encode | Sunlight always comes from the right. Moving the Moon changes only the viewing angle. Label both viewpoints. |
-| A real interaction | Choose first quarter, then full. Check that the visible lit area changes from 50% to 100%. |
-| A different final challenge | A week after a full moon, predict which side looks bright from Korea. |
-| Proof of learning | Listen for the relationship between direction of light, orbit and viewpoint. |
+Pick the best fit or design another one. Skip any step that does not earn time.
 
-For other topics change the reasoning task as well as the artwork. A language lesson might ask which revision changes the intended reader's interpretation. A budget talk might change attendee count and show the break-even point. Adapt the representation to the concept.
+| Situation | Possible sequence | A useful visual |
+|---|---|---|
+| Proposal | Decision needed → cost today → two alternatives → trade-off → small test → decision | Comparison aligned by criterion or editable assumptions |
+| Progress report | Change since last review → cause → uncertainty → action and owner | Common-scale chart with unit and date |
+| Product pitch | One real task → friction → product in action → proof → next step | One working interaction with a reset |
+| Talk or personal story | Concrete scene → tension → discovery → return to the opening scene | A place, a sound or a drawing that changes meaning |
+| Research | Question → method → evidence → limitation → implications | Diagram of mechanism or measured observations |
+| Portfolio | Context → constraint → choice → artifact → reflection | Two views at the same scale |
+| Event or itinerary | Promise → route → highlights → practical next step | Map or short timeline |
+| Requested lesson | Use [lesson planning](lesson.md) when appropriate | A model learners can manipulate |
 
-## Design the pages as a sequence
+A topic like “our city” could be a council proposal or a memory told to friends. Let the goal decide. A quiet story may need no controls beyond navigation. A proposal benefits from a control only if changing a real assumption changes the decision.
 
-- Give the cover one visual that belongs to this subject. A pizza split three ways and five ways invites a mathematical prediction. A generic colorful icon does not. Draw original static SVGs with a viewBox or use a procedural canvas. When using a supplied photo, preserve its proportions and choose a slide where it serves as evidence.
-- Alternate compositions where the reasoning changes. A full-width question invites a pause. Side-by-side comparison needs aligned units. A single large lab needs space for hands and labels. A staged explanation uses sequence. Use one restrained palette and consistent hierarchy rather than unrelated decorative effects.
-- Put the key verb or number in emphasis. For Korean, start with a 12–26 character headline and one short supporting sentence. Use natural line breaks between phrases. Remove awkward isolated endings or clipped particles. For a projector, shorten text before reducing font size. Avoid extra badges, excessive borders and generic cards.
-- Use a teacher's spoken line in notes, followed by a likely learner reply and a useful response to a misconception. Example: “칸이 늘어났는데 색칠한 길이도 늘었나요?” “그대로예요.” “그럼 2/3와 10/15를 같은 막대 위에 짚어 보세요.” Notes are inspectable in the teacher copy. Keep private information out.
-- Use plausible distractors of similar length and grammatical form. Keep every option visually equivalent before reveal, including in speaker previews shown to students. Offer a reason, not just a check mark. Use a new question to check whether the class can transfer the idea.
-- For claims about the world, use reliable, traceable sources. Name assumptions and illustrative data, distinguish models from measurements, and specify the relevant region and date. Put brief attribution in sources and essential caveats on the slide. Check grade suitability. Do not invent official curriculum alignment.
+## Storyboard and craft
 
-## Rehearse with concrete expectations
+- Allocate the requested time across setup, demonstration, explanation and close. Allow time for people to respond or listen. Cut a secondary point before shrinking type. If the user did not specify slide count, derive it from the material.
+- Draft headlines first. Reading just those lines should tell the story. Replace a generic heading such as “Benefits” with a concrete claim such as “Ten minutes of prep cancels half the saving” when the numbers support it.
+- Choose one focal object per page. Start with the example or takeaway, show the evidence, and move the rest to spoken notes. Use short notes with an example, transition or caveat the speaker can actually say. Keep essential qualifications visible in the audience copy.
+- Work from supplied assets and draw the rest with CSS, SVG or Canvas. Match visual character to subject. Use a recurring visual idea across the opening and close. A style preview should vary composition, imagery or emphasis where possible. Avoid interchangeable decorations and slides full of small boxes.
+- When using numbers, show unit, period, baseline and source. Label estimates and simulated scenarios at the point of use. Keep comparable axes consistent. Distinguish observation, inference and decision. Explain a limitation near the claim it affects.
 
-1. Recalculate all totals, chart scales, durations and answer indices. Compare the final task against the objective. Remove repeated stock phrases, dummy data and missed requirements. Check that no slide describes itself instead of teaching.
-2. For each model, write down the expected initial state, one boundary, one change and reset. Test these independently. For the fraction lab the first row must show 2/3 = 10/15 and the second 3/5 = 9/15. The colored width stays constant when only the subdivisions change.
-3. View 1280×720 and 390×844, with text in the actual language. Watch for overflow, label collisions, poor contrast, small touch targets, cut-off buttons, too much empty space or a hidden part of the model. Test keyboard and touch where available. Check quiz before selection, after selection, after reveal and after reset. Open the downloaded HTML without the network.
-4. Inspect both teacher and student copies. The public version may contain solutions in the source, so do not use it for high-stakes or confidential testing. The teacher file includes notes and must not be shared with the class. Verify that each final link and QR point to the reviewed student version.
+## Rehearse and revise
+
+1. Read aloud at the requested pace. Check each claim against its source, every calculation against a hand example and the last sentence against the user's goal.
+2. Inspect the rendered deck at projector and phone sizes. Check wrapping, contrast, labeling, navigation, focus order, audio controls, reset states and any interaction after revisiting a slide. Provide a text equivalent for important audio or imagery.
+3. Open a saved copy with networking disabled. Review the audience copy for accidental notes, hidden personal data and broken attachments. Test the link and QR separately if requested.
+4. When revising, change the requested section and any dependent numbers, references or links. Preserve the remaining approved structure. Keep one final revision across all delivered files.

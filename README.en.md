@@ -1,44 +1,73 @@
-# Ttok Slides
+# Ttok Slides · 똑딱슬라이드
 
-Turn a lesson idea into an interactive HTML presentation. Designed for teachers using Pickle and Meta Muse, with a portable [Agent Skill](skills/ttok-slides/SKILL.md) for other assistants.
+Give Pickle, Meta Muse or another AI agent a topic. The skill guides the agent through writing, coding, checking and delivering a presentation you can open in a browser. Use it for a proposal, launch, personal story, conference, research update, lesson or any other occasion.
 
-[한국어](README.md) · [Open the moon lab](https://arthong1.github.io/ttok-slides/moon.html#5) · [Download the skill](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip)
+[**Prompt builder (Korean)**](https://arthong1.github.io/ttok-slides/) · [Download the skill](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip) · [한국어](README.md) · [MIT](LICENSE)
 
-[![The moon lesson, drawn in code](docs/moon.jpg)](https://arthong1.github.io/ttok-slides/moon.html)
+| [A shorter Friday meeting](https://arthong1.github.io/ttok-slides/meeting.html) | [Remembering a city by sound](https://arthong1.github.io/ttok-slides/city.html) |
+|---|---|
+| [![A five-minute proposal](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![A short story about a city](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
+| Six slides. [Change preparation time](https://arthong1.github.io/ttok-slides/meeting.html#4) and see how much time the team saves. | Five slides. [Play three synthesized sounds](https://arthong1.github.io/ttok-slides/city.html#3) and picture the places they suggest. |
 
-## Paste this in your assistant
+## Start with one message
+
+Copy the text below to your agent. Change the topic and attach any material you want to include.
 
 ```text
-Install Ttok Slides from https://github.com/ARTHONG1/ttok-slides
-If installation is unavailable, read the SKILL.md in skills/ttok-slides and use it in this chat.
-Build a 20-minute science presentation in English for ages 10–12.
-Let students move the Moon along its orbit, predict its appearance and reveal the answer.
-Show three cover designs first. Give me one offline HTML file and the editable source.
+Use the ttok-slides skill. Install it if supported, or follow the guide in this chat.
+https://github.com/ARTHONG1/ttok-slides
+https://raw.githubusercontent.com/ARTHONG1/ttok-slides/main/skills/ttok-slides/SKILL.md
+
+I'm giving a five-minute talk at my book club on writing in the margins.
+Show the same passage highlighted once and annotated with a question once.
+Choose the design. Attach an offline HTML presentation with speaker notes and
+a separate audience HTML file without notes. Keep both private.
 ```
 
-You can also attach the [mobile starter](docs/start.md). Choose a theme, then ask for changes by slide number. In the player, use arrow keys or swipe, **F** for fullscreen, **O** for overview and themes, **N** for notes. Output is a standalone webpage, not a .pptx file.
+- To pick a design yourself, ask for three previews with your own opening slide.
+- To work from a report, attach it and name the decision or question that matters most. Ask the agent to cite data and flag gaps.
+- To revise, say which pages should stay unchanged. Ask for the source if you want to edit later.
 
-The [author's 40-slide workshop](https://arthong1.github.io/ai-agent-vibecoding/#30) inspired the project. The [nine-slide lunar lesson](docs/moon.html) is built with this skill. Its code-drawn model simplifies angles, scale and orbital speed. [NASA background](https://science.nasa.gov/moon/top-moon-questions/).
+If your chat cannot read links, attach the [skill ZIP](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip) or [short Korean guide](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/start.md). Registration, file generation and uploads depend on the host. A chat-only guide may need to be supplied again in a new conversation.
 
-## Use an Agent Skills client
+## Present or share
+
+Open presenter.html for your notes. Give audience.html to attendees. Both work offline as individual files. The slides use HTML, CSS and JavaScript. Editable PowerPoint export requires separate conversion.
+
+Use arrow keys or swipe to navigate, F for fullscreen, N for notes, O for overview and theme, Home and End for the first and last slide.
+
+> Publish only the audience copy for 24 hours. Give me the verified link, QR image, expiry with time zone, presenter HTML with the QR button and audience HTML.
+
+When uploads are authorized and available, the skill publishes one file anonymously to [here.now](https://here.now/docs). **Anyone with the link can view the presentation for up to 24 hours.** Keep the files for later. Remove confidential or unlicensed material. Embedded code and quiz answers can be inspected. Request a new link and QR for a revised deck.
+
+## More examples
+
+- [AI agents and vibe coding](https://arthong1.github.io/ai-agent-vibecoding/) is the original 40-slide workshop created by the author that inspired this project. [Try the whale demo](https://arthong1.github.io/ai-agent-vibecoding/#30).
+- [Moon phases](https://arthong1.github.io/ttok-slides/moon.html#5) and [comparing fractions](https://arthong1.github.io/ttok-slides/fractions.html#3) are interactive lessons created with the skill.
+
+## Agent setup
+
+Install with a compatible [Agent Skills](https://agentskills.io/) client or load the [skill folder](skills/ttok-slides).
 
 ```sh
 npx skills add ARTHONG1/ttok-slides --skill ttok-slides
 ```
 
-Or clone this repository. From its root, with Node.js 20+ and no package install:
+Agents with browser and download tools can use the [local converter](https://arthong1.github.io/ttok-slides/make.html) to generate files in the browser. This path does not publish anything.
+
+Node.js 20+ can build, publish and generate QR codes without additional packages.
 
 ```sh
-node --test tests/*.test.mjs
-cd skills/ttok-slides
-node scripts/draft.mjs assets/examples/moon.json preview.html
-node scripts/deliver.mjs assets/examples/moon.json classroom --lesson --theme=paper
+git clone https://github.com/ARTHONG1/ttok-slides.git
+cd ttok-slides/skills/ttok-slides
+node scripts/draft.mjs assets/examples/meeting.json preview.html
+node scripts/deliver.mjs assets/examples/meeting.json pack
 ```
 
-Open **teacher.html** for speaker cues and timing, or **student.html** to keep notes off the projector. Add `--public-24h` with a new output folder for authorized sharing. A verified delivery includes a QR button in the teacher file, PNG and SVG codes, the URL and the expiry time. Review delivery.json for warnings. Optional browser checks run with `--browser` when Playwright and Chromium are available.
+Review pack/delivery.json. For an authorized publication, use a fresh output directory and add `--public-24h`. The verified pack includes link.txt, qr.png and qr.svg. For development, run `npm test` at the repo root. Browser tests require `npm ci`, Chrome and `npm run test:browser`.
 
-Try the [fraction lab](https://arthong1.github.io/ttok-slides/fractions.html#3). Predict whether two thirds is greater than three fifths, then divide both bars into fifteenths. [Teaching design](skills/ttok-slides/references/design.md) · [Authoring guide](skills/ttok-slides/references/authoring.md) · [Publishing guide](skills/ttok-slides/references/publishing.md)
+**Version 2** defaults to presenter.html and audience.html. Use `--lesson` for a timed interactive class with extra checks and the previous teacher.html and student.html filenames.
 
-Optional anonymous publishing on [here.now](https://here.now/docs) requires command execution and outbound uploads. A public link lasts up to 24 hours. Save the offline file. Notes are stripped from this public copy, but answers and other embedded content remain accessible. Never publish student information. Available tools vary by assistant.
+[Design](skills/ttok-slides/references/design.md) · [Authoring](skills/ttok-slides/references/authoring.md) · [Portable use](skills/ttok-slides/references/portable.md) · [Publishing](skills/ttok-slides/references/publishing.md) · [Issues](https://github.com/ARTHONG1/ttok-slides/issues)
 
-[MIT](LICENSE) · [QR dependency license](skills/ttok-slides/scripts/vendor/LICENSE). The original workshop and its preview retain their respective rights.
+[MIT](LICENSE) for code and included decks. The [QR library](skills/ttok-slides/scripts/vendor/LICENSE) retains its MIT notice. The original linked workshop and its preview belong to their respective rights holders.

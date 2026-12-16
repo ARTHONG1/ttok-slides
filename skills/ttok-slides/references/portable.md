@@ -1,10 +1,18 @@
-# Portable use in a conversation
+# Pickle, Muse and other conversational agents
 
-When persistent installation isn't available, load the guide for this chat. Find the packaged skill at https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip or open https://arthong1.github.io/ttok-slides/start.md for Korean instructions. Inspect files before executing. Use the app's approval prompts where required.
+Apply [the Korean guide](https://arthong1.github.io/ttok-slides/start.md) in this conversation if installation is unavailable. If the host supports installation, use the [package](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip). Confirm capabilities by actually checking available tools. Handle file creation yourself.
 
-## File tools, no Node
+## Browser and download tools
 
-1. Read assets/player.html. Create JSON matching references/authoring.md with explicit lang, theme and slides. Replace a lab's file property with html containing the complete reviewed document. Inline local images as data URIs. Use only allowed fields. Strip private data from all fields before sharing.
-2. Start from the unmodified template twice. Set the html lang attribute, replace TTOK_DECK with compact JSON (replace every literal < in the serialized JSON with the six characters \u003c) and then TTOK_TITLE with the HTML-escaped title. For student.html remove all slide notes before serialization. Do not merge arbitrary code into the outer page.
-3. If template access fails, use the platform's own interactive artifact tool to create self-contained HTML with local CSS, SVG and JavaScript. Follow the same design and rehearsal rules. Prefer a working download to an untested block of code. Use the chat's normal file attachments.
-4. For a user-approved public link, use an available here.now publisher configured for anonymous 24-hour sites. Publish a single reviewed student copy named index.html from an otherwise empty folder. Verify the returned page and expiration and generate a QR for that exact public address with a local QR tool. Otherwise deliver offline HTML and state which sharing feature is unavailable. Never send files to a substitute hosting or QR service without consent. Do not describe a workspace preview as an anonymous link.
+1. Write the entire presentation following [authoring](authoring.md). Use inline svg plus alt for custom illustrations and html for self-contained demonstrations. Local file paths cannot be read by the converter. Do not paste any unreviewed executable content.
+2. Open [the converter](https://arthong1.github.io/ttok-slides/make.html) or the downloaded make.html. Fill the textarea #source with the JSON string. Click #create. Read #result and fix errors in the source. The conversion runs in the page.
+3. Use #next and #previous to check slides. Save the downloads from #speaker and #audience. Open the actual downloads and check navigation and notes. For design choices, generate short samples with the same message before producing full copies. Retain the chosen source for edits.
+4. Attach presenter.html and audience.html using the host file tools. Never give a converter address or a temporary blob URL as the presentation.
+
+## File or web-app tools only
+
+Use the app's file generator to create full standalone HTML with embedded CSS, inline SVG and JS. Implement keyboard and touch navigation, overview, full screen and speaker notes. Build a separate audience copy with the note data removed. Follow the same design and review process. If only text is supported, provide complete source and explain the limit.
+
+## Public sharing
+
+The converter generates files locally. When an authorized publication tool is available, follow [publishing](publishing.md). Publish only the reviewed audience copy. Check the anonymous URL, expiry and QR target before reporting success. If uploading is unavailable, deliver the files, state the limitation and omit the QR. Never substitute an app preview, a sample link or a different host without consent.

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{height:100dvh;margin:0;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5vw;color:#edf5ff;background:radial-gradient(circle at 85% 10%,#233e7b,#101f40 62%);font:500 clamp(16px,1.85vw,30px)/1.4 system-ui;border-radius:20px;padding:4vh 5vw;word-break:keep-all}
+label,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
+input{width:100%;margin:3vh 0;accent-color:#60f1d0;min-height:36px}
+button{font:inherit;cursor:pointer;padding:.5em .75em;background:#ffffff0d;border:1px solid #ffffff44;border-radius:10px;color:inherit}
+button[aria-pressed=true]{border-color:#79ffda;color:#79ffda}
+strong{display:block;font-size:clamp(38px,5vw,110px);letter-spacing:-.06em;color:#78f1ce}
+p{margin:.4em 0;color:#c3d7fd;font-size:.88em}output{font-weight:700;color:#78f1ce}
+@media(max-width:650px){body{grid-template-columns:1fr;gap:0}button{padding:.5em}section+section{border-top:1px solid #ffffff33;padding-top:20px}}
+</style>
+<section><label for="minutes">추가 준비 시간 <output id="val"></output></label><input id="minutes" type="range" min="0" max="45" step="1" value="5">
+<nav><button>5분</button><button>15분</button><button>30분</button><button>45분</button></nav></section>
+<section aria-live="polite"><span>4주 동안 팀 전체</span><strong id="sum"></strong><p id="math"></p><p>추가 회의에 쓰는 시간은 제외한 추정치입니다.</p></section>
+<script>
+const el=id=>document.getElementById(id),range=el("minutes"),buttons=document.querySelectorAll("button");
+function update(){
+ const n=Number(range.value),diff=(30-n)*12*4/60;
+ el("val").textContent=n+"분 / 주";
+ el("sum").textContent=Number(Math.abs(diff).toFixed(1))+"시간 "+(diff<0?"추가":diff===0?"차이":"절감");
+ el("sum").style.color=diff<0?"#ffbd93":"#78f1ce";
+ el("math").textContent="회의 24시간 감소 − 준비 "+Number((n*.8).toFixed(1))+"시간 증가";
+ for(const b of buttons)b.setAttribute("aria-pressed",n===parseInt(b.textContent));
+}
+range.oninput=update;for(const b of buttons)b.onclick=()=>{range.value=parseInt(b.textContent);update()};update()
+</script></html>

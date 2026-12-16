@@ -69,7 +69,7 @@ export async function audit(
         await p.evaluate((n) => jump(n), j);
         await p.locator("h1").waitFor();
         assert.equal(await p.locator("#notesBtn").isVisible(), !!s.notes, current + " note visibility");
-        if (s.image) await p.locator("img.art").evaluate((el) => el.decode());
+        if (s.image || s.svg) await p.locator("img.art").evaluate((el) => el.decode());
         if (s.type === "lab") {
           const f = await p.locator("iframe").elementHandle();
           const frame = await f.contentFrame();

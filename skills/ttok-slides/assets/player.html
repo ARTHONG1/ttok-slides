@@ -102,6 +102,26 @@ header nav{flex:none}#brand{max-width:59vw;overflow:hidden;white-space:nowrap;te
 .track button[aria-pressed=true]{color:var(--a);border-color:var(--a)}
 #stepText{min-height:3.4em;color:var(--ink);max-width:42em}
 @media(max-width:760px){#brand{max-width:40vw}header nav button{padding:.45em}.track{flex-wrap:wrap;gap:10px}.track button{flex:1 1 26%;gap:.3em}.brand{gap:.45em}.sequence h1{font-size:30px}}
+.figure{padding:3vh 0;border-block:1px solid var(--line)}
+.figure strong{display:block;color:var(--a);font-size:clamp(48px,min(10vw,17vh),180px);line-height:1.13;letter-spacing:-.075em;font-variant-numeric:tabular-nums;text-wrap:balance}
+.figure p{font-size:clamp(17px,1.8vw,38px);margin-top:1em}
+.compare h1,.timeline h1{font-size:clamp(30px,min(4.35vw,7vh),86px)}
+.compare table{width:100%;border-collapse:collapse;font-size:clamp(18px,min(2vw,3.3vh),42px);table-layout:fixed;text-align:left;margin-top:4vh}
+.compare th,.compare td{padding:.65em .6em;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th:first-child{width:21%;padding-left:0;color:var(--dim)}
+.compare thead th{color:var(--a);border-block:1px solid var(--a)}
+.compare th:last-child,.compare td:last-child{background:var(--wash)}
+.road{display:flex;margin:7vh 0 0;padding:0;list-style:none}
+.road li{flex:1;position:relative;border-top:2px solid var(--line);padding:1.7em 1.6vw 0 0}
+.road li:before{content:"";position:absolute;top:-.45em;left:0;width:.8em;height:.8em;border-radius:100%;background:var(--a);box-shadow:0 0 0 .35em var(--bg)}
+.road p{font-size:clamp(17px,1.65vw,38px)}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .compare table{font-size:clamp(14px,3.9vw,20px);margin-top:2.8vh}
+ .compare th,.compare td{padding:.7em .4em}
+ .road{display:block;margin:3vh 0 0 8px}.road li{border-left:2px solid var(--line);border-top:none;padding:0 0 1.1em 1.25em}
+ .road li:before{left:-.46em;top:.3em}.road h2{margin:.15em 0;font-size:1.25em}
+ .figure strong{font-size:clamp(46px,16vw,108px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app">
@@ -140,10 +160,10 @@ if(deck.sharing){
   const expired=!(cutoff.getTime()>Date.now());
   $('shareDetails').hidden=expired;
   $('share').textContent=expired?tr('만료','Expired'):'QR';
-  $('expiry').textContent=expired?tr('공개 링크가 만료됐어요. 저장한 수업 파일은 계속 사용할 수 있어요.','Link expired. Your offline copy still works.'):tr('공개 링크 · 최대 24시간 · 만료 시각 ','Public for up to 24 hours · expires ')+cutoff.toLocaleString(deck.lang==='ko'?'ko-KR':'en-US',{dateStyle:'medium',timeStyle:'short'})+' ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')';
+  $('expiry').textContent=expired?tr('공개 링크가 만료됐어요. 저장한 발표 파일은 계속 사용할 수 있어요.','Link expired. Your offline copy still works.'):tr('공개 링크 · 최대 24시간 · 만료 시각 ','Public for up to 24 hours · expires ')+cutoff.toLocaleString(deck.lang==='ko'?'ko-KR':'en-US',{dateStyle:'medium',timeStyle:'short'})+' ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')';
  };
- $('share').hidden=false;$('share').ariaLabel=tr('학생 공유 QR','Student QR');
- $('sharingTitle').textContent=tr('학생용 발표자료 · 노트 제외','Student slides · no notes');
+ $('share').hidden=false;$('share').ariaLabel=tr('공유용 QR','Audience QR');
+ $('sharingTitle').textContent=tr('공유용 발표자료 · 노트 제외','Shared slides · no notes');
  $('hideShare').ariaLabel=tr('닫기','Close');
  $('share').onclick=()=>{refresh();$('shareModal').showModal()};
  $('hideShare').onclick=()=>$('shareModal').close();
@@ -184,7 +204,17 @@ function jump(n){
  let content=copy,cl='split';
  if(['cover','visual'].includes(type)){
   if(type==='cover')cl+=' cover';
-  content+=s.image?'<img class="art" src="'+esc(s.image)+'" alt="'+esc(s.alt)+'">':'<canvas class="art" id="art" aria-hidden="true"></canvas>'
+  const image=s.svg?'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(s.svg):s.image;
+  content+=image?'<img class="art" src="'+esc(image)+'" alt="'+esc(s.alt)+'">':'<canvas class="art" id="art" aria-hidden="true"></canvas>'
+ }else if(type==='metric'){
+  cl='split metric';
+  content+='<div class="figure"><strong>'+esc(s.value)+'</strong><p>'+rich(s.caption)+'</p></div>';
+ }else if(type==='compare'){
+  cl='compare';
+  content+='<table><thead><tr><th scope="col">'+tr('기준','Criteria')+'</th>'+s.columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+s.rows.map(([h,a,b])=>'<tr><th scope="row">'+esc(h)+'</th><td>'+rich(a)+'</td><td>'+rich(b)+'</td></tr>').join('')+'</tbody></table>';
+ }else if(type==='timeline'){
+  cl='timeline';
+  content+='<ol class="road">'+s.items.map(([when,title,body])=>'<li><small>'+esc(when)+'</small><h2>'+rich(title)+'</h2><p>'+rich(body)+'</p></li>').join('')+'</ol>';
  }else if(type==='points'){
   cl='points';
   content+='<div class="row" style="--n:'+s.items.length+'">'+s.items.map(([h,p],j)=>'<div>'+(s.phases?'<canvas aria-hidden="true" class="phase"></canvas>':'')+'<small>'+pad(j+1)+'</small><h2>'+rich(h)+'</h2><p>'+rich(p)+'</p></div>').join('')+'</div>'

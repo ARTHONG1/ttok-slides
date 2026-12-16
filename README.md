@@ -1,93 +1,90 @@
-# 똑딱슬라이드  ·  Ttok Slides
+# 똑딱슬라이드 · Ttok Slides
 
-**피클과 뮤즈에게 수업을 부탁하면, 브라우저에서 바로 발표할 수 있는 HTML을 만드는 AI 에이전트 스킬입니다.** 학생은 직접 모형을 움직이고 퀴즈를 풀어요. 선생님은 한 파일에 담긴 수업 자료와 발표자 노트를 갖게 됩니다.
+**피클이나 뮤즈에게 발표 주제를 한 줄로 맡기세요.** 에이전트가 청중과 목적에 맞춰 내용을 구성하고, 브라우저에서 바로 발표할 수 있는 HTML을 코드로 만듭니다. 회의 제안, 제품 소개, 연구 발표, 여행기, 포트폴리오, 수업 등 어떤 주제든 시작할 수 있어요.
 
-[**시작 문장 복사하기 ↗**](https://arthong1.github.io/ttok-slides/)　·　[스킬 ZIP](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip)　·　[English](README.en.md)　·　[MIT](LICENSE)
+[**내 주제로 요청문 만들기 ↗**](https://arthong1.github.io/ttok-slides/)　·　[시작 파일](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/start.md)　·　[스킬 ZIP](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip)　·　[English](README.en.md)　·　[MIT](LICENSE)
 
-## 1. 피클이나 뮤즈에 이 문장을 보내세요
+| [금요일 회의, 30분으로 줄여볼까요?](https://arthong1.github.io/ttok-slides/meeting.html) | [도시를 소리로 기억하는 법](https://arthong1.github.io/ttok-slides/city.html) |
+|---|---|
+| [![금요일 회의 안건과 달력](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![도시의 밤과 소리](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
+| **5분 제안 · 6장**　준비 시간이 길어져도 회의를 줄인 효과가 있을까요? [계산해 보기](https://arthong1.github.io/ttok-slides/meeting.html#4) | **4분 이야기 · 5장**　눈을 감으면 어떤 장소가 떠오르나요? [코드로 만든 소리 듣기](https://arthong1.github.io/ttok-slides/city.html#3) |
+| [원고](skills/ttok-slides/assets/examples/meeting.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/meeting.html) | [원고](skills/ttok-slides/assets/examples/city.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/city.html) |
+
+## 처음 쓰는 분께
+
+1. [시작 페이지](https://arthong1.github.io/ttok-slides/)에서 **피클**, **뮤즈** 또는 **다른 AI**를 선택하세요.
+2. 발표 주제를 적으세요. 직접 고르고 싶다면 **디자인 시안 3개**에 체크하세요. 공개가 필요할 때만 **24시간 링크와 QR**을 켜세요.
+3. 요청문을 복사해 대화창에 붙여 넣으세요. 원고, 사진, 표가 있으면 그 대화에 함께 첨부하세요.
+
+아래 문장에서 마지막 두 줄만 바꿔 바로 보내도 됩니다.
 
 ```text
-똑딱슬라이드 스킬을 설치해 줘. 설치 기능이 없으면 아래 가이드를 읽고 이 대화에서 사용해 줘.
-준비되면 수업 주제와 대상, 발표 시간을 물어봐 줘.
+똑딱슬라이드 스킬을 설치해 줘. 이미 있으면 바로 사용하고,
+설치 기능이 없으면 이 가이드를 읽고 이번 대화에 적용해 줘.
 https://arthong1.github.io/ttok-slides/start.md
 https://github.com/ARTHONG1/ttok-slides
+
+디자인과 구성은 맡길게. 발표 노트가 있는 HTML과 노트가 빠진 공유용 HTML을 파일로 줘.
+이번 독서 모임에서 ‘왜 종이책에 메모하는가’를 주제로 5분 발표할 거야.
+같은 문장에 밑줄만 친 경우와 질문을 적은 경우를 나란히 보여 줘.
 ```
 
-- **피클**에서는 위 문장을 보낸 뒤 “똑딱슬라이드로 수업 자료 만들어 줘”라고 이어 가세요.
-- **뮤즈**에서는 [시작 파일](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/start.md)을 대화에 첨부하고 “이 파일의 방식으로 HTML 웹 앱을 만들어 줘”라고 해도 됩니다.
-- 새 대화에서 스킬이 보이지 않으면 시작 문장을 다시 보내세요. 설치·파일 실행·외부 공유 권한은 앱마다 다릅니다.
+링크를 열 수 없는 대화에서는 [시작 파일](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/start.md)을 첨부하고 “이 파일의 방식으로 발표자료를 만들어 줘”라고 요청하세요. 앱에 따라 스킬 등록, 코드 실행, 첨부와 외부 업로드 권한이 다릅니다. 한 대화에만 적용했다면 새 대화에서 다시 불러 주세요.
 
-## 2. 내 수업을 말해 주세요
+## 이렇게도 맡겨 보세요
 
-```text
-초등 6학년 과학 심화 수업으로 ‘달은 왜 매일 다른 모양으로 보일까요?’를
-20분, 9장으로 만들어 줘. 첫 장 디자인을 세 가지 보여 주면 고를게.
-달을 움직이면 지구에서 보는 모양도 바뀌게 해 줘.
-퀴즈는 정답을 공개할 때까지 색으로 힌트를 주지 말고,
-각 장의 노트에는 내가 던질 질문과 아이들의 예상 답변을 적어 줘.
-완성되면 교사용 HTML과 노트를 뺀 학생용 HTML을 각각 첨부해 줘.
-```
-
-| 원하는 것 | 이어서 보낼 문장 |
+| 상황 | 대화창에 보낼 말 |
 |---|---|
-| 첫 시안부터 완성까지 | “디자인은 알아서 골라서 바로 완성해 줘.” |
-| 부분 수정 | “5쪽에 보름달로 바로 가는 버튼을 추가해 줘. 나머지는 유지해 줘.” |
-| 오프라인 발표 | “인터넷 없이 열리는 HTML 한 파일과 수정용 원본을 줘.” |
-| 링크와 QR | “개인정보는 제외하고 학생용 자료를 24시간 공개해 줘. 주소, QR 이미지, 만료 시각과 QR 버튼이 있는 교사용 HTML도 줘.” |
+| 자료를 바탕으로 보고하기 | “첨부한 월간 보고서를 임원 회의용 7분 발표로 만들어 줘. 지난달과 달라진 지표와 오늘 결정할 일부터 보여 줘. 근거 없는 수치는 빼 줘.” |
+| 제품 소개 | “동네 책방에 정기 배송 서비스를 소개할 거야. 고객이 책을 고르고 받는 과정을 6장으로 보여 줘. 한 장에서 직접 장르를 고르게 해 줘.” |
+| 여행 이야기 | “첨부한 사진 다섯 장으로 부산 야간 산책기를 만들어 줘. 친구들 앞에서 3분 동안 말할 거야. 첫 장에서 걸었던 길을 선으로 그려 줘.” |
+| 발표 방향 고르기 | “첫 장에 실제 내용을 넣어서 차분한 인쇄물, 밝은 도해, 어두운 무대 분위기의 시안 세 가지를 보여 줘. 고른 뒤 진행해.” |
+| 수정하기 | “3쪽 비교표에 준비 시간도 넣어 줘. 관련 계산은 다시 확인하고 나머지 디자인은 유지해 줘. 수정용 원고도 같이 줘.” |
+| 수업 준비 | “초등 6학년에게 달의 모양이 달라지는 이유를 설명할 거야. 달을 움직이는 모형과 확인 문제 두 개를 넣어 줘.” |
 
-공개 배포에는 [here.now](https://here.now/docs)를 사용합니다. 외부 실행과 업로드가 가능한 환경에서 별도 호스팅 로그인 없이 링크를 만들 수 있어요. **누구나 열 수 있고 최대 24시간 후 만료됩니다.** 원본 HTML은 미리 저장하세요. 배포 스크립트는 노트를 제외하지만 본문, 사진, 퀴즈 정답은 공개될 수 있습니다. 학생 개인정보와 비공개 자료를 넣지 마세요.
+## 발표 당일
 
-## 3. 완성된 발표자료를 열어보세요
+**발표자용** `presenter.html`에는 말할 내용이 담깁니다. **공유용** `audience.html`은 발표 노트 데이터를 뺀 파일입니다. 내려받은 HTML은 각각 한 파일로 인터넷 없이 열립니다. 편집용 PowerPoint 파일이 필요하면 별도 변환이 필요합니다.
 
-| [AI 에이전트와 바이브코딩](https://arthong1.github.io/ai-agent-vibecoding/) | [달은 왜 매일 다른 모양으로 보일까요?](https://arthong1.github.io/ttok-slides/moon.html) |
-|---|---|
-| [![고래 3D 시뮬레이션](docs/whale.jpg)](https://arthong1.github.io/ai-agent-vibecoding/#30) | [![달의 위상 수업 표지](docs/moon.jpg)](https://arthong1.github.io/ttok-slides/moon.html) |
-| **제작자가 직접 만든 원작 · 40장** | **이 스킬로 만든 수업 예제 · 9장** |
-| [30쪽 고래 시연](https://arthong1.github.io/ai-agent-vibecoding/#30) · [38쪽 전송 항목 퀴즈](https://arthong1.github.io/ai-agent-vibecoding/#38) | [5쪽 달 움직이기](https://arthong1.github.io/ttok-slides/moon.html#5) · [7쪽 확인 문제](https://arthong1.github.io/ttok-slides/moon.html#7) · [HTML 받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/moon.html) |
+← → 또는 스와이프로 이동 · **F** 전체화면 · **N** 노트 · **O** 목차와 테마 · **Home**과 **End** 첫 장과 끝 장
 
-첫 번째 교안에서 영감을 얻어 이 스킬을 만들었습니다. 두 번째 교안은 [수업 원고](skills/ttok-slides/assets/examples/moon.json)와 [모형 코드](skills/ttok-slides/assets/examples/moon-lab.html)를 합쳐 만든 약 32KB의 HTML입니다. 과학 내용은 [NASA의 달 설명](https://science.nasa.gov/moon/top-moon-questions/)을 참고했습니다. 달의 위치, 거리, 밝기는 수업용으로 단순화했어요.
+공개하고 싶을 때는 다음과 같이 부탁하세요.
 
-**발표 조작**　← → 또는 좌우 스와이프로 이동 · F 전체화면 · N 노트 · O 목차와 테마 · 첫 장과 끝 장은 Home과 End
+> 공유용 자료만 24시간 공개해 줘. 실제로 열리는 링크와 QR 이미지, 만료 시각, QR 버튼이 있는 발표자용 HTML과 공유용 HTML을 줘.
 
-### 수학 수업도 열어 보세요
+업로드가 가능한 환경에서는 [here.now](https://here.now/docs)에 별도 호스팅 로그인 없이 공유용 파일 하나를 올립니다. **주소를 아는 누구나 접근할 수 있고 링크와 QR은 공개 후 최대 24시간 유효합니다.** 내려받은 파일은 만료되지 않아요. 본문과 이미지, 코드에 담긴 정보까지 공개되므로 기밀과 개인정보를 제외하세요. 파일 생성만 가능한 환경에서는 HTML을 받으세요.
 
-[![2/3와 3/5를 같은 단위로 잘라 보는 수학 수업](docs/fractions.jpg)](https://arthong1.github.io/ttok-slides/fractions.html)
+## 더 많은 발표 예시
 
-[6장 전체 보기](https://arthong1.github.io/ttok-slides/fractions.html) · [3쪽 막대 조작하기](https://arthong1.github.io/ttok-slides/fractions.html#3) · [원고와 교사 발문](skills/ttok-slides/assets/examples/fractions.json)
+- [AI 에이전트와 바이브코딩](https://arthong1.github.io/ai-agent-vibecoding/)은 제작자가 직접 만든 40장짜리 원작으로, 이 스킬을 만들게 된 계기입니다. [고래 시연](https://arthong1.github.io/ai-agent-vibecoding/#30)과 [전송 항목 퀴즈](https://arthong1.github.io/ai-agent-vibecoding/#38)를 열어 보세요.
+- [달은 왜 매일 다른 모양으로 보일까요?](https://arthong1.github.io/ttok-slides/moon.html)　스킬로 만든 9장짜리 과학 수업입니다. [5쪽 모형](https://arthong1.github.io/ttok-slides/moon.html#5)은 [NASA의 달 설명](https://science.nasa.gov/moon/top-moon-questions/)을 참고해 거리와 밝기를 단순화했습니다.
+- [분모가 다른 분수 비교](https://arthong1.github.io/ttok-slides/fractions.html)　6장짜리 수학 수업입니다. [3쪽 막대](https://arthong1.github.io/ttok-slides/fractions.html#3)의 칸을 바꿔 보세요.
 
-### 다른 주제에도 이렇게 요청하세요
+## 다른 에이전트와 개발자
 
-> **수학**　초등 5학년에게 분모가 다른 분수를 설명할 거야. 같은 크기의 두 막대를 나누고 색칠해서 2/3와 3/5를 비교하는 활동을 넣어 줘.
-
-> **교사 연수**　신규 교사를 위한 15분 발표야. 가상의 학생 답안에서 AI에 보내도 될 항목을 직접 선택하는 실습을 넣어 줘. 실제 학생 자료는 쓰지 마.
-
-> **발표·회의**　독서 프로그램 운영안을 5분 동안 설명할 거야. 일정, 예상 비용과 결정할 안건을 6장에 담아 줘. 제공한 자료에 없는 숫자는 만들지 마.
-
-## 다른 AI 에이전트와 개발자
-
-[Agent Skills](https://agentskills.io/) 호환 도구에서는 다음 명령으로 설치하거나 [스킬 폴더](skills/ttok-slides)를 사용하세요.
+[Agent Skills](https://agentskills.io/) 호환 도구에서 [스킬 폴더](skills/ttok-slides)를 등록하거나 다음 명령으로 설치하세요.
 
 ```sh
 npx skills add ARTHONG1/ttok-slides --skill ttok-slides
 ```
 
-저장소에서 직접 실행할 때는 Node.js 20 이상만 있으면 됩니다. 별도 패키지 설치 없이 아래 명령으로 수업을 만들 수 있어요.
+브라우저 조작과 파일 다운로드가 가능한 에이전트는 [HTML 변환기](https://arthong1.github.io/ttok-slides/make.html)에서 원고를 직접 변환할 수 있습니다. 변환 과정은 브라우저 안에서 실행됩니다. 이 경로에서는 파일만 생성합니다.
+
+저장소에서 직접 실행하려면 Node.js 20 이상을 사용하세요. 기본 생성, 배포와 QR에는 별도 패키지가 필요 없습니다.
 
 ```sh
 git clone https://github.com/ARTHONG1/ttok-slides.git
-cd ttok-slides
-node --test tests/*.test.mjs
-cd skills/ttok-slides
-node scripts/draft.mjs assets/examples/moon.json preview.html
-node scripts/deliver.mjs assets/examples/moon.json classroom --lesson
+cd ttok-slides/skills/ttok-slides
+node scripts/draft.mjs assets/examples/meeting.json preview.html
+node scripts/deliver.mjs assets/examples/meeting.json pack
 ```
 
-교사용 `classroom/teacher.html`에는 발표 노트와 장별 시간이 있고, `classroom/student.html`에는 학생이 볼 자료만 들어 있습니다. `delivery.json`에서 검사 결과를 확인하세요. 학생용 파일을 공개할 때는 새 폴더 이름과 `--public-24h` 옵션을 사용하세요.
+결과 폴더의 `delivery.json`에서 검사 결과를 확인하세요. 공개를 허가받은 경우에만 새 결과 폴더 이름으로 `--public-24h`를 추가하세요. 공개본을 확인한 뒤 주소, 만료 시각, 휴대폰용 PNG와 인쇄용 SVG를 생성합니다. 수정본을 공개할 때는 새 주소와 QR을 사용하세요.
 
-공개본이 확인되면 **교사용 HTML 오른쪽 위 QR 버튼**에서 주소 복사, QR 저장과 만료 시각 확인이 가능합니다. 휴대폰에는 `qr.png`, 인쇄에는 `qr.svg`를 쓰세요. 코드는 공개 자료에 교사용 노트를 넣지 않습니다. 수정 후에는 새 주소와 QR을 함께 배포하세요.
+**2.0 변경 사항**　기본 파일명은 `presenter.html`과 `audience.html`입니다. 시간과 활동이 있는 수업은 `--lesson`을 지정하면 수업 검사와 기존 파일명 `teacher.html`, `student.html`을 사용합니다.
 
-[수업 설계와 검토](skills/ttok-slides/references/design.md) · [제작 규칙](skills/ttok-slides/references/authoring.md) · [공개 배포](skills/ttok-slides/references/publishing.md) · [스킬 지침](skills/ttok-slides/SKILL.md)
+[스킬 지침](skills/ttok-slides/SKILL.md) · [발표 설계](skills/ttok-slides/references/design.md) · [원고 형식](skills/ttok-slides/references/authoring.md) · [브라우저 사용법](skills/ttok-slides/references/portable.md) · [공개 배포](skills/ttok-slides/references/publishing.md)
 
-수업 아이디어나 개선점을 [Issues](https://github.com/ARTHONG1/ttok-slides/issues)에 남겨 주세요. 수업에서 유용했다면 ⭐로 저장해 두세요.
+도움이 됐다면 ⭐로 저장해 두세요. 개선 제안과 재현 가능한 오류는 [Issues](https://github.com/ARTHONG1/ttok-slides/issues)에 남겨 주세요. 비공개 원고는 제외해 주세요.
 
-코드와 달·분수 수업 예제에는 [MIT 라이선스](LICENSE)를 적용합니다. [QR 코드 라이브러리](skills/ttok-slides/scripts/vendor/LICENSE)는 별도 MIT 고지를 따릅니다. 링크한 기존 교안과 해당 미리보기의 권리는 각 저작권자에게 있습니다.
+코드와 포함된 발표 예제에는 [MIT 라이선스](LICENSE)를 적용합니다. [QR 라이브러리](skills/ttok-slides/scripts/vendor/LICENSE)는 자체 MIT 고지를 따릅니다. 링크한 원작과 그 미리보기의 권리는 각 저작권자에게 있습니다.

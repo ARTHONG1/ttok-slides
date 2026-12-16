@@ -4,8 +4,8 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      publish_moon:
-        description: "Publish only the public Moon sample on here.now for 24 hours"
+      publish_meeting:
+        description: "Publish only the public meeting sample on here.now for 24 hours"
         type: boolean
         default: false
 permissions:
@@ -25,14 +25,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run test:browser
       - name: Build, publish and verify the public sample
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_moon
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_meeting
         run: |
-          node skills/ttok-slides/scripts/deliver.mjs skills/ttok-slides/assets/examples/moon.json lesson-kit --lesson --public-24h
-          node tests/readback.mjs lesson-kit
+          node skills/ttok-slides/scripts/deliver.mjs skills/ttok-slides/assets/examples/meeting.json presentation-kit --public-24h
+          node tests/readback.mjs presentation-kit
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_moon
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_meeting
         with:
-          name: verified-moon
-          path: lesson-kit/
+          name: verified-meeting
+          path: presentation-kit/
           retention-days: 1
           if-no-files-found: error
