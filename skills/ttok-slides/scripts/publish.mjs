@@ -1,5 +1,6 @@
 // A single, anonymous public deployment. Never reads account keys or uploads a directory.
 import { prepare, render } from "./build.mjs";
+import { checkPublic } from "./model.mjs";
 import { qr } from "./qr.mjs";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
@@ -60,6 +61,7 @@ export async function verify(
   return false;
 }
 export async function publishDeck(d, { request = fetch, pending = () => {} } = {}) {
+  checkPublic(d);
   const html = render(d, { publicCopy: true });
   const meta = {
     path: "index.html",

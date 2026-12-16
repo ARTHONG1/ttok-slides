@@ -27,7 +27,7 @@ jobs:
       - name: Build, publish and verify the public sample
         if: github.event_name == 'workflow_dispatch' && inputs.publish_meeting
         run: |
-          node skills/ttok-slides/scripts/deliver.mjs skills/ttok-slides/assets/examples/meeting.json presentation-kit --public-24h
+          node skills/ttok-slides/scripts/auto.mjs skills/ttok-slides/assets/examples/meeting.json presentation-kit
           node tests/readback.mjs presentation-kit
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.publish_meeting

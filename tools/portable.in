@@ -19,11 +19,16 @@ button,a{display:inline-block;border-radius:10px;padding:10px 16px;color:#faffff
 iframe{pointer-events:none;position:absolute;inset:0;width:1280px;height:720px;border:0;transform-origin:top left}
 #result{white-space:pre-line;overflow-wrap:anywhere;color:#aeeadf}
 @media(max-width:780px){main{grid-template-columns:1fr}textarea{height:200px}}
+[hidden]{display:none!important}
+details{margin-top:18px;border:1px solid #374d6b;padding:16px;border-radius:12px}summary{cursor:pointer;font-weight:700}
+input{box-sizing:border-box;width:100%;background:#051020;color:#fff;padding:10px;border-radius:9px;border:1px solid #53698a;font-size:16px}
+#verify{margin-top:10px;background:#82f2db;color:#071326}#qrImage{display:block;width:min(100%,230px);margin:10px 0}
+#publicURL{overflow-wrap:anywhere}#verifyResult{color:#82f2db}#handoff p{font-size:14px}#send{display:flex;gap:14px;flex-wrap:wrap}
 </style></head>
 <body>
 <b>TTOK SLIDES　/　HTML</b>
-<h1>발표자용과 공유용을 한 번에</h1>
-<p>에이전트가 작성한 발표 원고를 이 브라우저에서 HTML로 변환합니다. 원고를 서버에 저장하거나 공개하지 않습니다.</p>
+<h1>발표 파일과 공유 링크, QR까지</h1>
+<p>에이전트가 작성한 발표 원고를 이 브라우저에서 HTML로 변환합니다. 이 페이지는 원고를 전송하지 않습니다. 외부 공유는 별도 게시 탭에서 진행합니다.</p>
 <main>
 <section>
 <label for="source">발표 원고 JSON · Presentation JSON</label>
@@ -37,7 +42,17 @@ iframe{pointer-events:none;position:absolute;inset:0;width:1280px;height:720px;b
 <div id="output" hidden>
 <div id="window"><iframe title="공유용 슬라이드 미리보기" sandbox="allow-scripts" inert tabindex="-1"></iframe></div>
 <div class="line"><button id="previous">← 이전 장</button><span id="page"></span><button id="next">다음 장 →</button></div>
-<div class="line"><a id="speaker" download="presenter.html">발표자용 HTML 저장</a><a id="audience" download="audience.html">공유용 HTML 저장</a></div>
+<details id="publish"><summary>웹앱 링크와 QR 만들기 · 에이전트용</summary>
+<p>공개가 허용된 자료만 사용하세요. 익명 게시물은 검색과 공개 목록에 보일 수 있습니다. HTML 파일만 필요하면 이 단계를 건너뛰세요.</p>
+<div class="line"><a id="upload" download="index.html">게시용 index.html 저장</a><button id="copyHTML">게시용 HTML 복사</button></div>
+<p>① <a target="_blank" rel="noreferrer" href="https://htmlkin.io/en">게시 탭 열기 ↗</a> 로그인하지 않은 상태에서 index.html을 올리거나 Paste HTML로 게시하세요. 24시간 익명 게시인지 확인하세요.</p>
+<p>② 발급된 공개 주소 끝에 <b>#check</b>를 붙여 새 탭에서 여세요. 표시되는 확인값 전체를 아래에 넣으세요.</p>
+<label for="proof">공개 화면의 발표 확인값</label><input id="proof" autocomplete="off" spellcheck="false">
+<button id="verify">주소 확인 및 QR 생성</button>
+<p id="verifyResult" role="status"></p>
+<div id="handoff" hidden><a id="publicURL" target="_blank" rel="noreferrer"></a><div id="send"><img id="qrImage" alt="공유용 웹앱 QR"><div><p id="limit"></p><a id="png" download="qr.png">QR 이미지 저장</a></div></div></div>
+</details>
+<div class="line" style="margin-top:15px"><a id="speaker" download="presenter.html">발표자용 HTML 저장</a><a id="audience" download="audience.html">공유용 HTML 저장</a></div>
 <small>공유용에는 발표자 노트가 없습니다. 파일을 열어 브라우저에서 발표하세요. 이 미리보기 주소로는 결과물을 공유할 수 없습니다.</small>
 </div>
 </section>
@@ -50,11 +65,14 @@ const find=id=>document.getElementById(id);
 const source=find("source"),frame=document.querySelector("iframe"),output=find("output");
 const resize=()=>frame.style.transform="scale("+find("window").clientWidth/1280+")";
 new ResizeObserver(resize).observe(find("window"));
+__HANDOFF__
+find("publish").open=location.hash==="#auto";
 function clearFiles(){
- for(const id of ["speaker","audience"]){
+ current=null; clearReceipt();find("proof").value="";
+ for(const id of ["speaker","audience","upload"]){
   const a=find(id);if(a.href)URL.revokeObjectURL(a.href);a.removeAttribute("href")
  }
- frame.removeAttribute("srcdoc");output.hidden=true;find("empty").hidden=false;find("result").textContent=""
+ frame.remove();frame.removeAttribute("srcdoc");output.hidden=true;find("empty").hidden=false;find("result").textContent=""
 }
 source.oninput=clearFiles;
 find("create").onclick=()=>{
@@ -66,13 +84,14 @@ find("create").onclick=()=>{
   const report=review(d);
   if(report.errors.length)throw Error(report.errors.join("\n"));
   const p=formatDeck(player,d),a=formatDeck(player,d,{publicCopy:true});
-  for(const [id,html] of [["speaker",p],["audience",a]]){
-   find(id).href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}))
-  }
+  current={deck:d,presenter:p,audience:a,data:JSON.parse(a.split('id="deck">')[1].split("<"+"/script>")[0])};
+  setFile("speaker",p);setFile("audience",a);
+  prepareUpload();
   find("empty").hidden=true;output.hidden=false;
   let index=0;
   const present=()=>{
    frame.srcdoc=a.replace(/\nroute\(\);\n<\/script>/,"\njump("+index+");\n<"+"/script>");
+   if(!frame.isConnected)find("window").append(frame);
    find("previous").disabled=index===0;find("next").disabled=index===report.slides-1;
    find("page").textContent=(index+1)+" / "+report.slides;
    resize()

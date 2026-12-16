@@ -160,7 +160,7 @@ if(deck.sharing){
   const expired=!(cutoff.getTime()>Date.now());
   $('shareDetails').hidden=expired;
   $('share').textContent=expired?tr('만료','Expired'):'QR';
-  $('expiry').textContent=expired?tr('공개 링크가 만료됐어요. 저장한 발표 파일은 계속 사용할 수 있어요.','Link expired. Your offline copy still works.'):tr('공개 링크 · 최대 24시간 · 만료 시각 ','Public for up to 24 hours · expires ')+cutoff.toLocaleString(deck.lang==='ko'?'ko-KR':'en-US',{dateStyle:'medium',timeStyle:'short'})+' ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')';
+  $('expiry').textContent=expired?tr('공개 링크가 만료됐어요. 저장한 발표 파일은 계속 사용할 수 있어요.','Link expired. Your offline copy still works.'):(deck.sharing.estimated?tr('최대 24시간 · 사용 권장 기한 ','Up to 24 hours · use by '):tr('공개 링크 · 최대 24시간 · 만료 시각 ','Public for up to 24 hours · expires '))+cutoff.toLocaleString(deck.lang==='ko'?'ko-KR':'en-US',{dateStyle:'medium',timeStyle:'short'})+' ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')';
  };
  $('share').hidden=false;$('share').ariaLabel=tr('공유용 QR','Audience QR');
  $('sharingTitle').textContent=tr('공유용 발표자료 · 노트 제외','Shared slides · no notes');

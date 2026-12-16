@@ -1,4 +1,4 @@
 interface:
   display_name: "Ttok Slides"
-  short_description: "Turn any topic into an offline HTML presentation"
-  default_prompt: "Use $ttok-slides to turn my topic into a finished HTML presentation tailored to the audience, with presenter notes and a separate audience file."
+  short_description: "Create HTML slides with a web link and QR image"
+  default_prompt: "Use $ttok-slides to turn my topic into a finished HTML presentation tailored to the audience, with offline files, a verified public link and QR for public-safe content when authorized."

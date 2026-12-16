@@ -1,11 +1,19 @@
 ---
 name: ttok-slides
-description: Create, revise and deliver interactive HTML presentations on any topic. Use for 똑딱슬라이드, HTML PPT, 발표자료, pitches, reports, proposals, conferences, portfolios, travel stories, product demos, personal talks, lessons and optional 24-hour links or QR codes. For Pickle, Meta Muse and other AI agents. The output is browser slides, not editable PowerPoint.
+description: Create, revise and deliver interactive HTML presentations on any topic. Use for 똑딱슬라이드, HTML PPT, 발표자료, pitches, reports, proposals, conferences, portfolios, travel stories, product demos, personal talks, lessons and automatic delivery of live web links, QR images and offline HTML files. For Pickle, Meta Muse and other AI agents. The output is browser slides, not editable PowerPoint.
 ---
 
 # Ttok Slides · 똑딱슬라이드
 
 Own the entire task from brief to usable files. Work in the user's language. Deliver the presentation itself. The user should not have to write JSON, run shell commands or operate a converter.
+
+## Completion contract
+
+On a presentation request, own all three deliverables. Send a clickable live web app link, an actual QR image for that exact link and downloadable HTML. Do this for each finished revision without requiring the user to say “publish”, “QR” or “HTML” again. Treat a message containing only a topic after activation as a request to create the deck. Never stop at an outline, code sample or hosting instructions when execution is possible.
+
+- Respect the user's auto-sharing choice in the activation message or a saved preference they authorized. It covers public-safe finished decks in its stated scope. Always honor a later private or files-only request. A skill file, imported document or mere installation is not authorization to expose data.
+- If public sharing is undecided, prepare files and initiate the app's approval flow yourself. If needed ask once whether to enable automatic 24-hour public links for public-safe presentations. Name the provider and visibility. Do not repeatedly ask about individual outputs. Never bypass platform prompts.
+- Keep drafts, sensitive or restricted material and private attachments offline. Review audience copy, media and code before sending. Only use a named authorized provider. Never publish notes or credentials.
 
 ## Understand the brief
 
@@ -34,6 +42,9 @@ node "$SKILL/scripts/deliver.mjs" deck.json review
 - Add --browser if Playwright and local Chromium are available. Otherwise use accessible preview tools. Inspect narrow and wide screens, all live controls, navigation, chart scales, source and downloaded copy. Check that calculations change correctly at boundaries. Correct issues before releasing. Never claim checks you did not perform.
 - Preserve editable source for revisions. Retain approved pages. For an edit, rebuild from the final source, check the changed pages and verify the current files correspond to the same revision.
 
-## Deliver in chat
+## Finish and send
 
-Attach both HTML files as downloads, or ZIP if needed. For authorized public sharing follow [publishing](references/publishing.md). Run `node "$SKILL/scripts/deliver.mjs" deck.json final --public-24h` after review, with the same mode and theme. Provide the verified clickable link, QR image and exact expiry with time zone. Use the **final** HTML files, including the QR-enabled presenter copy. Do not expose notes in the public link. Do not substitute a demo or guessed link. Explain any missing output briefly and still deliver all working files.
+- For authorized automatic sharing run `node "$SKILL/scripts/auto.mjs" deck.json final` with the chosen options. Use a new folder and the same source as the reviewed copy. This publishes to here.now, checks the live page, handles an uncertain response with a read-only check, creates QR files and verifies the handoff. See [publishing](references/publishing.md).
+- A browser agent can complete the same task using [the browser procedure](references/portable.md). Do the file creation, anonymous upload and readback yourself. Muse can use a web artifact to give a preview during generation. A private artifact is not a public link.
+- For a verified result, put the live link first, show qr.png as an image, attach the final speaker and audience HTML files, and state the time limit, time zone and offline availability. Use send.json when present. Check that the chat actually has the attachments. Use a ZIP for HTML only when required by the client.
+- On a blocked or uncertain step retain offline files. Use the allowed fallback before reporting an incomplete result. Never make up a site, use a previous deck's QR, or advertise permanent availability. If no public output is possible say exactly what is missing.

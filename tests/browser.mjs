@@ -31,9 +31,12 @@ try {
     await (await download).saveAs(filename);
   }
   await p.goto(href("docs/index.html"));
+  assert.ok(await p.isChecked("#online"));
+  assert.match(await p.inputValue("#prompt"), /QR 이미지/);
   for (const width of [390, 1280]) {
     await p.setViewportSize({ width, height: width === 390 ? 844 : 720 });
     await p.reload();
+    await p.check("#online");
     await p.fill("#topic", "친구들과 떠나는 기차 여행, 4분");
     await p.locator(".tabs button").nth(1).click();
     const before = await p.inputValue("#prompt");
@@ -41,8 +44,13 @@ try {
       before.startsWith("뮤즈야") &&
         before.includes("친구들과 떠나는 기차 여행") &&
         !before.includes("수업") &&
-        before.includes("외부에 공개하지 마"),
+        before.includes("따로 요청하지 않아도") &&
+        before.includes("QR 이미지") &&
+        before.includes("HTMLkin"),
     );
+    await p.uncheck("#online");
+    assert.match(await p.inputValue("#prompt"), /외부에 공개하지 마/);
+    assert.ok(!(await p.inputValue("#prompt")).includes("익명으로 공개"));
     await p.check("#online");
     await p.check("#draft");
     assert.match(await p.inputValue("#prompt"), /24시간/);
@@ -80,6 +88,52 @@ try {
     readFileSync(join(dir, "talk-public.html"), "utf8"),
     build(skill + "/assets/examples/meeting.json", { publicCopy: true }),
   );
+  await p.locator("#publish summary").click();
+  await download("#upload", join(dir, "index.html"));
+  const hosted = readFileSync(join(dir, "index.html"), "utf8");
+  assert.ok(!hosted.includes('"notes":'));
+  const base = "https://test-talk.htmlkin.io/";
+  const site = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  site.setDefaultTimeout(6000);
+  await site.route(base, (r) => r.fulfill({ contentType: "text/html", body: hosted }));
+  await site.goto(base + "#check");
+  const proof = await site.locator("dialog input").inputValue();
+  await site.locator("dialog button").last().click();
+  await site.goto(base + "#4");
+  await site.frameLocator("iframe").locator("#sum").waitFor();
+  await site.locator("#next").scrollIntoViewIfNeeded();
+  const rect = await site.locator("#next").boundingBox();
+  assert.ok(rect.y + rect.height <= 844 - 60);
+  await site.close();
+  await p.fill("#proof", proof.replace("test-talk", "wrong-deck"));
+  await p.click("#verify");
+  await p.getByText("공개 주소와 현재 발표가 일치하지 않습니다.").waitFor();
+  assert.equal(await p.isVisible("#png"), false);
+  await p.fill("#proof", proof);
+  await p.click("#verify");
+  await download("#png", join(dir, "mobile.png"));
+  const shot = PNG.sync.read(readFileSync(join(dir, "mobile.png")));
+  assert.equal(jsQR(shot.data, shot.width, shot.height).data, base);
+  assert.equal(await p.getAttribute("#publicURL", "href"), base);
+  await download("#speaker", join(dir, "verified.html"));
+  const verified = JSON.parse(
+    readFileSync(join(dir, "verified.html"), "utf8").split('id="deck">')[1].split("</script>")[0],
+  );
+  assert.equal(verified.sharing.url, base);
+  assert.equal(verified.sharing.png, readFileSync(join(dir, "mobile.png")).toString("base64"));
+  await p.fill("#proof", proof.replace(/\|\d+\|/, "|1|"));
+  await p.click("#verify");
+  assert.equal(await p.isVisible("#png"), false);
+  await p.fill(
+    "#source",
+    JSON.stringify({ title: "기밀", slides: [{ type: "focus", title: "사내 전용" }] }),
+  );
+  await p.click("#create");
+  assert.equal(await p.getAttribute("#upload", "href"), null);
+  assert.equal(await p.isVisible("#audience"), true);
   await p.fill("#source", "{}");
   await p.click("#create");
   assert.ok(!(await p.isVisible("#audience")));

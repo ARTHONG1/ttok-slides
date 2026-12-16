@@ -212,3 +212,41 @@ test("reject malformed comparison, timeline, metric or unsafe SVG", () => {
     assert.throws(() => validate({ ...deck, slides: [{ title: "Claim", ...slide }] }));
   validate({ ...deck, slides: [{ type: "focus", title: "Open the gallery in May" }] });
 });
+
+import { finish, handoff } from "../skills/ttok-slides/scripts/auto.mjs";
+import { writeFileSync } from "node:fs";
+test("one agent action returns a matching chat packet and recovers uncertain finalization once", async (t) => {
+  for (const fail of [false, true]) {
+    const request = host({ fail }),
+      dir = tmp(t);
+    const out = await finish(file, dir, { request });
+    assert.equal(out.complete, true);
+    assert.ok(out.message.includes(url));
+    assert.deepEqual(out.attachments, ["qr.png", "presenter.html", "audience.html"]);
+    assert.equal(out.inlineImage, "qr.png");
+    assert.deepEqual(out, JSON.parse(read(join(dir, "send.json"))));
+    assert.deepEqual(request.log, ["POST", "PUT", "POST", "GET"]);
+    writeFileSync(join(dir, "qr.png"), "stale");
+    assert.throws(() => handoff(dir), /do not match/);
+  }
+});
+test("auto prevents publication of private material, keeps both files and never issues an unverified QR", async (t) => {
+  const dir = tmp(t),
+    request = host();
+  const src = dir + ".json";
+  writeFileSync(
+    src,
+    JSON.stringify({ title: "대외비", slides: [{ type: "focus", title: "문의 010-0000-0000" }] }),
+  );
+  await assert.rejects(finish(src, dir, { request }), /Private material/);
+  assert.equal(request.log.length, 0);
+  for (const name of ["presenter.html", "audience.html"]) assert.ok(existsSync(join(dir, name)));
+  for (const name of ["qr.png", "send.json", "link.txt"]) assert.ok(!existsSync(join(dir, name)));
+});
+test("a blocked upload never sends a false success packet", async (t) => {
+  const dir = tmp(t),
+    request = async () => new Response(null, { status: 403 });
+  await assert.rejects(finish(file, dir, { request }), /403/);
+  assert.ok(existsSync(join(dir, "audience.html")));
+  assert.ok(!existsSync(join(dir, "send.json")) && !existsSync(join(dir, "qr.png")));
+});

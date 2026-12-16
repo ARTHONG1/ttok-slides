@@ -178,3 +178,22 @@ export function formatDeck(template, source, { publicCopy = false, sharing } = {
     .replace("TTOK_TITLE", () => title);
 }
 export { check, text, goodLab };
+
+// An extra check for common identifiers, never a substitute for reviewing slides and artwork.
+export function checkPublic(d) {
+  const copy = structuredClone(d);
+  for (const slide of copy.slides) delete slide.notes;
+  const content = JSON.stringify(copy);
+  check(
+    !/(?:대외비|공개\s*금지|비공개\s*(?:문서|자료)|외부\s*(?:공유|배포)\s*금지|사내\s*(?:전용|한정)|strictly confidential|internal use only|do not (?:publish|distribute))/i.test(
+      content,
+    ),
+    "Private material detected. Keep files offline.",
+  );
+  check(
+    !/(?:\b\d{6}-[1-8]\d{6}\b|\b01[016789][ -]?\d{3,4}[ -]?\d{4}\b|[\w.+-]+@[a-z\d.-]+\.[a-z]{2,}\b|-----BEGIN [\w ]*PRIVATE KEY-----|\b(?:ghp_|github_pat_|sk-)[a-z\d_-]{18,})/i.test(
+      content,
+    ),
+    "Possible personal data or credentials. Review the source and keep files offline.",
+  );
+}

@@ -11,7 +11,7 @@ Give Pickle, Meta Muse or another AI agent a topic. The skill guides the agent t
 
 ## Start with one message
 
-Copy the text below to your agent. Change the topic and attach any material you want to include.
+Copy the text below to your agent. Change the topic and attach any material you want to include. The example enables automatic public sharing for this conversation. Replace that permission with “Keep this offline” for private presentations.
 
 ```text
 Use the ttok-slides skill. Install it if supported, or follow the guide in this chat.
@@ -20,8 +20,10 @@ https://raw.githubusercontent.com/ARTHONG1/ttok-slides/main/skills/ttok-slides/S
 
 I'm giving a five-minute talk at my book club on writing in the margins.
 Show the same passage highlighted once and annotated with a question once.
-Choose the design. Attach an offline HTML presentation with speaker notes and
-a separate audience HTML file without notes. Keep both private.
+For public-safe work in this conversation, I authorize anonymous publication of
+the audience copy on here.now or HTMLkin for up to 24 hours. Always send the
+verified link, QR image, expiry, presenter HTML with notes and audience HTML.
+Keep private or sensitive materials offline.
 ```
 
 - To pick a design yourself, ask for three previews with your own opening slide.
@@ -36,9 +38,9 @@ Open presenter.html for your notes. Give audience.html to attendees. Both work o
 
 Use arrow keys or swipe to navigate, F for fullscreen, N for notes, O for overview and theme, Home and End for the first and last slide.
 
-> Publish only the audience copy for 24 hours. Give me the verified link, QR image, expiry with time zone, presenter HTML with the QR button and audience HTML.
+With automatic sharing enabled, just give the next topic. The agent handles publication, checks the address and sends a clickable link with a matching QR image and the two final files. The host app may require a sharing approval.
 
-When uploads are authorized and available, the skill publishes one file anonymously to [here.now](https://here.now/docs). **Anyone with the link can view the presentation for up to 24 hours.** Keep the files for later. Remove confidential or unlicensed material. Embedded code and quiz answers can be inspected. Request a new link and QR for a revised deck.
+One note-free file goes to [here.now](https://here.now/docs) or, in a browser-only environment, [HTMLkin](https://htmlkin.io/en). **Anyone can view it for up to 24 hours.** HTMLkin may [list published sites in public examples and search](https://htmlkin.io/en/terms). Keep the files for later. Remove confidential or unlicensed material. Embedded code and quiz answers can be inspected.
 
 ## More examples
 
@@ -53,7 +55,7 @@ Install with a compatible [Agent Skills](https://agentskills.io/) client or load
 npx skills add ARTHONG1/ttok-slides --skill ttok-slides
 ```
 
-Agents with browser and download tools can use the [local converter](https://arthong1.github.io/ttok-slides/make.html) to generate files in the browser. This path does not publish anything.
+Agents with browser and download tools can use the [local converter](https://arthong1.github.io/ttok-slides/make.html) to generate files in the browser. When authorized, the agent publishes in a separate browser tab, opens the public URL and uses the confirmation value to generate the final downloads.
 
 Node.js 20+ can build, publish and generate QR codes without additional packages.
 
@@ -64,7 +66,7 @@ node scripts/draft.mjs assets/examples/meeting.json preview.html
 node scripts/deliver.mjs assets/examples/meeting.json pack
 ```
 
-Review pack/delivery.json. For an authorized publication, use a fresh output directory and add `--public-24h`. The verified pack includes link.txt, qr.png and qr.svg. For development, run `npm test` at the repo root. Browser tests require `npm ci`, Chrome and `npm run test:browser`.
+Review pack/delivery.json. For authorized automatic publishing run `node scripts/auto.mjs assets/examples/meeting.json final`. Check final/send.json for the verified message and attachments. The verified pack includes link.txt, qr.png and qr.svg. For development, run `npm test` at the repo root. Browser tests require `npm ci`, Chrome and `npm run test:browser`.
 
 **Version 2** defaults to presenter.html and audience.html. Use `--lesson` for a timed interactive class with extra checks and the previous teacher.html and student.html filenames.
 

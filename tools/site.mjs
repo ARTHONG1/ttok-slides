@@ -13,6 +13,13 @@ export function standalone() {
     "\\u003c",
   );
   return get("./portable.in")
+    .replace("__HANDOFF__", () =>
+      [
+        "/*" + get("../skills/ttok-slides/scripts/vendor/LICENSE") + "*/",
+        get("../skills/ttok-slides/scripts/vendor/qr.cjs"),
+        get("./handoff.js"),
+      ].join("\n"),
+    )
     .replace("__MODEL__", () => model)
     .replace("__PLAYER__", () => player);
 }
