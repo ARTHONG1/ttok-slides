@@ -1,0 +1,14 @@
+{
+  "name": "ttok-slides-checks",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0"
+  }
+}

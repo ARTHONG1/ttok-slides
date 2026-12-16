@@ -1,39 +1,163 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {build,validate} from '../skills/ttok-slides/scripts/build.mjs';
-import {publish,qr} from '../skills/ttok-slides/scripts/publish.mjs';
-const file='skills/ttok-slides/assets/examples/moon.json';
-test('published demo matches source and contains an inline lab',()=>{
- const page=build(file);
- assert.equal(page,readFileSync('docs/moon.html','utf8'));
- assert.ok(page.includes('moon')||page.includes('Moon'));
- const payload=JSON.parse(page.split('id="deck">')[1].split('</script>')[0]);
- assert.equal(payload.slides.length,9);
- assert.ok(payload.slides[4].html.includes('<canvas'));
- assert.ok(payload.slides.every(s=>s.notes));
- assert.equal(page.match(/<script/g).length,2);
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, mkdtempSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { prepare, build, validate, render } from "../skills/ttok-slides/scripts/build.mjs";
+import { publishDeck, matches, verify } from "../skills/ttok-slides/scripts/publish.mjs";
+import { deliver } from "../skills/ttok-slides/scripts/deliver.mjs";
+import { review } from "../skills/ttok-slides/scripts/quality.mjs";
+const file = "skills/ttok-slides/assets/examples/moon.json",
+  url = "https://demo.here.now/";
+const read = (p) => readFileSync(p, "utf8");
+const payload = (page) => JSON.parse(page.split('id="deck">')[1].split("</script>")[0]);
+function tmp(t) {
+  const d = mkdtempSync(join(tmpdir(), "ttok-"));
+  t.after(() => rmSync(d, { recursive: true, force: true }));
+  return join(d, "kit");
+}
+function host({ fail = false, expiresAt = new Date(Date.now() + 85900000).toISOString() } = {}) {
+  const log = [],
+    mock = async (u, o) => {
+      const method = o.method || "GET";
+      log.push(method);
+      assert.equal(o.headers?.Authorization, undefined);
+      if (method === "POST" && u.endsWith("/publish")) {
+        const { files, ttlSeconds } = JSON.parse(o.body);
+        assert.equal(ttlSeconds, 86400);
+        assert.equal(files.length, 1);
+        assert.equal(files[0].path, "index.html");
+        return Response.json({
+          slug: "demo",
+          siteUrl: url,
+          claimToken: "sensitive",
+          expiresAt,
+          upload: {
+            versionId: "v",
+            finalizeUrl: "https://here.now/api/v1/publish/demo/finalize",
+            uploads: [{ url: "https://test.r2.cloudflarestorage.com/a", path: "index.html" }],
+          },
+        });
+      }
+      if (method === "PUT") {
+        mock.html = o.body;
+        assert.ok(!mock.html.includes('"notes":'));
+        return new Response();
+      }
+      if (method === "POST" && u.endsWith("/finalize"))
+        return Response.json(fail ? {} : { currentVersionId: "v" });
+      assert.equal(u, url);
+      assert.equal(method, "GET");
+      return new Response(mock.html, { headers: { "content-type": "text/html; charset=UTF-8" } });
+    };
+  mock.log = log;
+  return mock;
+}
+test("demo matches a fresh build and includes a self-contained lab", () => {
+  const page = build(file);
+  assert.equal(page, read("docs/moon.html"));
+  const d = payload(page);
+  assert.equal(d.slides.length, 9);
+  assert.ok(d.slides[4].html.includes("<canvas"));
+  assert.deepEqual(review(d, { lesson: true }).errors, []);
+  assert.equal(page.match(/<script/g).length, 2);
 });
-test('invalid quiz and untrusted image fail validation',()=>{
- const d=JSON.parse(readFileSync(file));
- d.slides[2].answer=3;assert.throws(()=>validate(d),/zero-based/);
- d.slides[2].answer=0;d.slides[0].image='https://example.org/pic.jpg';
- assert.throws(()=>validate(d),/image/);
-});
-test('anonymous hosting excludes notes, verifies URL and makes local QR',async()=>{
- let html,steps=0;
- const r=await publish(file,async(url,o)=>{
-  assert.equal(o.headers?.Authorization,undefined);
-  switch(++steps){
-   case 1:
-    assert.equal(JSON.parse(o.body).files.length,1);
-    return Response.json({slug:'demo',siteUrl:'https://demo.here.now',upload:{versionId:'v',finalizeUrl:'https://here.now/api/v1/publish/demo/finalize',uploads:[{url:'https://test.r2.cloudflarestorage.com/a',path:'index.html'}]}});
-   case 2:
-    assert.equal(o.method,'PUT');html=o.body;
-    assert.ok(!html.includes('"notes":'));return new Response();
-   case 3:return Response.json({currentVersionId:'v'});
-   case 4:return new Response(html);
+test("invalid index, duplicate choice, unknown/private fields, external scripts and duration mismatches fail", () => {
+  for (const mutate of [
+    (d) => (d.slides[2].answer = 3),
+    (d) => (d.slides[2].options[1] = d.slides[2].options[0]),
+    (d) => (d.privateNotes = "no"),
+    (d) => (d.slides[1].notesPrivate = "no"),
+    (d) => (d.slides[2].image = "https://example.org/pic.jpg"),
+    (d) => (d.slides[4].html = '<script src="https://example.org/file"></script>'),
+    (d) => (d.duration = 21),
+    (d) => d.slides[5].items[2].push("private"),
+  ]) {
+    const d = prepare(file);
+    mutate(d);
+    assert.throws(() => validate(d));
   }
- });
- assert.equal(r.verified,true);assert.match(qr(r.url),/<svg/);
+});
+test("lesson review catches missing notes, placeholders and meaningless explanations", () => {
+  const d = prepare(file);
+  delete d.slides[4].notes;
+  d.slides[5].body = "TODO";
+  d.slides[2].explain = d.slides[2].options[2];
+  assert.equal(review(d, { lesson: true }).errors.length, 3);
+});
+test("deck text never becomes a script tag", () => {
+  const d = prepare(file);
+  d.title = d.slides[0].title = "</script><script>alert(1)</script>";
+  const page = render(d);
+  assert.equal(page.match(/<script/g).length, 2);
+  assert.equal(payload(page).title, d.title);
+});
+test("offline default never uploads and cannot reuse a stale folder", async (t) => {
+  const dir = tmp(t);
+  let sent = false;
+  const r = await deliver(file, dir, {
+    request: () => {
+      sent = true;
+    },
+  });
+  assert.ok(!sent && !r.url && !existsSync(join(dir, "qr.png")));
+  assert.ok(existsSync(join(dir, "teacher.html")) && existsSync(join(dir, "student.html")));
+  await assert.rejects(
+    deliver(file, dir, {
+      online: true,
+      request: () => {
+        sent = true;
+      },
+    }),
+  );
+  assert.equal(sent, false);
+});
+test("one chosen theme, same teaching content, no credentials or notes in public deck", async (t) => {
+  const dir = tmp(t),
+    request = host();
+  const r = await deliver(file, dir, { theme: "paper", online: true, lesson: true, request });
+  assert.equal(r.verified, true);
+  assert.equal(r.url, url);
+  assert.deepEqual(request.log, ["POST", "PUT", "POST", "GET"]);
+  const teacher = payload(read(join(dir, "teacher.html"))),
+    student = payload(request.html);
+  assert.equal(student.theme, "paper");
+  assert.ok(teacher.slides.every((s) => s.notes));
+  assert.equal(teacher.sharing.url, r.url);
+  assert.equal(teacher.sharing.png, readFileSync(join(dir, "qr.png")).toString("base64"));
+  assert.equal(read(join(dir, "link.txt")).split("\n")[0], r.url);
+  for (const name of ["teacher.html", "student.html", "delivery.json", "link.txt"])
+    assert.equal(read(join(dir, name)).includes("sensitive"), false);
+  delete teacher.sharing;
+  teacher.slides.forEach((s) => delete s.notes);
+  assert.deepEqual(teacher, student);
+  assert.equal(request.html, read(join(dir, "student.html")));
+  assert.ok(!existsSync(join(dir, ".pending.json")));
+});
+test("uncertain finalize preserves files, no stale QR, recheck is GET only", async (t) => {
+  const dir = tmp(t),
+    request = host({ fail: true });
+  await assert.rejects(deliver(file, dir, { online: true, request }));
+  assert.ok(!existsSync(join(dir, "qr.png")) && !existsSync(join(dir, "link.txt")));
+  assert.ok(
+    existsSync(join(dir, "teacher.html")) && !read(join(dir, ".pending.json")).includes("sensitive"),
+  );
+  await assert.rejects(deliver(file, dir, { theme: "paper", recheck: true, request }));
+  const r = await deliver(file, dir, { recheck: true, request });
+  assert.ok(r.verified);
+  assert.deepEqual(request.log, ["POST", "PUT", "POST", "GET"]);
+});
+test("read-back rejects wrong player, missing HTML and expired links", async () => {
+  const h = build(file, { publicCopy: true });
+  assert.equal(matches(h, h.replace("function jump", "function broken")), false);
+  assert.equal(
+    matches(h, h.replace("<head>", '<head><meta property="og:title" content="demo">')),
+    true,
+  );
+  const r = { url, expiresAt: new Date(Date.now() + 100000).toISOString() };
+  assert.equal(await verify(h, r, async () => new Response("no", { status: 404 }), [0]), false);
+  await assert.rejects(
+    verify(h, { url, expiresAt: "2020-01-01" }, () => assert.fail("should not fetch")),
+  );
+  await assert.rejects(publishDeck(prepare(file), { request: host({ expiresAt: "invalid" }) }));
 });

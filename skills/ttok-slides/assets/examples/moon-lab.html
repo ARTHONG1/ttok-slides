@@ -4,21 +4,21 @@
 body{margin:0;color:#eef4ff;background:radial-gradient(ellipse at 70% 40%,#18294c,#0a1123 77%);font:500 clamp(15px,1.55vw,32px)/1.35 system-ui,sans-serif;border:1px solid #344360;border-radius:20px;height:100dvh;display:flex;flex-direction:column;padding:1.3vh 2vw}
 canvas{width:100%;height:0;flex:1}
 label,div{display:flex;align-items:center;justify-content:space-between;gap:8px}
-input{width:100%;accent-color:#87ebda;cursor:ew-resize;margin:10px 0 15px}
+input{width:100%;accent-color:#87ebda;cursor:ew-resize;min-height:24px;margin:6px 0 9px}
 strong{color:#88ebda}
 button{color:inherit;border:1px solid #44516b;border-radius:12px;background:#ffffff08;font:inherit;flex:1;padding:.42em 0;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#88ebda;color:#081326}
-@media(max-width:650px){div{gap:4px}button{font-size:13px}}
+@media(max-width:650px){div{gap:4px}button{font-size:13px;min-height:44px}}
 </style>
 <canvas id="scene" aria-label="위에서 본 태양과 지구와 달의 위치, 지구에서 본 달의 모양"></canvas>
-<label for="phase"><span id="label">삭 이후</span><strong id="phaseName"></strong><output id="days"></output></label>
-<input type="range" id="phase" min="0" max="360" value="90" step="1">
+<label for="phase"><output id="portion" aria-live="polite"></output><strong id="phaseName"></strong><output id="days"></output></label>
+<input type="range" id="phase" min="0" max="360" value="45" step="1">
 <div id="stops"></div>
 <script>
 const en=document.documentElement.lang==='en',t=(a,b)=>en?b:a;
 const $=id=>document.getElementById(id),slider=$('phase'),c=$('scene'),ctx=c.getContext('2d'),tau=2*Math.PI;
 const names=en?['New','Waxing crescent','First quarter','Waxing gibbous','Full','Waning gibbous','Last quarter','Waning crescent','New']:['삭','초승달','상현달','차오르는 달','보름달','기우는 달','하현달','그믐달','삭'];
-$('label').textContent=t('삭 이후','Since new moon');
+slider.setAttribute('aria-label',t('삭 이후 달의 위치','Angle since new moon'));
 if(en)c.ariaLabel='Orbit and the Moon as seen from Earth';
 for(let k of [0,45,90,180,270]){
  const b=document.createElement('button'); b.textContent=names[k/45];b.onclick=()=>{slider.value=k;render()};b.dataset.pos=k;$('stops').append(b)
@@ -28,7 +28,8 @@ function label(s,x,y,color='#c6d6f1'){ctx.fillStyle=color;ctx.textAlign='center'
 function render(){
  const w=c.clientWidth,h=c.clientHeight,scale=Math.min(devicePixelRatio,2),a=slider.value*tau/360,small=w<620;
  c.width=w*scale;c.height=h*scale;ctx.scale(scale,scale);
- const x=w*.285,y=h*.54,r=Math.min(w*.145,h*.323),z=w*.775;
+ const x=w*.255,y=h*.54,r=Math.min(w*.15,h*.318),z=w*.774;
+ for(let k=1;k<145;k++)disk((Math.sin(27*k)+1)*w*.5,(Math.sin(14*k)+1)*h*.5,(k%4)*.34,'#ddeaff44');
  ctx.font='600 '+Math.min(25,Math.max(12,w*.016))+'px system-ui';
  label(t('위에서 본 위치','Orbit from above'),x,Math.max(19,h*.09));label(t('지구에서 본 달','View from Earth'),z,Math.max(19,h*.09));
  ctx.strokeStyle='#7086a4';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.stroke();ctx.setLineDash([]);
@@ -36,21 +37,30 @@ function render(){
   const X=x+r*1.79,Y=y+j*r*.34;ctx.strokeStyle='#ffcd7d';ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X-r*.4,Y);ctx.lineTo(X-r*.29,Y-4);ctx.moveTo(X-r*.4,Y);ctx.lineTo(X-r*.29,Y+4);ctx.stroke()
  }
  label(t('햇빛','Sunlight'),x+r*1.6,y-r*.61,'#ffd48d');
- disk(x,y,r*.27,'#2465bb');ctx.fillStyle='#a6dfa7';ctx.beginPath();ctx.ellipse(x+.05*r,y-.07*r,r*.125,r*.15,.4,0,tau);ctx.fill();
- label(t('지구','Earth'),x,y+r*.27+17);
+ const ocean=ctx.createRadialGradient(x+.14*r,y-.1*r,0,x,y,r*.27);ocean.addColorStop(0,'#9febe3');ocean.addColorStop(.48,'#3684d3');ocean.addColorStop(1,'#173364');
+ ctx.shadowColor='#53afff';ctx.shadowBlur=11;disk(x,y,r*.27,ocean);ctx.shadowBlur=0;
+ for(let k=0;k<23;k++)disk(x+.115*r*Math.sin(k*.25),y+.15*r*Math.cos(k*.73),r*(.025+.032*Math.sin(k)**2),'#ace5a7bb');
+ if(!small)label(t('지구','Earth'),x,y+r*.27+15);
  const mx=x+r*Math.cos(a),my=y-r*Math.sin(a),q=Math.max(7,r*.16);
  disk(mx,my,q,'#3a4761');ctx.fillStyle='#ffeabd';ctx.beginPath();ctx.arc(mx,my,q,-tau/4,tau/4);ctx.fill();
  const R=Math.min(w*.194,h*.365),sign=slider.value<=180?1:-1;
  disk(z,y,R,'#273550');
- ctx.save();ctx.beginPath();ctx.arc(z,y,R,0,tau);ctx.clip();ctx.fillStyle='#fff0ce';
+ ctx.save();ctx.beginPath();ctx.arc(z,y,R,0,tau);ctx.clip();
+ const glow=ctx.createRadialGradient(z+sign*R*.35,y-R*.2,0,z,y,R);
+ glow.addColorStop(0,'#fff8db');glow.addColorStop(.65,'#eddcbc');glow.addColorStop(1,'#bfb6a9');ctx.fillStyle=glow;
  for(let j=-R;j<R;j+=.5){
   const u=Math.sqrt(Math.max(0,R*R-j*j)),b=u*Math.cos(a);
   ctx.fillRect(z+(sign===1?b:-u),y+j,u-b,.65)
  }
- for(let i=1;i<36;i++)disk(z+R*.94*Math.sin(i*9.5),y+R*.86*Math.cos(73*i),R*(.018+(i%6)*.017),'#64577621');
+ for(let i=1;i<86;i++)disk(z+R*.94*Math.sin(i*9.5),y+R*.86*Math.cos(73*i),R*(.018+(i%6)*.017),'#64577621');
  ctx.restore();
- $('phaseName').textContent=names[Math.round(slider.value/45)];
+ ctx.strokeStyle='#bfdaff50';ctx.beginPath();ctx.arc(z,y,R,0,tau);ctx.stroke();
+ const n=Number(slider.value);
+ const index=n%90===0?n/45:1+2*Math.floor(n/90);
+ $('phaseName').textContent=names[index];
+ $('portion').textContent=t('밝은 면 ','Lit ')+Math.round((1-Math.cos(a))*50)+'%';
  $('days').textContent=t('약 ','Day ')+(29.53*slider.value/360).toFixed(1)+t('일','');
+ slider.setAttribute('aria-valuetext',[$('days'),$('phaseName'),$('portion')].map(el=>el.textContent).join(' '));
  for(let b of $('stops').children)b.setAttribute('aria-pressed',b.dataset.pos===slider.value)
 }
 slider.oninput=render;new ResizeObserver(render).observe(c);render()

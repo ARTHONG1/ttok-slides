@@ -1,0 +1,129 @@
+// Optional visual smoke tests. No browser installation or network access during deck checks.
+import { pathToFileURL } from "node:url";
+import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+export async function openBrowser() {
+  const req = createRequire(import.meta.url);
+  const local = createRequire(process.cwd() + "/package.json");
+  let chromium;
+  for (const lib of ["playwright", "playwright-core"]) {
+    for (const load of [req, local])
+      try {
+        chromium = load(lib).chromium;
+        break;
+      } catch {}
+    if (chromium) break;
+  }
+  if (!chromium)
+    throw Error("Browser audit needs playwright-core or playwright with a local Chromium browser");
+  const executablePath = [
+    process.env.TTOK_CHROME,
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    chromium.executablePath(),
+  ].find((p) => p && existsSync(p));
+  if (!executablePath) throw Error("Set TTOK_CHROME to your installed Chrome/Chromium executable");
+  return chromium.launch({ executablePath, headless: true });
+}
+
+export async function audit(
+  file,
+  {
+    screens,
+    viewports = [
+      [1280, 720],
+      [390, 844],
+    ],
+  } = {},
+) {
+  const browser = await openBrowser(),
+    issues = [];
+  let current = "load";
+  try {
+    const p = await browser.newPage({ reducedMotion: "reduce" });
+    p.setDefaultTimeout(6000);
+    p.on("pageerror", (e) => issues.push(current + " script: " + e.message));
+    p.on("console", (m) => {
+      if (m.type() === "error") issues.push(current + " " + m.text().slice(0, 150));
+    });
+    await p.route(/^https?:/, (r) => {
+      issues.push(current + " external request");
+      return r.abort();
+    });
+    await p.goto(pathToFileURL(file).href);
+    const d = await p.locator("#deck").evaluate((e) => JSON.parse(e.textContent));
+    const inspect = async (frame, suffix) => {
+      const size = await frame.evaluate(() => [
+        document.documentElement.scrollWidth - innerWidth,
+        document.documentElement.scrollHeight - innerHeight,
+      ]);
+      if (size[0] > 1 || size[1] > 1)
+        issues.push(current + " " + suffix + " overflow " + size.join(" × ") + "px");
+    };
+    for (const [width, height] of viewports) {
+      await p.setViewportSize({ width, height });
+      for (const [j, s] of d.slides.entries()) {
+        current = width + "px slide " + (j + 1);
+        await p.evaluate((n) => jump(n), j);
+        await p.locator("h1").waitFor();
+        assert.equal(await p.locator("#notesBtn").isVisible(), !!s.notes, current + " note visibility");
+        if (s.image) await p.locator("img.art").evaluate((el) => el.decode());
+        if (s.type === "lab") {
+          const f = await p.locator("iframe").elementHandle();
+          const frame = await f.contentFrame();
+          await frame.waitForFunction(
+            () => document.readyState === "complete" && !!document.body?.children.length,
+          );
+          await inspect(frame, "lab");
+        }
+        await inspect(p, "default");
+        if (screens)
+          await p.screenshot({ path: screens + "/" + width + "-" + (j + 1) + ".png", fullPage: true });
+        if (s.type === "quiz") {
+          const buttons = p.locator(".opt");
+          assert.equal(await buttons.count(), s.options.length, current + " quiz length");
+          await p.mouse.move(1, 1);
+          const styles = await buttons.evaluateAll((els) =>
+            els.map((el) => {
+              const s = getComputedStyle(el);
+              return [s.color, s.backgroundColor, s.fontWeight, s.borderColor].join("/");
+            }),
+          );
+          assert.equal(new Set(styles).size, 1, current + " pre-reveal hint");
+          assert.equal(await p.locator("#reply").isVisible(), false);
+          await buttons.nth((s.answer + 1) % s.options.length).click();
+          await p.locator("#reveal").click();
+          assert.equal(
+            await buttons.nth(s.answer).evaluate((b) => b.classList.contains("correct")),
+            true,
+            current + " answer",
+          );
+          assert.ok((await p.locator("#reply").textContent()).includes(s.explain));
+          await inspect(p, "answer");
+          await p.locator("#reveal").click();
+          assert.equal(await p.locator(".correct,[aria-pressed=true]").count(), 0);
+        }
+        if (s.type === "sequence") {
+          for (let k = 0; k < s.items.length; k++) {
+            await p.locator(".track button").nth(k).click();
+            await inspect(p, "step " + (k + 1));
+          }
+        }
+      }
+    }
+    if (issues.length) throw Error([...new Set(issues)].join("\n"));
+    return { pages: d.slides.length, viewports };
+  } finally {
+    await browser.close();
+  }
+}
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  try {
+    console.log(await audit(process.argv[2], { screens: process.argv[3] }));
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 1;
+  }
+}

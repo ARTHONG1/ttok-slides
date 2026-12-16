@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_moon:
-        description: "Publish the public sample on here.now for 24 hours"
+        description: "Publish only the public Moon sample on here.now for 24 hours"
         type: boolean
         default: false
 permissions:
@@ -13,7 +13,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +22,17 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.mjs
-      - if: github.event_name == 'workflow_dispatch' && inputs.publish_moon
-        working-directory: skills/ttok-slides
-        run: node scripts/publish.mjs assets/examples/moon.json --public-24h demo-qr.svg
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run test:browser
+      - name: Build, publish and verify the public sample
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_moon
+        run: |
+          node skills/ttok-slides/scripts/deliver.mjs skills/ttok-slides/assets/examples/moon.json lesson-kit --lesson --public-24h
+          node tests/readback.mjs lesson-kit
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_moon
+        with:
+          name: verified-moon
+          path: lesson-kit/
+          retention-days: 1
+          if-no-files-found: error
