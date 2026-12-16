@@ -1,6 +1,7 @@
 // Optional visual smoke tests. No browser installation or network access during deck checks.
 import { pathToFileURL } from "node:url";
-import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { runChecks } from "./rehearse.mjs";
@@ -29,6 +30,52 @@ export async function openBrowser() {
   return chromium.launch({ executablePath, headless: true });
 }
 
+// Local review only. Captions come from indices, never from notes or untrusted slide markup.
+function saveOverview(folder, viewports, count) {
+  const pages = Array.from({ length: count }, (_, i) => i + 1);
+  const sections = viewports
+    .map(([w, h]) => {
+      const strip = pages
+        .map((n) => {
+          const file = Number(w) + "-" + n + ".png";
+          return (
+            '<a href="' +
+            file +
+            '"><img src="' +
+            file +
+            '" alt="Slide ' +
+            n +
+            '"><span>' +
+            n +
+            "</span></a>"
+          );
+        })
+        .join("");
+      return (
+        "<section><h2>" +
+        Number(w) +
+        " × " +
+        Number(h) +
+        '</h2><div style="--width:' +
+        (w < h ? 150 : 280) +
+        'px">' +
+        strip +
+        "</div></section>"
+      );
+    })
+    .join("");
+  const style =
+    "body{background:#e5e5e2;margin:2vw;color:#232323;font:14px system-ui}h2{font-size:16px}div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--width)),1fr));gap:14px}a{color:inherit;text-decoration:none}img{width:100%;display:block}span{display:block;margin-top:4px}";
+  writeFileSync(
+    join(folder, "overview.html"),
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slide overview</title><style>' +
+      style +
+      "</style>" +
+      sections +
+      "</html>",
+  );
+}
+
 export async function audit(
   file,
   {
@@ -40,6 +87,7 @@ export async function audit(
     ],
   } = {},
 ) {
+  if (screens) mkdirSync(screens, { recursive: true });
   const browser = await openBrowser(),
     issues = [];
   let current = "load",
@@ -60,7 +108,8 @@ export async function audit(
     if (source) {
       const reviewed = structuredClone(source);
       for (const slide of reviewed.slides) delete slide.checks;
-      if (!d.slides.some((s) => "notes" in s)) for (const slide of reviewed.slides) delete slide.notes;
+      if (!d.slides.some((s) => "notes" in s))
+        for (const slide of reviewed.slides) delete slide.notes;
       const actual = structuredClone(d);
       delete actual.sharing;
       assert.deepEqual(actual, reviewed, "Rehearsal source differs from this deck");
@@ -79,7 +128,11 @@ export async function audit(
         current = width + "px slide " + (j + 1);
         await p.evaluate((n) => jump(n), j);
         await p.locator("h1").first().waitFor({ state: "attached" });
-        assert.equal(await p.locator("#notesBtn").isVisible(), !!s.notes, current + " note visibility");
+        assert.equal(
+          await p.locator("#notesBtn").isVisible(),
+          !!s.notes,
+          current + " note visibility",
+        );
         if (s.image || s.svg) await p.locator("img.art").evaluate((el) => el.decode());
         if (["lab", "scene"].includes(s.type)) {
           const f = await p.locator("iframe").elementHandle();
@@ -117,7 +170,10 @@ export async function audit(
         }
         await inspect(p, "default");
         if (screens && !["lab", "scene"].includes(s.type))
-          await p.screenshot({ path: screens + "/" + width + "-" + (j + 1) + ".png", fullPage: true });
+          await p.screenshot({
+            path: screens + "/" + width + "-" + (j + 1) + ".png",
+            fullPage: true,
+          });
         if (s.type === "quiz") {
           const buttons = p.locator(".opt");
           assert.equal(await buttons.count(), s.options.length, current + " quiz length");
@@ -150,6 +206,7 @@ export async function audit(
         }
       }
     }
+    if (screens) saveOverview(screens, viewports, d.slides.length);
     if (issues.length) throw Error([...new Set(issues)].join("\n"));
     return { pages: d.slides.length, viewports, checks };
   } finally {

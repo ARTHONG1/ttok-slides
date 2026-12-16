@@ -44,7 +44,9 @@ export function review(d, { lesson = false } = {}) {
       s.fallback,
     ].filter((v) => typeof v === "string");
     if (
-      visible.some((x) => /\b(?:TODO|TBD|Lorem ipsum)\b|제목을 입력|내용을 입력|예시 텍스트/i.test(x))
+      visible.some((x) =>
+        /\b(?:TODO|TBD|Lorem ipsum)\b|제목을 입력|내용을 입력|예시 텍스트/i.test(x),
+      )
     )
       errors.push(at + "unfinished placeholder");
     if (
@@ -63,9 +65,13 @@ export function review(d, { lesson = false } = {}) {
       );
     const wide = ["points", "focus", "lab", "timeline", "compare", "scene"].includes(s.type);
     const ko = d.lang === "ko";
-    if (wordCount(s.title) > (ko ? (wide ? 40 : 28) : wide ? 80 : 53) || s.title.split("\n").length > 3)
+    if (
+      wordCount(s.title) > (ko ? (wide ? 40 : 28) : wide ? 80 : 53) ||
+      s.title.split("\n").length > 3
+    )
       warn("check title wrap at projector size");
-    if (s.body && wordCount(s.body) > (ko ? 85 : 160)) warn("move detail to notes or split the slide");
+    if (s.body && wordCount(s.body) > (ko ? 85 : 160))
+      warn("move detail to notes or split the slide");
     if (s.type === "quiz") {
       if (s.options.some((o) => wordCount(o) > (ko ? 36 : 68)))
         warn("check long options after revealing the answer");
@@ -74,13 +80,48 @@ export function review(d, { lesson = false } = {}) {
     }
     if (
       s.type === "lab" &&
-      !/(?:<button|<select|<input|<canvas|<details|pointerdown|onclick|addEventListener)/i.test(s.html)
+      !/(?:<button|<select|<input|<canvas|<details|pointerdown|onclick|addEventListener)/i.test(
+        s.html,
+      )
     )
       warn("lab has no obvious input. Check the interaction");
     if (s.type !== "scene" && i >= 2 && [i - 2, i - 1].every((j) => d.slides[j].type === s.type))
       warn("three similar layouts in a row");
-    if (s.type === "chart" && s.unit === "%" && !s.max && Math.max(...s.items.map((v) => v[1])) < 100)
+    if (
+      s.type === "chart" &&
+      s.unit === "%" &&
+      !s.max &&
+      Math.max(...s.items.map((v) => v[1])) < 100
+    )
       warn("set max to 100 for a part-of-whole percentage scale");
+  });
+  // These are editing cues. Repetition may be an intentional teaching or performance device.
+  const editorial = (pattern, message) => {
+    const pages = d.slides.flatMap((slide, i) => (pattern(slide) ? [i + 1] : []));
+    if (pages.length >= 3 && pages.length > d.slides.length / 2) {
+      warnings.push("Slides " + pages.join(", ") + " · " + message);
+    }
+  };
+  const headline = (s) => s.title.replaceAll("**", "").trim();
+  editorial(
+    (s) => /\*\*[^*]+\*\*/.test(s.title),
+    "Repeated title emphasis. Keep color for a meaningful contrast.",
+  );
+  editorial(
+    (s) => /[?？]$/.test(headline(s)) && s.type !== "quiz",
+    "Repeated question titles. Try stating the observation or decision on a few slides.",
+  );
+  editorial(
+    (s) => /^\s*\d{1,3}\s*[/|·—-]/.test(s.label || ""),
+    "Repeated numbered labels. Check if the footer already provides the same information.",
+  );
+  d.slides.forEach((s, i) => {
+    if (
+      /^(?:(?:이제|우리|그럼|함께|지금부터)\s*)*(?:시작해|알아|살펴|배워)\s*(?:볼까요|봅시다|보아요|봐요)[.?!~ ]*$|^(?:let['’]s (?:dive in|get started)|unlock the power of .+)[.! ]*$/i.test(
+        headline(s),
+      )
+    )
+      warnings.push("Slide " + (i + 1) + " · Generic transition. Name the event or next action.");
   });
   if ((count("chart") || count("metric")) && !d.sources?.length)
     warnings.push("Credit data or identify illustrative values");
@@ -93,7 +134,12 @@ export function review(d, { lesson = false } = {}) {
     warnings.push(
       "Review layout variety. Choose a presentation-specific visual instead of repeating an outline.",
     );
-  if (!lesson && notes.size && notes.size < d.slides.length && d.slides.some((s) => !s.notes?.trim()))
+  if (
+    !lesson &&
+    notes.size &&
+    notes.size < d.slides.length &&
+    d.slides.some((s) => !s.notes?.trim())
+  )
     warnings.push("Review gaps in speaker notes");
   return {
     errors,

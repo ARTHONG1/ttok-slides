@@ -8,7 +8,7 @@ Place the UTF-8 JSON and reviewed sibling media files in a new writable folder. 
 {
   "title":"Where should we hold the exhibition?", "lang":"en", "theme":"paper",
   "slides":[
-    {"type":"cover","title":"Where should we show\n**the originals?**","body":"Two ways to open our first exhibition","notes":"Start by asking what people should notice about the work."},
+    {"type":"cover","title":"The first exhibition","body":"An independent bookshop or an online gallery","notes":"Start by asking what people should notice about the work."},
     {"type":"compare","title":"Reach or texture?","columns":["Bookshop","Online"],"rows":[["Experience","See brush marks","Visit from anywhere"],["Preparation","Space and lighting","Photos and permissions"]],"notes":"The artists want visitors to see the layers of paint up close."},
     {"type":"focus","title":"Start at the bookshop","body":"Can we arrange a site visit this week?","notes":"Ask for a volunteer to contact the owner and check lighting."}
   ]
@@ -19,14 +19,18 @@ For longer examples, see the [meeting proposal](../assets/examples/meeting.json)
 
 ## Supported fields
 
-The builder rejects unknown keys to catch spelling mistakes and unintended metadata. Required root fields are title and slides. Optional brand is a short header. Set lang, theme, duration in minutes and sources (a list of plain-text citations). With duration, every slide must have positive minutes and the sum must match duration. Use --lesson for a timed class with notes, a visual and an activity.
+The builder rejects unknown keys to catch spelling mistakes and unintended metadata. Required root fields are title and slides. Optional brand appears in the contents dialog. Set lang, theme, duration in minutes and sources (a list of plain-text citations). With duration, every slide must have positive minutes and the sum must match duration. Use --lesson for a timed class with notes, a visual and an activity.
 
-All slides take type, title and optionally label, body, notes, minutes. In title and body, pair **two stars** around one emphasis and use JSON newline escapes for intentional line breaks. Text fields are not HTML. Use one of the following types.
+The optional root field design provides colors and title typography for the whole presentation. A complete example is `"design":{"paper":"#faf3e5","ink":"#2d2119","accent":"#a23418","typeface":"serif"}`. Use six-digit hex colors. Ink and accent must each have at least 4.5:1 contrast with the paper. The optional typeface is sans or serif, using local fonts. Match custom scene and lab CSS to the palette. Overrides via --theme or the player's palette replace design for built-in layouts. Select Original before saving to retain the custom design. The theme selector cannot recolor artwork or code inside a custom frame.
+
+For cover and visual, layout defaults to inset. Choose plate for a cropped right-hand artwork panel, or spread for an image extending across the page. Use a static image, inline svg or the procedural moon. In a spread place the subject on the right and keep the left quiet. Mobile layouts reflow the image under the text. Use inset for an uncropped diagram. Check actual crops and text contrast over imagery separately. Compare [a plate](../assets/examples/cafe.json) and [a spread](../assets/examples/city.json).
+
+All slides take type, title and optionally label, body, notes, minutes. In title and body, optionally pair **two stars** around meaningful emphasis and use JSON newline escapes for intentional line breaks. Text fields are not HTML. Use one of the following types.
 
 | type | fields and behavior |
 |---|---|
-| cover / visual | Optionally use image for a sibling filename or svg for inline static markup. Either requires descriptive alt. Alternatively use art set to moon (procedural sphere) or orbit (abstract lines). Prefer custom imagery for a new topic. Only cover has optional action on its start button. Follow a cover with another slide. |
-| focus | One centered question or takeaway, optional body. |
+| cover / visual | Optionally use image for a sibling filename or svg for inline static markup. Either requires descriptive alt. Alternatively use art set to moon (procedural sphere) or orbit (abstract lines). Prefer custom imagery for a new topic. Only cover accepts action. Omit it to hide the start button. With no artwork, the slide uses type alone. Follow a cover with another slide. |
+| focus | One line or takeaway, optional body. Set layout to left for a left-aligned statement or center for the default. |
 | points | items holds 2 or 3 [heading, text] pairs. Optional phases draws one lunar disc per pair using angles in degrees since new moon. |
 | sequence | items holds 2 to 5 [short step, explanation] pairs. Press a step to reveal its explanation. Avoid showing an answer in the step name. |
 | chart | items holds 2 to 6 [label, nonnegative number] pairs. unit is a suffix. Set max for a fixed upper bound, e.g. 100 for percentages of a whole. Default scale is the largest data value. Include the common unit and source. |
@@ -41,7 +45,7 @@ Inline SVG should start with <svg and include xmlns="http://www.w3.org/2000/svg"
 
 ## Whole-page scenes
 
-Compose freely within the stage between the player's header and footer. Use a local sibling .html file in Node or an inline html string in either path. Supply exactly one. The player title is available to assistive technology and the overview. Draw any visible heading, explanation, credits and controls inside the scene. The common body and label are not painted in this mode. Fit approximately 1280×576 and 390×732. Use the iframe's actual dimensions and reflow for smaller devices. Include inline CSS and scripts. Keep external references, navigation, storage and parent access out of the scene. The frame is destroyed on navigation and restarts on re-entry. Use a concise factual fallback when no script runs in the frame.
+Compose freely within the stage above the player's bottom toolbar. Use a local sibling .html file in Node or an inline html string in either path. Supply exactly one. The player title is available to assistive technology and the overview. Draw any visible heading, explanation, credits and controls inside the scene. The common body and label are not painted in this mode. Fit approximately 1280×668 and 390×790. Use the iframe's actual dimensions and reflow for smaller devices. Include inline CSS and scripts. Keep external references, navigation, storage and parent access out of the scene. The frame is destroyed on navigation and restarts on re-entry. Use a concise factual fallback when no script runs in the frame.
 
 ```json
 {

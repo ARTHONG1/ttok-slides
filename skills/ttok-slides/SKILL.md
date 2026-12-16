@@ -25,6 +25,8 @@ If the user asks only to install, use the client's supported installation flow w
 4. Load only relevant references. For a diagram use [visualization](references/visualization.md). For a model use [simulation](references/simulation.md) and [interaction](references/interaction.md). For animation or audio use [motion](references/motion.md). Only for requested lessons see [classroom mode](references/lesson.md).
 5. Now select how to render each moment. Use a whole-page scene when the reasoning, performance or artwork needs custom HTML, CSS, JS, SVG, Canvas or WebGL. Use a lab for an embedded demonstration. Use built-in layouts for straightforward content. A calm page with one sentence can stand on its own.
 
+Before committing to a look, name one specific piece of evidence, scene or line of speech that belongs to this talk. Give it visual priority. Treat sample palettes, decorative imagery, highlighted keywords, section labels, start buttons and three-column lists as optional. Write for the speaker's actual voice. Keep the headline question only where a question earns its place.
+
 ## Choose the best available execution path
 
 1. **Node.js 20+ with file access.** Read [authoring](references/authoring.md). In a separate writable workspace make deck.json and any reviewed sibling assets. SKILL below points to this installed folder. No package installation for building, sharing or QR.
@@ -42,6 +44,7 @@ node "$SKILL/scripts/deliver.mjs" deck.json review
 
 - Use the first command only for previews. The second creates presenter.html with notes and audience.html without notes. Inspect delivery.json, fix errors and review warnings. Use --lesson only for an explicitly timed interactive class. It changes file names and checks.
 - Follow [quality review](references/quality.md) for separate editorial, visual and functional passes. For a simulation, give the source independently computed checks covering the initial, changed, boundary and reset values. Add --browser if Playwright and local Chromium are available. Otherwise use accessible preview tools. Inspect narrow and wide screens, all live controls, navigation, chart scales, source and downloaded copy. Check that calculations change correctly at boundaries. Correct issues before releasing. Never claim checks you did not perform.
+- Inspect the sequence as thumbnails before publishing. When local browser tools are available, run the [local overview](references/quality.md) on the offline audience file. Otherwise use the host preview. Read headlines in order, revisit repeated emphasis or numbered labels, and enlarge the densest page. Fix any generic or hard-to-read pages in the source, render again and check the new result. Repetition can be intentional. Never send private review sheets to a host.
 - Preserve editable source for revisions. Retain approved pages. For an edit, rebuild from the final source, check the changed pages and verify the current files correspond to the same revision.
 
 ## Finish and send

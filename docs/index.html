@@ -5,48 +5,62 @@
 <meta name="description" content="주제 한 줄로 발표를 맡기세요. 제안서, 컨퍼런스, 여행기, 수업 등 다양한 주제를 인터랙티브 HTML로 만드는 에이전트 스킬입니다.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f0f4ff;--dim:#b2bfd7;--a:#8ff1da;--line:#2b3a54}
-body{margin:0;background:#090f1f;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em;word-break:keep-all}
-main{max-width:1240px;margin:auto;padding:0 5% 40px}header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-header,footer{padding:22px 0;border-bottom:1px solid var(--line)}header b{display:flex;gap:11px;align-items:center;font-size:19px}
-.mark{display:inline-block;width:28px;height:28px;border:2px solid var(--a);border-radius:50%;position:relative;transform:rotate(-30deg)}
-.mark:before{content:"";position:absolute;inset:7px -7px;border-radius:50%;border:1px solid var(--a)}
-a{color:var(--a);text-underline-offset:5px}nav a,figure a{text-decoration:none}a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9aaaff;outline-offset:3px}
-h1,h2,p,figure{margin:0}h1{font-size:clamp(39px,4.8vw,71px);line-height:1.16;letter-spacing:-.064em;margin:18px 0 24px}
-h1 span{color:var(--a)}h2{font-size:clamp(25px,3vw,37px);letter-spacing:-.05em;margin:6px 0 22px;line-height:1.35}
-p{color:var(--dim);line-height:1.7}small{color:var(--dim);font-size:14px}
-.eyebrow{color:var(--a);font:650 14px/1.4 ui-monospace,monospace;letter-spacing:.14em}
-.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;padding:57px 0 64px;align-items:center}
-.intro p{font-size:clamp(17px,1.5vw,21px);max-width:24em}.intro nav{justify-content:start;margin-top:26px}
-.card{background:linear-gradient(125deg,#172642,#111b30);padding:24px;border:1px solid #364663;border-radius:20px}
-button{font:inherit;font-weight:650;border:0;border-radius:10px;color:var(--dim);background:transparent;padding:9px 16px;cursor:pointer}
-button:hover{color:white;background:#ffffff0a}button[aria-pressed=true]{color:var(--a);background:#304562}
-.tabs{display:flex;gap:2px}
-textarea{display:block;resize:vertical;margin:8px 0 10px;border:1px solid #435574;border-radius:12px;height:106px;width:100%;padding:15px;background:#090f1f;color:white;font:16px/1.5 system-ui}
-label[for=topic]{display:block;margin-top:18px;font-size:15px;font-weight:700}
-#examples{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}#examples button{padding:5px 10px;border-radius:20px;border:1px solid #435574;font-size:14px}
-label.toggle{display:flex;align-items:center;gap:8px;font-size:15px;padding:4px 0}
-input{accent-color:var(--a);width:18px;height:18px}
-#copy{margin-top:14px;color:#071c25;background:var(--a);width:100%;padding:12px}
-#copy:hover{filter:brightness(1.08)}
-#shareInfo{margin:4px 0;display:block;color:#ffd698;font-size:14px}#shareInfo[hidden]{display:none}
-details{margin-top:12px;font-size:14px;color:var(--dim)}summary{cursor:pointer}#prompt{height:208px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px;align-items:start}
-img{width:100%;display:block;border-radius:13px;aspect-ratio:16/9;border:1px solid #344463;object-fit:cover}figcaption{color:var(--ink);font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.04em;margin-top:8px}
-figure p{font-size:14px;margin-top:6px}figure small{display:block;color:var(--a);margin-top:14px}
-.guide{padding:54px 0 34px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.steps div{padding:20px 0;border-top:1px solid var(--line)}.steps p{margin-top:7px;font-size:15px}
-footer{border-top:1px solid var(--line);border-bottom:0;font-size:14px}
-@media(max-width:880px){.hero{grid-template-columns:1fr;gap:28px;padding:38px 0 45px}.intro p{max-width:36em}.gallery{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;gap:2px}header nav{font-size:14px;gap:12px}}
-@media(max-width:540px){header nav a:first-child{display:none}.gallery{grid-template-columns:1fr}.card{padding:17px}button{padding:9px 13px}header{gap:8px}nav{gap:13px}h1{font-size:clamp(34px,9vw,46px)}header b{font-size:17px}.intro nav{margin-top:17px;font-size:15px}.intro p{font-size:16px}#examples{gap:5px}#examples button{font-size:13px;padding:5px 9px}}
+:root{--paper:#faf9f5;--ink:#20231f;--dim:#575952;--line:#cccac0;--red:#a53417}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,system-ui,sans-serif;margin:0;letter-spacing:-.017em;word-break:keep-all}
+main{max-width:1440px;margin:auto;padding:0 5.6vw 3em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover,#examples button:hover{color:var(--red)}
+header,nav,footer,.intro nav{display:flex;align-items:center;gap:1.5em;flex-wrap:wrap}
+header{justify-content:space-between;padding:18px 0;border-bottom:2px solid var(--ink);font-size:15px}
+header b{font-size:22px;font-weight:800;letter-spacing:-.06em}
+header nav a,figure>a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:6.4vw;padding:clamp(35px,5vw,76px) 0}
+.hero>*{min-width:0}
+h1,h2,.intro p{margin:0}
+h1{font-size:clamp(39px,4.55vw,70px);font-weight:730;letter-spacing:-.06em;line-height:1.16}
+.intro p{max-width:30em;margin:.95em 0 1.4em;color:var(--dim);font-size:clamp(16px,1.38vw,20px)}
+.intro nav{font-size:14px;justify-content:space-between;margin-top:10px}
+.intro img,figure img{width:100%;display:block;aspect-ratio:16/9;outline:1px solid #221f150f;outline-offset:-1px}
+button,textarea{font:inherit;color:inherit;letter-spacing:inherit;border-radius:2px}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #b64820;outline-offset:3px}
+.tabs{display:flex;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.tabs button{font-weight:600;font-size:17px;flex:1;color:var(--dim);padding:12px 0}
+.tabs button[aria-pressed=true]{box-shadow:0 2px var(--ink);color:var(--ink);font-weight:800}
+label[for=topic]{font-size:21px;font-weight:700;letter-spacing:-.045em}
+textarea{resize:vertical;display:block;margin:10px 0 0;padding:12px 15px;border:1px solid #99988d;width:100%;min-height:130px;background:#fffefa;line-height:1.55}
+textarea::placeholder{color:#686861}
+#examples{display:flex;gap:1.1em;align-items:center;font-size:14px;flex-wrap:wrap;margin:3px 0 14px;color:var(--dim)}
+#examples button{min-height:40px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa99c}
+.toggle{display:flex;align-items:baseline;gap:9px;padding:5px 0;cursor:pointer;font-weight:550}
+input[type=checkbox]{margin:0;accent-color:var(--ink);width:17px;height:17px;position:relative;top:3px;flex:none}
+#shareInfo:not([hidden]){display:block;margin:4px 0 0 26px;color:var(--dim);font-size:14px;line-height:1.5}
+#copy{width:100%;background:var(--red);color:#fffaf0;padding:15px;margin:23px 0 9px;font-weight:700;font-size:17px}
+#copy:hover{background:#812711}
+summary{font-size:14px;cursor:pointer;color:var(--dim);padding:4px}
+#prompt{height:290px;font-size:14px}
+h2{font-size:clamp(25px,2.5vw,40px);letter-spacing:-.055em;border-top:1.5px solid var(--ink);padding-top:1em;margin:0 0 .95em}
+.gallery,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2vw}
+figure{margin:0}
+figure small{display:block;font-size:14px;color:var(--dim);margin:1em 0 .15em}
+figcaption{font-size:clamp(18px,1.52vw,24px);font-weight:680;letter-spacing:-.04em;line-height:1.4}
+figure p{font-size:14px;margin:10px 0;color:var(--dim)}
+.guide{margin-top:4.2em}
+.steps b{font-size:19px}
+.steps p{margin:9px 0 1.4em;color:var(--dim)}
+.guide small,footer{color:var(--dim);font-size:14px}
+footer{margin-top:38px;border-top:1px solid var(--line);padding:18px 0;gap:10px 22px}
+@media(max-width:940px){.hero{gap:4vw;grid-template-columns:1fr 1fr}.gallery,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){main{padding-inline:5vw}header{font-size:14px;padding:14px 0}header b{font-size:19px}header nav{gap:15px}.hero,.gallery,.steps{grid-template-columns:minmax(0,1fr)}.hero{gap:22px}h1{font-size:clamp(34px,8.6vw,51px)}.intro p{margin-bottom:1em}.intro nav{gap:9px;font-size:13px}.tabs{margin-bottom:18px}#examples{gap:13px}.toggle{font-size:15px}.steps{gap:6px}.gallery{gap:24px}.guide{margin-top:35px}}
 </style></head>
 <body><main>
-<header><b><i class="mark"></i>똑딱슬라이드</b><nav><a href="#gallery">발표 예시</a><a href="https://github.com/ARTHONG1/ttok-slides">GitHub ↗</a></nav></header>
+<header><b>똑딱슬라이드</b><nav><a href="#gallery">발표 예시</a><a href="https://github.com/ARTHONG1/ttok-slides">GitHub ↗</a></nav></header>
 <section class="hero">
-<div class="intro"><span class="eyebrow">TTOK SLIDES　/　3.0</span>
-<h1>발표 주제 한 줄,<br><span>피클과 뮤즈에게.</span></h1>
-<p>발표 주제만 알려 주세요. 에이전트가 직접 코딩한 HTML과 바로 열리는 웹앱 링크, QR 이미지를 한 번에 받으세요.</p>
-<nav><a href="#gallery">완성된 발표 보기 ↓</a><a href="start.md" download>시작 파일 받기</a></nav></div>
+<div class="intro">
+<h1>피클과 뮤즈에 맡기는<br>HTML 발표자료</h1>
+<p>주제와 청중을 알려 주세요. 발표에 쓸 그림과 시연을 코드로 만들고, 공유 링크와 QR 코드, HTML 파일까지 챙기는 스킬입니다.</p>
+<a href="city.html"><img src="city.jpg" alt="막차가 떠난 뒤, 도시를 소리로 기억하는 법 발표 열기"></a>
+<nav><a href="city.html">막차가 떠난 뒤　발표 열기 ↗</a><a href="start.md" download>시작 파일 받기 ↓</a></nav></div>
 <div class="card">
 <div class="tabs" aria-label="에이전트 선택"><button aria-pressed="true">피클</button><button aria-pressed="false">뮤즈</button><button aria-pressed="false">다른 AI</button></div>
 <label for="topic">어떤 발표를 맡길까요?</label>
@@ -57,22 +71,22 @@ footer{border-top:1px solid var(--line);border-bottom:0;font-size:14px}
 <span id="shareInfo">요청문을 보내면 이 대화의 공개 가능한 발표를 here.now 또는 HTMLkin에 게시하도록 허용합니다. 누구나 볼 수 있고 검색될 수 있어요. 비공개 자료는 체크를 해제하세요.</span>
 <button id="copy"></button><details><summary>복사할 요청문 확인</summary><textarea id="prompt" readonly aria-label="복사할 요청문"></textarea></details>
 </div></section>
-<section id="gallery"><span class="eyebrow">ONE SUBJECT　/　THREE TALKS</span><h2>같은 카페, 전혀 다른 발표</h2>
+<section id="gallery"><h2>같은 카페, 전혀 다른 발표</h2>
 <div class="gallery">
-<figure><a href="cafe.html#2"><img src="cafe.jpg" alt="근무 인원별 대기 시간 시뮬레이션"><small>운영 제안 · 3장</small><figcaption>직원을 한 명 더 두면 어떨까요? ↗</figcaption></a><p><a href="cafe.html">첫 장 보기</a>　<a href="cafe.html" download>HTML 저장</a></p></figure>
-<figure><a href="rush.html"><img src="rush.jpg" alt="주문 시간표 두 개와 시간 조작 막대"><small>원리 설명 · 3장</small><figcaption>똑같이 12잔인데 왜 줄이 생길까요? ↗</figcaption></a><p><a href="rush.html">시간 바꿔 보기</a>　<a href="rush.html" download>HTML 저장</a></p></figure>
+<figure><a href="cafe.html"><img src="cafe.jpg" alt="커피와 12번 주문표"><small>운영 제안 · 3장</small><figcaption>열두 번째 아메리카노 ↗</figcaption></a><p><a href="cafe.html#2">직원 수 바꾸기</a>　<a href="cafe.html" download>HTML 저장</a></p></figure>
+<figure><a href="rush.html"><img src="rush.jpg" alt="주문 시간표 두 개와 시간 조작 막대"><small>원리 설명 · 3장</small><figcaption>같은 평균, 다른 줄 ↗</figcaption></a><p><a href="rush.html">시간 바꿔 보기</a>　<a href="rush.html" download>HTML 저장</a></p></figure>
 <figure><a href="writing.html"><img src="writing.jpg" alt="햇살이 비치는 창가 의자의 코드 일러스트"><small>창작 산문 · 2장</small><figcaption>첫 손님은 늘 창가에 앉는다 ↗</figcaption></a><p><a href="writing.html#2">코드로 그린 삽화</a>　<a href="writing.html" download>HTML 저장</a></p></figure>
 </div>
-<p style="margin:24px 0 50px">원하는 구도로 고르세요.　<a href="styles.html">같은 주문을 세 가지 디자인으로 비교하기 ↗</a></p>
-<span class="eyebrow">SHOWCASE</span><h2>다른 주제도 열어 보세요</h2>
+<p style="margin:24px 0 50px"><a href="styles.html">주문표, 계산기, 숫자로 시작하는 세 가지 시안 비교 ↗</a></p>
+<h2>다른 주제도 열어 보세요</h2>
 <div class="gallery">
-<figure><a href="meeting.html"><img src="meeting.jpg" alt="금요일 회의 제안 발표 표지"><small>팀 회의 · 5분 · 6장</small><figcaption>금요일 회의, 30분으로 줄여볼까요? ↗</figcaption></a><p><a href="meeting.html#4">준비 시간에 따른 효과 계산</a>　<a href="meeting.html" download>HTML 저장</a></p></figure>
-<figure><a href="city.html"><img src="city.jpg" alt="보랏빛 해 질 녘 도시와 음파 그림"><small>이야기 발표 · 4분 · 5장</small><figcaption>도시를 소리로 기억하는 법 ↗</figcaption></a><p><a href="city.html#3">세 가지 소리 듣기</a>　<a href="city.html" download>HTML 저장</a></p></figure>
+<figure><a href="meeting.html"><img src="meeting.jpg" alt="금요일 회의 제안 발표 표지"><small>팀 회의 · 5분 · 6장</small><figcaption>금요일 회의는 30분만 ↗</figcaption></a><p><a href="meeting.html#4">준비 시간에 따른 효과 계산</a>　<a href="meeting.html" download>HTML 저장</a></p></figure>
+<figure><a href="city.html"><img src="city.jpg" alt="가로등이 켜진 밤 골목과 막차"><small>이야기 발표 · 4분 · 5장</small><figcaption>막차가 떠난 뒤 ↗</figcaption></a><p><a href="city.html#3">세 가지 소리 듣기</a>　<a href="city.html" download>HTML 저장</a></p></figure>
 <figure><a href="https://arthong1.github.io/ai-agent-vibecoding/"><img src="whale.jpg" alt="고래가 뛰어오르는 3D 시연"><small>제작자 원작 · 40장</small><figcaption>AI 에이전트와 바이브코딩 ↗</figcaption></a><p><a href="https://arthong1.github.io/ai-agent-vibecoding/#30">고래 3D 시연</a></p></figure>
 <figure><a href="moon.html"><img src="moon.jpg" alt="달의 위상 수업 표지"><small>과학 수업 · 20분 · 9장</small><figcaption>달은 왜 매일 다른 모양으로 보일까요? ↗</figcaption></a><p><a href="moon.html#5">달 움직이기</a>　<a href="moon.html" download>HTML 저장</a></p></figure>
 <figure><a href="fractions.html"><img src="fractions.jpg" alt="피자 두 판을 이용한 분수 비교"><small>수학 수업 · 10분 · 6장</small><figcaption>두 조각이 세 조각보다 클 수 있을까요? ↗</figcaption></a><p><a href="fractions.html#3">15칸으로 나누기</a>　<a href="fractions.html" download>HTML 저장</a></p></figure>
 </div></section>
-<section class="guide"><span class="eyebrow">QUICK START</span><h2>대화에서 바로 시작하세요</h2>
+<section class="guide"><h2>대화에서 바로 시작하세요</h2>
 <div class="steps"><div><b>01　주제와 상황을 한 줄로</b><p>주제를 적고 요청문을 복사해 에이전트 대화창에 보내세요. 원고나 이미지는 그 대화에 첨부하세요. 여기 입력한 주제는 서버에 보내지 않습니다.</p></div>
 <div><b>02　발표 파일 두 개 받기</b><p>발표자용에는 말할 내용이, 공유용에는 화면에 보여 줄 내용만 담깁니다. 파일을 내려받으면 인터넷이 없어도 열 수 있어요.</p></div>
 <div><b>03　링크와 QR을 한 번에</b><p>배포 기능이 있는 에이전트에서 공유용만 게시합니다. 에이전트가 직접 열어 본 링크와 QR을 받으세요. 발표자용 HTML의 QR 버튼으로도 보여 줄 수 있습니다. 앱에서 공유 승인을 요청할 수 있어요.</p></div></div>
@@ -96,7 +110,7 @@ function update(){
  const goal=topic?'내 발표 요청\n'+topic:'발표 주제를 기다려 줘. 다음부터는 내가 주제만 말해도 바로 만들어 줘.';
  const flow=el('draft').checked?'같은 핵심 내용을 구도와 표현 방식이 다른 디자인 시안 세 개로 먼저 보여 주고 내 선택을 기다려 줘.':'필요한 정보가 충분하면 디자인과 구성을 직접 정해서 완성해 줘.';
  const share=online?'이 대화의 공개 가능한 발표는 매번 공유용만 here.now 또는 HTMLkin에 최대 24시간 익명으로 공개하도록 허용할게. 비공개 요청이나 민감한 자료는 제외해. 따로 요청하지 않아도 직접 링크를 열어 확인한 뒤 웹앱 링크, QR 이미지, 유효 시간, 발표자용·공유용 HTML을 한 번에 전달해 줘. 실행 도구가 없으면 브라우저로 https://arthong1.github.io/ttok-slides/make.html#auto 를 사용해. 앱에서 요구하는 승인은 지켜 줘.':'이 대화에서는 외부에 공개하지 마. HTML 파일만 전달해 줘.';
- el('prompt').value=[intro,'https://arthong1.github.io/ttok-slides/start.md','https://github.com/ARTHONG1/ttok-slides','',goal,'',flow,'청중과 목적에 맞춰 이야기 순서를 먼저 구상하고, 그림과 필요한 시연은 코드로 직접 만들어 줘. 시뮬레이션은 계산과 조작을 검토해 줘. 발표자 노트가 있는 HTML과 노트가 빠진 공유용 HTML을 실제 파일로 첨부해 줘.',share].join('\n');
+ el('prompt').value=[intro,'https://arthong1.github.io/ttok-slides/start.md','https://github.com/ARTHONG1/ttok-slides','',goal,'',flow,'청중과 목적에 맞춰 이야기 순서를 먼저 구상하고, 그림과 필요한 시연은 코드로 직접 만들어 줘. 주제만 바꾸면 어디든 쓸 수 있는 문구나 장식은 덜어내고, 실제 원고의 한 장면이나 수치가 눈에 먼저 들어오게 해 줘. 완성한 장들을 나란히 보고 반복되는 제목과 구도를 다듬어 줘. 시뮬레이션은 계산과 조작을 검토해 줘. 발표자 노트가 있는 HTML과 노트가 빠진 공유용 HTML을 실제 파일로 첨부해 줘.',share].join('\n');
  el('shareInfo').hidden=!online;
  copy.textContent=(who===0?'피클에':who===1?'뮤즈에':'AI에')+' 보낼 요청문 복사';
 }

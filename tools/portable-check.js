@@ -4,8 +4,8 @@ async function rehearsal(d, progress, alive) {
   for (const [i, s] of d.slides.entries()) {
     if (s.type !== "scene" && !s.checks?.length) continue;
     for (const [w, h] of [
-      [1280, 576],
-      [390, 732],
+      [1280, 668],
+      [390, 790],
     ]) {
       if (!alive()) return;
       const scope = i + 1 + "쪽 · " + w + "px";

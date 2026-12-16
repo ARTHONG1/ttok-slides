@@ -20,6 +20,7 @@ for (const name of ["meeting", "city", "moon", "fractions", "cafe", "rush", "wri
   assert.equal(build(skill + "/assets/examples/" + name + ".json"), readFileSync(target, "utf8"));
   const auditResult = await audit(target, {
     source: prepare(skill + "/assets/examples/" + name + ".json"),
+    screens: name === "cafe" ? join(dir, "proof") : undefined,
   });
   console.log(name, auditResult);
   totalChecks += auditResult.checks;
@@ -27,7 +28,10 @@ for (const name of ["meeting", "city", "moon", "fractions", "cafe", "rush", "wri
 assert.ok(totalChecks >= 54);
 const browser = await openBrowser();
 try {
-  const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
+  const p = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+    reducedMotion: "reduce",
+  });
   p.setDefaultTimeout(6000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -36,6 +40,20 @@ try {
     await p.locator(selector).click();
     await (await download).saveAs(filename);
   }
+  await p.goto(href(join(dir, "proof", "overview.html")));
+  assert.equal(await p.locator("img").count(), 6);
+  assert.ok(await p.locator("img").evaluateAll((els) => els.every((el) => el.naturalWidth > 0)));
+  await p.goto(href("docs/cafe.html"));
+  assert.equal(await p.locator("#begin").count(), 0);
+  assert.equal(await p.locator(".plate img").count(), 1);
+  await p.click("#menu");
+  assert.equal(await p.inputValue("#palette"), "original");
+  const paper = () => p.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor);
+  const originalColor = await paper();
+  await p.selectOption("#palette", "midnight");
+  assert.notEqual(await paper(), originalColor);
+  await p.selectOption("#palette", "original");
+  assert.equal(await paper(), originalColor);
   await p.goto(href("docs/index.html"));
   assert.ok(await p.isChecked("#online"));
   assert.match(await p.inputValue("#prompt"), /QR 이미지/);
@@ -68,7 +86,11 @@ try {
   await p.locator("section button").nth(1).click();
   await p.frameLocator("section.large iframe").frameLocator("iframe").locator("#staff2").click();
   assert.equal(
-    await p.frameLocator("section.large iframe").frameLocator("iframe").locator("#last").innerText(),
+    await p
+      .frameLocator("section.large iframe")
+      .frameLocator("iframe")
+      .locator("#last")
+      .innerText(),
     "0분",
   );
   await p.locator("section.large button").click();
@@ -240,7 +262,10 @@ try {
   await p.click("#share");
   assert.equal(await p.locator("#link").getAttribute("href"), url);
   await download("#saveQR", join(dir, "saved.png"));
-  for (const raw of [readFileSync(join(dir, "saved.png")), await p.locator("#qrView").screenshot()]) {
+  for (const raw of [
+    readFileSync(join(dir, "saved.png")),
+    await p.locator("#qrView").screenshot(),
+  ]) {
     const png = PNG.sync.read(raw);
     assert.equal(jsQR(png.data, png.width, png.height)?.data, url);
   }

@@ -20,6 +20,13 @@
 - 제공된 파일과 직접 작성한 코드가 기본입니다. 관계와 비교는 SVG, 다수 물체의 움직임은 Canvas, 전환은 CSS, 조작과 계산은 JavaScript, 소리는 Web Audio, 깊이가 필요한 장면은 WebGL을 고려하세요. 감상에 집중할 때는 한 문장과 그림만 남겨도 됩니다. 불필요한 퀴즈나 버튼을 강제하지 마세요.
 - 시뮬레이션은 무엇을 바꿔 어떤 결과를 관찰하는지부터 정하세요. 입력 단위와 범위, 계산 규칙, 가정과 적용 한계를 기록하세요. 계산 결과 하나로 그림과 숫자, 설명을 갱신하세요. 시작값·변경·경계·초기화의 결과를 독립적으로 계산해 검사하세요. 새 장으로 이동할 때 소리와 움직임을 중지하고, 움직임 줄이기 설정을 존중하세요.
 
+### 화면을 그리기 전과 그린 뒤
+
+- 원고에서 청중이 기억할 장면이나 근거를 먼저 고르세요. 카페라면 오전 8시 11분에 들어온 12번 주문을 계산기에서도 끝까지 따라갑니다. 연구 결과라면 비교를 결정짓는 두 측정값이 가장 먼저 읽혀야 합니다. 예시의 색과 소품은 해당 발표에만 어울리도록 고른 것입니다. 새 주제에는 새 근거와 구도를 찾으세요.
+- 제목만 이어 읽어 보세요. 발표자가 실제로 할 말을 남기고, “함께 알아볼까요?” 같은 빈 문장을 구체적인 관찰이나 결정으로 바꾸세요. 실제로 답을 받을 때는 질문을 남기세요. 출처 없는 대화나 수치를 실제 사례처럼 꾸미지 마세요.
+- 매 장의 영문 꼬리표, 로고, 번호, 한 단어 색칠, 똑같은 카드 세 칸, 그라데이션과 등장 효과를 습관적으로 넣지 마세요. 사용자가 요청한 스타일과 의도적인 반복은 살리세요. 조작 화면도 본문과 한 발표처럼 보이게 글꼴과 색을 맞추세요.
+- 전체를 작은 화면으로 나란히 보고 비슷한 제목과 구도부터 고치세요. 첫 장과 가장 복잡한 장, 마지막 장은 크게 열어 휴대폰과 프로젝터에서 다시 보세요. 한글이 한 글자만 남거나 그림에 제목이 묻히면 문장과 배치를 고치고 다시 확인하세요. 확인할 도구가 없었다면 실제 검수 여부를 정확히 밝히세요.
+
 ## 2. 가능한 경로 하나를 골라 직접 제작
 
 **파일과 Node 실행 가능**　[스킬 ZIP](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip)을 풀고 SKILL.md와 references/authoring.md를 읽으세요. 별도 폴더에 deck.json과 필요한 그림·시연 HTML을 만드세요. SKILL은 압축을 푼 ttok-slides 폴더의 절대 경로입니다. Node.js 20 이상에서 아래 명령으로 검토본을 생성하세요. Playwright와 Chromium이 있으면 검토와 배포 명령에 --browser를 붙여 양쪽 파일을 검사하세요.
@@ -40,17 +47,19 @@ node "$SKILL/scripts/deliver.mjs" deck.json review
 {
   "title":"동네 전시 장소 제안","lang":"ko","theme":"paper","brand":"전시 기획",
   "slides":[
-    {"type":"cover","title":"그림을 어디서\n**만날까요?**","body":"첫 전시를 위한 두 가지 선택지","notes":"작품 수보다 관람객의 경험부터 이야기하겠습니다."},
-    {"type":"compare","title":"무엇을 우선할까요?","columns":["책방","온라인"],"rows":[["경험","원화 감상","지역 밖에서도 관람"],["준비","조명과 공간","촬영과 게시 동의"]],"notes":"이번에는 원화의 질감을 직접 보여 주는 일이 중요합니다."},
+    {"type":"cover","title":"우리의 첫 전시","body":"동네 책방과 온라인 전시를 비교했습니다.","notes":"작품 수보다 관람객의 경험부터 이야기하겠습니다."},
+    {"type":"compare","title":"원화 감상과 관람 거리","columns":["책방","온라인"],"rows":[["경험","원화 감상","지역 밖에서도 관람"],["준비","조명과 공간","촬영과 게시 동의"]],"notes":"이번에는 원화의 질감을 직접 보여 주는 일이 중요합니다."},
     {"type":"focus","title":"첫 전시는 책방에서","body":"오늘 방향을 정하면 내일 공간을 알아볼게요.","notes":"희망하는 위치를 정한 뒤 책방과 일정을 협의하겠습니다."}
   ]
 }
 ```
 
 - 모든 장에 type, title이 필요합니다. body, notes, label은 선택입니다. lang은 ko 또는 en으로 조작부 언어를 정하며 내용은 요청 언어를 사용하세요. theme은 midnight, clear, paper, signal, orchid, chalk 중 하나입니다.
+- 원고 맨 위에 선택 항목으로 `"design":{"paper":"#faf3e5","ink":"#2d2119","accent":"#a23418","typeface":"serif"}`처럼 색과 제목 글꼴을 지정합니다. 색은 6자리 HEX이며 배경과 각각 4.5대 1 이상 대비가 필요합니다. 글꼴은 sans 또는 serif입니다.
+- cover, visual의 layout은 원본을 온전히 보여 주는 inset, 오른쪽을 그림으로 채우는 plate, 왼쪽을 비우고 배경까지 사용하는 spread가 있습니다. plate와 spread는 그림이 필요합니다. 휴대폰에서는 그림이 아래로 이동합니다. focus는 layout을 left로 두면 왼쪽 정렬됩니다. 시작 버튼은 action이 있을 때만 표시합니다.
 - cover, visual은 svg 문자열과 alt를 함께 넣어 그림을 만듭니다. focus는 한 문장 강조, points는 items에 [제목, 설명] 2~3쌍, sequence는 같은 형식 2~5쌍을 단계별로 보여 줍니다.
 - compare는 열 이름 두 개와 비교 행 2~4개를 사용합니다. timeline은 items에 [시점, 제목, 설명] 2~4개를 넣습니다. metric은 단위 포함 value 문자열과 의미를 적은 caption이 필요합니다. chart는 items에 [항목, 음수가 아닌 숫자] 2~6쌍, unit에 단위를 넣으세요.
-- 자유롭게 한 장 전체를 만들 때는 scene을 선택하세요. html에 독립된 HTML·CSS·JS 코드를 작성하고 fallback에 작동하지 않을 때도 전달할 결론을 넣으세요. 제목과 설명을 화면에 보이려면 html 안에 직접 배치하세요. 목차, 발표 노트, 요약, 이전·다음 이동은 공통 기능입니다. 장면을 다시 열면 초기화됩니다. 외부 URL과 라이브러리 없이 약 1280×576 및 390×732의 내부 공간에 맞추세요.
+- 자유롭게 한 장 전체를 만들 때는 scene을 선택하세요. html에 독립된 HTML·CSS·JS 코드를 작성하고 fallback에 작동하지 않을 때도 전달할 결론을 넣으세요. 제목과 설명을 화면에 보이려면 html 안에 직접 배치하세요. 목차, 발표 노트, 요약, 이전·다음 이동은 공통 기능입니다. 장면을 다시 열면 초기화됩니다. 외부 URL과 라이브러리 없이 약 1280×668 및 390×790의 내부 공간에 맞추세요.
 - lab은 html에 외부 통신이 없는 독립된 시연 문서를 담습니다. quiz는 options에 보기 2~5개, answer에 0부터 세는 정답 번호, explain에 근거를 적습니다. [전체 형식](https://raw.githubusercontent.com/ARTHONG1/ttok-slides/main/skills/ttok-slides/references/authoring.md)
 
 ### 장면과 동작 검사 예시
@@ -66,6 +75,8 @@ node "$SKILL/scripts/deliver.mjs" deck.json review
   "checks":[{"read":"result","expect":"한 명당 12개"},{"click":"three","read":"result","expect":"한 명당 4개"},{"click":"one","read":"result","expect":"한 명당 12개"}]
 }
 ```
+
+Node와 Playwright, Chromium을 쓸 수 있다면 공유 전에 `node scripts/screen.mjs review/audience.html scratch/proof`로 공유용 HTML을 검사하세요. 검토 폴더 이름은 실제 경로에 맞추세요. `scratch/proof/overview.html`을 열면 장마다 큰 화면과 휴대폰 구도를 비교할 수 있습니다. 검토용 그림과 파일은 공개하지 마세요.
 
 ## 4. 완성하고 전달
 

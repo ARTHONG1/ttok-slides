@@ -12,12 +12,13 @@ if (
 )
   throw Error("node draft.mjs source.json preview.html [B.json C.json | midnight paper signal]");
 const d = prepare(src);
+const { design, ...base } = d;
 const versions = different
   ? choices.map((path) => prepare(path))
-  : choices.map((theme) => ({ ...d, theme }));
+  : choices.map((theme) => ({ ...base, theme }));
 if (different) {
   const compositions = versions.map((v) =>
-    JSON.stringify(v.slides.map((s) => [s.type, s.html, s.svg, s.art, s.image])),
+    JSON.stringify(v.slides.map((s) => [s.type, s.layout, s.html, s.svg, s.art, s.image])),
   );
   if (new Set(compositions).size !== 3)
     throw Error("Create three distinct compositions, not palette-only changes.");
@@ -48,9 +49,9 @@ const heading = d.lang === "ko" ? "원하는 디자인을 골라 주세요" : "C
 writeFileSync(
   out,
   `<!doctype html><html lang="${d.lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title>
-<style>*{box-sizing:border-box}body{margin:auto;padding:5vw;background:#101622;color:white;font-family:system-ui}h1{font-size:clamp(22px,3vw,50px)}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2vw}@media(min-width:1080px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
-h2{font-size:18px;display:inline-block}button{background:#2c3d64;color:white;cursor:pointer;border:none;padding:10px 16px;border-radius:9px;float:right;font:inherit}button:hover{background:#234fb7}
-section.large{position:fixed;z-index:2;inset:0;overflow:auto;padding:16px max(3vw,(100vw - 155vh)/2);background:#101622}div{aspect-ratio:16/9;overflow:hidden;border-radius:12px;outline:1px solid #fff3;container-type:inline-size}iframe{width:1280px;height:720px;transform-origin:0 0;transform:scale(calc(100cqw / 1280px));border:none}section.large iframe{width:100%;height:100%;transform:none!important}
+<style>*{box-sizing:border-box}body{margin:auto;padding:5vw;background:#faf9f5;color:#20231f;font-family:system-ui}h1{font-size:clamp(22px,3vw,50px)}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2vw}@media(min-width:1080px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+h2{font-size:18px;display:inline-block}button{background:#27342d;color:white;cursor:pointer;border:none;padding:10px 16px;border-radius:2px;float:right;font:inherit}button:hover{background:#a53417}
+section.large{position:fixed;z-index:2;inset:0;overflow:auto;padding:16px max(3vw,(100vw - 155vh)/2);background:#faf9f5}div{aspect-ratio:16/9;overflow:hidden;outline:1px solid #2222;container-type:inline-size}iframe{width:1280px;height:720px;transform-origin:0 0;transform:scale(calc(100cqw / 1280px));border:none}section.large iframe{width:100%;height:100%;transform:none!important}
 section.large div{aspect-ratio:auto;height:calc(100dvh - 100px)}@media(max-width:760px){section.large{padding:6px}section.large div{height:calc(100dvh - 77px)}}</style>
 <h1>${heading}</h1><main>${cards}</main>
 <script>

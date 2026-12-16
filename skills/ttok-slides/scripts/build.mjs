@@ -7,6 +7,7 @@ export { validate, themes } from "./model.mjs";
 export function prepare(file, { theme } = {}) {
   const d = JSON.parse(fs.readFileSync(file, "utf8"));
   d.lang ??= "ko";
+  if (theme) delete d.design;
   d.theme = theme || d.theme || "midnight";
   function local(name) {
     check(

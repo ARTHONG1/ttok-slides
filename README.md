@@ -6,14 +6,16 @@
 
 ## 같은 카페, 전혀 다른 발표
 
-**3.0에서는 청중과 목적을 먼저 읽고 전개와 장면을 매번 설계합니다.** 같은 카페 이야기도 점주에게는 손님 한 명의 대기 시간이, 처음 원리를 배우는 사람에게는 주문이 몰린 순간이, 낭독회에서는 아침 햇살이 첫 장면의 이유가 됩니다.
+오전 8시 11분, 열두 번째 주문이 들어옵니다. 점주에게 인력 배치를 제안할 때는 이 손님이 얼마나 기다리는지 계산합니다. 줄이 생기는 원리를 설명할 때는 주문이 몰리는 순간을 비교합니다. 낭독회에서는 해가 드는 창가에 의자 하나를 놓습니다.
 
-| [운영 제안 · 열두 번째 주문](https://arthong1.github.io/ttok-slides/cafe.html) | [원리 설명 · 같은 평균, 다른 줄](https://arthong1.github.io/ttok-slides/rush.html) | [창작 산문 · 첫 손님](https://arthong1.github.io/ttok-slides/writing.html) |
+| [운영 제안 · 열두 번째 아메리카노](https://arthong1.github.io/ttok-slides/cafe.html) | [원리 설명 · 같은 평균, 다른 줄](https://arthong1.github.io/ttok-slides/rush.html) | [창작 산문 · 첫 손님](https://arthong1.github.io/ttok-slides/writing.html) |
 |---|---|---|
-| [![직원 수에 따라 바뀌는 대기 시간](docs/cafe.jpg)](https://arthong1.github.io/ttok-slides/cafe.html#2) | [![두 주문 패턴을 같은 눈금으로 비교](docs/rush.jpg)](https://arthong1.github.io/ttok-slides/rush.html) | [![아침 햇살을 받는 카페의 빈 의자](docs/writing.jpg)](https://arthong1.github.io/ttok-slides/writing.html#2) |
+| [![오전 8시 11분에 찍힌 12번 주문표](docs/cafe.jpg)](https://arthong1.github.io/ttok-slides/cafe.html) | [![두 주문 패턴을 같은 눈금으로 비교](docs/rush.jpg)](https://arthong1.github.io/ttok-slides/rush.html) | [![아침 햇살을 받는 카페의 빈 의자](docs/writing.jpg)](https://arthong1.github.io/ttok-slides/writing.html#2) |
 | [직원 수 바꾸기](https://arthong1.github.io/ttok-slides/cafe.html#2) · [원고](skills/ttok-slides/assets/examples/cafe.json) | [시간 움직이기](https://arthong1.github.io/ttok-slides/rush.html) · [원고](skills/ttok-slides/assets/examples/rush.json) | [SVG 삽화 보기](https://arthong1.github.io/ttok-slides/writing.html#2) · [원고](skills/ttok-slides/assets/examples/writing.json) |
 
 [하나의 주제로 디자인 시안 3개 비교하기 ↗](https://arthong1.github.io/ttok-slides/styles.html)　·　[참고한 다섯 스킬과 적용 내역](skills/ttok-slides/CREDITS.md)
+
+**3.1에서 달라진 점**　스킬이 원고에서 먼저 보여 줄 대상을 찾습니다. 어떤 발표에는 한 문장이, 다른 발표에는 골목 전체를 채운 삽화가 어울립니다. 색과 글꼴, 그림의 구도를 주제에 맞게 바꾸고 반복되는 제목과 강조 표현을 검토합니다. [제작 기준 보기](skills/ttok-slides/references/visual-design.md)
 
 ## 처음 쓰는 분께
 
@@ -66,9 +68,9 @@ https://github.com/ARTHONG1/ttok-slides
 
 ## 더 많은 발표 예시
 
-| [금요일 회의, 30분으로 줄여볼까요?](https://arthong1.github.io/ttok-slides/meeting.html) | [도시를 소리로 기억하는 법](https://arthong1.github.io/ttok-slides/city.html) |
+| [금요일 회의는 30분만](https://arthong1.github.io/ttok-slides/meeting.html) | [막차가 떠난 뒤](https://arthong1.github.io/ttok-slides/city.html) |
 |---|---|
-| [![금요일 회의 안건과 달력](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![도시의 밤과 소리](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
+| [![30분을 표시한 시계](docs/meeting.jpg)](https://arthong1.github.io/ttok-slides/meeting.html#4) | [![도시의 밤과 소리](docs/city.jpg)](https://arthong1.github.io/ttok-slides/city.html#3) |
 | **5분 제안 · 6장**　준비 시간이 길어져도 회의를 줄인 효과가 있을까요? [계산해 보기](https://arthong1.github.io/ttok-slides/meeting.html#4) | **4분 이야기 · 5장**　눈을 감으면 어떤 장소가 떠오르나요? [코드로 만든 소리 듣기](https://arthong1.github.io/ttok-slides/city.html#3) |
 | [원고](skills/ttok-slides/assets/examples/meeting.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/meeting.html) | [원고](skills/ttok-slides/assets/examples/city.json) · [HTML 내려받기](https://github.com/ARTHONG1/ttok-slides/releases/latest/download/city.html) |
 
@@ -104,7 +106,9 @@ node scripts/deliver.mjs assets/examples/cafe.json pack
 
 결과 폴더의 `delivery.json`에서 검사 결과를 확인하세요. 위 명령은 오프라인 검토용입니다. 자동 공유를 허용한 최종본은 `node scripts/auto.mjs assets/examples/cafe.json final`로 게시합니다. `final/send.json`에 확인된 주소와 만료 시각, 대화에 첨부할 파일 목록이 나옵니다. 수정본을 공개할 때는 새 주소와 QR을 사용하세요.
 
-**3.0 제작과 검사**　한 장 전체를 자유롭게 그리는 `scene`과 설명 아래에서 모형을 조작하는 `lab`을 지원합니다. `scene`에 대체 설명을 넣고, 원고에는 조작과 예상 결과를 `checks`로 적습니다. 브라우저 변환기에서는 파일 생성 전에 검사합니다. 명령줄에서 동작을 확인하려면 Playwright와 Chromium을 준비하고 `--browser`를 붙이세요. 검사 정보는 완성된 HTML에서 제거됩니다. [검사 작성 예시](skills/ttok-slides/references/simulation.md)
+**전체 화면 검토**　Playwright와 Chromium이 있으면 `node scripts/screen.mjs pack/audience.html proof`를 실행하세요. `proof/overview.html`에서 데스크톱과 휴대폰 화면을 나란히 보고 각 장을 확대할 수 있습니다.
+
+**제작과 검사**　한 장 전체를 자유롭게 그리는 `scene`과 설명 아래에서 모형을 조작하는 `lab`을 지원합니다. `scene`에 대체 설명을 넣고, 원고에는 조작과 예상 결과를 `checks`로 적습니다. 브라우저 변환기에서는 파일 생성 전에 검사합니다. 명령줄에서 동작을 확인하려면 Playwright와 Chromium을 준비하고 `--browser`를 붙이세요. 검사 정보는 완성된 HTML에서 제거됩니다. [검사 작성 예시](skills/ttok-slides/references/simulation.md)
 
 **2.0 호환성**　기본 파일명은 `presenter.html`과 `audience.html`입니다. 시간과 활동이 있는 수업은 `--lesson`을 지정하면 수업 검사와 기존 파일명 `teacher.html`, `student.html`을 사용합니다.
 

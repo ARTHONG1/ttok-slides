@@ -13,6 +13,8 @@ Give Pickle, Meta Muse or another AI agent a topic. The skill guides the agent t
 
 Version 3 plans the story around the audience before selecting a layout. Try a [staffing decision](https://arthong1.github.io/ttok-slides/cafe.html#2), a [live experiment with arrival patterns](https://arthong1.github.io/ttok-slides/rush.html) or [fiction with original SVG artwork](https://arthong1.github.io/ttok-slides/writing.html). You can also [compare three compositions of the same idea](https://arthong1.github.io/ttok-slides/styles.html).
 
+Version 3.1 adds [subject-specific art direction](skills/ttok-slides/references/visual-design.md), custom palettes, typography and full-bleed layouts. The editor flags patterns such as repeated question headlines. The [local overview](skills/ttok-slides/references/quality.md) puts the entire sequence in view at desktop and phone sizes.
+
 ## Start with one message
 
 Copy the text below to your agent. Change the topic and attach any material you want to include. The example enables automatic public sharing for this conversation. Replace that permission with “Keep this offline” for private presentations.

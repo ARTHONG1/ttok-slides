@@ -6,33 +6,33 @@
 <title>발표 파일 만들기 · Ttok Slides</title>
 <style>
 *{box-sizing:border-box}
-body{margin:auto;max-width:1200px;padding:4vw;background:#0c1324;color:#f1f4ff;font:16px/1.6 system-ui;word-break:keep-all}
+body{margin:auto;max-width:1200px;padding:4vw;background:#faf9f5;color:#20231f;font:16px/1.6 system-ui;word-break:keep-all}
 h1{font-size:clamp(27px,3.4vw,53px);letter-spacing:-.065em;line-height:1.23;margin:14px 0}
-p,small{color:#bac8de}small{font-size:14px}b{letter-spacing:.08em;color:#82f2db}label{font-weight:700}
+p,small{color:#555850}small{font-size:14px}b{letter-spacing:.08em;color:#82351b}label{font-weight:700}
 main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:26px;margin-top:34px}
-textarea{display:block;width:100%;height:330px;resize:vertical;font:14px/1.55 ui-monospace,monospace;padding:18px;border:1px solid #475874;border-radius:12px;color:white;background:#141e32;margin:10px 0}
-button,a{display:inline-block;border-radius:10px;padding:10px 16px;color:#faffff;border:1px solid #475874;background:transparent;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#87ead7}button{border:0}#create,#speaker{background:#8beed9;color:#091422;font-weight:700}
+textarea{display:block;width:100%;height:330px;resize:vertical;font:14px/1.55 ui-monospace,monospace;padding:18px;border:1px solid #96968b;border-radius:2px;color:#20231f;background:#fffefa;margin:10px 0}
+button,a{display:inline-block;border-radius:2px;padding:10px 16px;color:#20231f;border:1px solid #96968b;background:transparent;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#a53417}button{border:0}#create,#speaker{background:#a53417;color:#fffefa;font-weight:700}
 .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 #output[hidden],#empty[hidden]{display:none}
-#window,#empty{border:1px solid #32435d;aspect-ratio:16/9;position:relative;overflow:clip;border-radius:14px;margin:12px 0}
-#empty{display:grid;place-items:center;text-align:center;background:radial-gradient(at 75% 25%,#1a3547,transparent)}
+#window,#empty{border:1px solid #babaae;aspect-ratio:16/9;position:relative;overflow:clip;border-radius:2px;margin:12px 0}
+#empty{display:grid;place-items:center;text-align:center;background:#eeeee7}
 iframe{pointer-events:none;position:absolute;inset:0;width:1280px;height:720px;border:0;transform-origin:top left}
-#result{white-space:pre-line;overflow-wrap:anywhere;color:#aeeadf}
+#result{white-space:pre-line;overflow-wrap:anywhere;color:#214b37}
 @media(max-width:780px){main{grid-template-columns:1fr}textarea{height:200px}}
 [hidden]{display:none!important}
-details{margin-top:18px;border:1px solid #374d6b;padding:16px;border-radius:12px}summary{cursor:pointer;font-weight:700}
-input{box-sizing:border-box;width:100%;background:#051020;color:#fff;padding:10px;border-radius:9px;border:1px solid #53698a;font-size:16px}
-#verify{margin-top:10px;background:#82f2db;color:#071326}#qrImage{display:block;width:min(100%,230px);margin:10px 0}
-#publicURL{overflow-wrap:anywhere}#verifyResult{color:#82f2db}#handoff p{font-size:14px}#send{display:flex;gap:14px;flex-wrap:wrap}
+details{margin-top:18px;border:1px solid #b4b4ac;padding:16px;border-radius:2px}summary{cursor:pointer;font-weight:700}
+input{box-sizing:border-box;width:100%;background:#fffefa;color:#20231f;padding:10px;border-radius:2px;border:1px solid #8b8b82;font-size:16px}
+#verify{margin-top:10px;background:#ac391b;color:white}#qrImage{display:block;width:min(100%,230px);margin:10px 0}
+#publicURL{overflow-wrap:anywhere}#verifyResult{color:#82351b}#handoff p{font-size:14px}#send{display:flex;gap:14px;flex-wrap:wrap}
 </style></head>
 <body>
-<b>TTOK SLIDES　/　HTML</b>
+<b>똑딱슬라이드</b>
 <h1>발표 파일과 공유 링크, QR까지</h1>
 <p>에이전트가 작성한 발표 원고를 이 브라우저에서 HTML로 변환합니다. 이 페이지는 원고를 전송하지 않습니다. 외부 공유는 별도 게시 탭에서 진행합니다.</p>
 <main>
 <section>
 <label for="source">발표 원고 JSON · Presentation JSON</label>
-<textarea id="source" spellcheck="false" placeholder='{"title":"발표 제목","slides":[{"type":"focus","title":"첫 문장"}]}'></textarea>
+<textarea id="source" wrap="off" spellcheck="false" placeholder='{"title":"발표 제목","slides":[{"type":"focus","title":"첫 문장"}]}'></textarea>
 <div class="line"><button id="create">HTML 만들기</button><button id="sample">예시 넣기</button><button id="interactive">시뮬레이션 예시</button></div>
 <small>원고에는 이미지와 모형을 직접 포함하세요. 파일 경로 대신 svg 또는 html 필드를 사용합니다. 자유 장면은 scene, 대체 설명은 fallback, 동작 검사는 checks에 담으세요.</small>
 <p id="result" role="status" aria-live="polite"></p>
@@ -115,9 +115,9 @@ find("interactive").onclick=()=>{
 };
 find("sample").onclick=()=>{
  clearFiles();source.value=JSON.stringify({title:"작은 전시를 여는 두 가지 방법",theme:"paper",brand:"전시 기획안",slides:[
- {type:"cover",title:"작은 전시를 여는\n**두 가지 방법**",body:"첫 전시의 장소를 정하는 회의",notes:"작품 수보다 관객을 만나는 방식부터 이야기하겠습니다."},
- {type:"compare",title:"어떤 만남을 원하시나요?",columns:["동네 책방","온라인 전시"],rows:[["경험","원화를 가까이 보기","멀리서도 감상하기"],["준비","공간과 조명 확인","촬영과 게시 동의 확인"]],notes:"원화의 질감과 지역 밖의 접근성 중 어느 쪽이 더 중요한지 묻습니다."},
- {type:"focus",title:"첫 전시는 **책방**에서",body:"오늘 장소를 정하면 내일 작가와 함께 공간을 답사할 수 있어요.",notes:"책방 측의 동의가 필요하다는 점을 다시 안내합니다."}
+ {type:"cover",title:"우리의 첫 전시",body:"첫 전시의 장소를 정하는 회의",notes:"작품 수보다 관객을 만나는 방식부터 이야기하겠습니다."},
+ {type:"compare",title:"원화 감상과 관람 거리",columns:["동네 책방","온라인 전시"],rows:[["경험","원화를 가까이 보기","멀리서도 감상하기"],["준비","공간과 조명 확인","촬영과 게시 동의 확인"]],notes:"원화의 질감과 지역 밖의 접근성 중 어느 쪽이 더 중요한지 묻습니다."},
+ {type:"focus",title:"첫 전시는 책방에서",body:"오늘 장소를 정하면 내일 작가와 함께 공간을 답사할 수 있어요.",notes:"책방 측의 동의가 필요하다는 점을 다시 안내합니다."}
  ]},null,2)
 };
 </script></body></html>

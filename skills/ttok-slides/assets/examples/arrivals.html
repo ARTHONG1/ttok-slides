@@ -6,13 +6,14 @@
 @media(max-width:760px),(max-aspect-ratio:1/1){.twocol,#story .twocol{grid-template-columns:1fr;gap:2.6vh}.stage{padding:2vh 5vw}.stage .mono{margin-bottom:10px;font-size:12px}.stage h2{font-size:clamp(25px,8vw,40px);margin:0 0 10px}.stage p{font-size:clamp(14px,3.95vw,23px)}.stage small{font-size:13px;margin-top:9px}.tools{margin:11px 0 0}.tools button{padding:5px 16px}.big{font-size:44px}.bars{height:18vh;margin:22px 0 6px}.wave{padding:8px 0}.wave small{margin:0}.wave b{font-size:16px}.track{margin:6px 0}.track i{height:58px}.track em{height:9px;width:9px}.range{margin-top:16px}#story .twocol{gap:0;width:100vw}#story{align-content:stretch}#story .words{padding:6vw;align-self:center}#story svg{min-height:0;max-height:51vh}#story h2{font-size:clamp(32px,8vw,69px)}#story p{font-size:17px}}
 @media(max-height:600px) and (min-aspect-ratio:1/1){.stage{padding-block:2vh}.stage .mono{margin-bottom:2.5vh}.stage small{margin-top:1.8vh}.wave small{margin-top:0}.wave{padding-top:2vh}.stage h2{font-size:clamp(28px,8vh,50px)}.range{margin-top:2vh}.wave .track{margin:1vh 0}}
 
+.wave,.track,.stage{border-radius:0}
 </style>
 <section class="stage" id="explain" style="--bg:#143e38">
 <div class="twocol"><div>
-<span class="mono">EXPERIMENT   /   12 MIN</span>
-<h2>똑같이 12잔인데<br>왜 줄이 생길까요?</h2>
+
+<h2>한 잔씩 올 때와<br>네 잔씩 몰릴 때</h2>
 <p>두 사람 모두 한 잔을 만드는 데 2분이 걸립니다. 12분 동안 주문 12건이 들어오는 방법만 바꿉니다.</p>
-<label class="range" for="time">지금은 <output id="minute" for="time">4분</output>이 지난 순간입니다.</label>
+<label class="range" for="time">주문 시작 후 <output id="minute" for="time">4분</output> 경과</label>
 <input id="time" type="range" min="0" max="11" value="4" step="1">
 <p id="observation" aria-live="polite"></p>
 <small>먼저 끝난 잔을 내보내고, 새 주문을 받아 빈자리에서 바로 제조합니다. 제조 중인 주문은 대기 인원에서 뺍니다.</small>

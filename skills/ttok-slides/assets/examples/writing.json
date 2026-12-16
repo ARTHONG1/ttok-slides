@@ -20,5 +20,11 @@
   ],
   "sources": [
     "이 예제를 위해 쓴 창작 산문과 코드로 그린 삽화입니다."
-  ]
+  ],
+  "design": {
+    "paper": "#f8f1e3",
+    "ink": "#452b22",
+    "accent": "#8b3c25",
+    "typeface": "serif"
+  }
 }

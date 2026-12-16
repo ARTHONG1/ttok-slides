@@ -1,10 +1,10 @@
 export const themes = ["midnight", "paper", "chalk", "signal", "clear", "orchid"];
 const base = ["type", "label", "title", "body", "notes", "minutes"];
-const art = ["image", "alt", "art", "svg"];
+const art = ["image", "alt", "art", "svg", "layout"];
 const fields = {
   cover: [...art, "action"],
   visual: art,
-  focus: [],
+  focus: ["layout"],
   points: ["items", "phases"],
   chart: ["items", "unit", "max"],
   lab: ["html", "checks"],
@@ -32,10 +32,53 @@ function goodLab(html) {
     )
   );
 }
+export function contrast(a, b) {
+  const light = (c) => {
+    const channels = c
+      .slice(1)
+      .match(/../g)
+      .map((h) => parseInt(h, 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const x = light(a),
+    y = light(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
 export function validate(d) {
-  check(text(d?.title) && Array.isArray(d.slides) && d.slides.length > 0, "Need title and slides[]");
-  exactKeys(d, ["title", "lang", "theme", "brand", "slides", "duration", "sources"], "Deck");
-  check(["ko", "en"].includes(d.lang) && themes.includes(d.theme), "Use lang ko/en and a known theme");
+  check(
+    text(d?.title) && Array.isArray(d.slides) && d.slides.length > 0,
+    "Need title and slides[]",
+  );
+  exactKeys(
+    d,
+    ["title", "lang", "theme", "brand", "slides", "duration", "sources", "design"],
+    "Deck",
+  );
+  check(
+    ["ko", "en"].includes(d.lang) && themes.includes(d.theme),
+    "Use lang ko/en and a known theme",
+  );
+  if (d.design !== undefined) {
+    const t = d.design;
+    check(
+      t && typeof t === "object" && !Array.isArray(t),
+      "design must contain colors and typeface",
+    );
+    exactKeys(t, ["paper", "ink", "accent", "typeface"], "design");
+    check(
+      [t.paper, t.ink, t.accent].every((c) => text(c) && /^#[0-9a-f]{6}$/i.test(c)),
+      "design needs paper, ink, accent as #rrggbb",
+    );
+    check(
+      [t.ink, t.accent].every((c) => contrast(t.paper, c) >= 4.5),
+      "Choose ink and accent with at least 4.5:1 contrast against paper",
+    );
+    check(
+      !("typeface" in t) || ["sans", "serif"].includes(t.typeface),
+      "typeface must be sans or serif",
+    );
+  }
   if (d.brand !== undefined) check(text(d.brand), "Use a short brand string");
   if (d.sources !== undefined)
     check(
@@ -54,7 +97,17 @@ export function validate(d) {
     exactKeys(s, [...base, ...fields[s.type]], where);
     for (const k of ["label", "body", "notes", "action", "unit"])
       if (k in s) must(typeof s[k] === "string", k + " must be text");
-    if ("minutes" in s) must(Number.isFinite(s.minutes) && s.minutes > 0, "minutes must be positive");
+    if ("minutes" in s)
+      must(Number.isFinite(s.minutes) && s.minutes > 0, "minutes must be positive");
+    if ("layout" in s) {
+      if (s.type === "focus")
+        must(["left", "center"].includes(s.layout), "focus layout must be left or center");
+      else {
+        must(["plate", "spread", "inset"].includes(s.layout), "choose plate, spread or inset");
+        if (s.layout !== "inset")
+          must(s.image || s.svg || s.art === "moon", "provide artwork for a plate or spread");
+      }
+    }
     if ("image" in s)
       must(
         /^data:image\/(jpeg|png|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(s.image) &&
@@ -113,8 +166,8 @@ export function validate(d) {
         "2–5 options",
       );
       must(
-        new Set(s.options.map((x) => x.normalize().trim().replace(/\s+/g, " ").toLowerCase())).size ===
-          s.options.length,
+        new Set(s.options.map((x) => x.normalize().trim().replace(/\s+/g, " ").toLowerCase()))
+          .size === s.options.length,
         "duplicate quiz choice",
       );
       must(
@@ -122,7 +175,10 @@ export function validate(d) {
         "remove answer marks before reveal",
       );
       must(
-        Number.isInteger(s.answer) && s.answer >= 0 && s.answer < s.options.length && text(s.explain),
+        Number.isInteger(s.answer) &&
+          s.answer >= 0 &&
+          s.answer < s.options.length &&
+          text(s.explain),
         "zero-based answer and explanation",
       );
     }

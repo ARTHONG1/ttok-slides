@@ -12,4 +12,14 @@ node "$SKILL/scripts/deliver.mjs" deck.json review --browser
 
 The browser audit compares the output with the source, visits each page at 1280×720 and 390×844, checks overflow, notes and quiz behavior, and exercises declared check steps for scenes and labs. For scenes it also checks the static summary and a return to the initial state. Test actual keyboard, touch and audio behavior separately where possible. The automatic checks cannot judge a model's truth, artistic direction or the quality of its argument.
 
+## Local overview
+
+With Playwright and a local Chromium browser available, run this on the **offline audience copy** before publishing. For a lesson use review/student.html. Use a new local folder outside the delivery directory.
+
+```sh
+node "$SKILL/scripts/screen.mjs" review/audience.html scratch/proof
+```
+
+Open scratch/proof/overview.html in a browser. This page links to local screenshots of each slide in both sizes. Click an image to inspect it. Review patterns across pages before zooming in. Use the slide numbers in warnings to find repeated color emphasis, question titles or numbered labels. Rewrite when the repetition is accidental. Also review initial, changed and reset states of simulations in the live deck. The overview captures the initial frame and cannot show the whole interaction.
+
 Correct failed steps at the source. If a complex interaction cannot be made reliable, supply a working static comparison with its assumptions and tell the user. Reopen saved HTML offline. Audit the audience version for data hidden in the HTML, visuals or scripts. Run the final authorized publication with the reviewed inputs. Verify the link, QR image, expiry and the actual downloadable files. Never claim a check that did not run.

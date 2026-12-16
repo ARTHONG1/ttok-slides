@@ -140,7 +140,8 @@ test("uncertain finalize preserves files, no stale QR, recheck is GET only", asy
   await assert.rejects(deliver(file, dir, { online: true, request }));
   assert.ok(!existsSync(join(dir, "qr.png")) && !existsSync(join(dir, "link.txt")));
   assert.ok(
-    existsSync(join(dir, "presenter.html")) && !read(join(dir, ".pending.json")).includes("sensitive"),
+    existsSync(join(dir, "presenter.html")) &&
+      !read(join(dir, ".pending.json")).includes("sensitive"),
   );
   await assert.rejects(deliver(file, dir, { theme: "paper", recheck: true, request }));
   const r = await deliver(file, dir, { recheck: true, request });
@@ -287,4 +288,58 @@ test("published examples and quickstart JSON validate against the shared authori
       assert.deepEqual(review(d).errors, []);
     }
   }
+});
+
+test("subject-specific design, accessible colors and intentional palette overrides", () => {
+  const d = prepare(file);
+  assert.equal(d.slides[0].layout, "spread");
+  assert.equal(d.design.typeface, "sans");
+  assert.deepEqual(payload(render(d, { publicCopy: true })).design, d.design);
+  assert.equal(prepare(file, { theme: "paper" }).design, undefined);
+  for (const change of [
+    { accent: d.design.paper },
+    { ink: "#000000" },
+    { paper: "red" },
+    { typeface: "remote" },
+    { fontUrl: "x" },
+  ]) {
+    assert.throws(() => validate({ ...d, design: { ...d.design, ...change } }));
+  }
+  for (const slide of [
+    { type: "focus", layout: "plate" },
+    { type: "visual", layout: "spread" },
+    { type: "visual", layout: "brochure" },
+  ]) {
+    assert.throws(() =>
+      validate({ title: "A", theme: "paper", lang: "en", slides: [{ title: "A", ...slide }] }),
+    );
+  }
+});
+
+test("editorial checks highlight specific pages without rejecting a deliberate pattern", () => {
+  const d = {
+    lang: "ko",
+    theme: "paper",
+    title: "샘플",
+    slides: ["함께 알아볼까요?", "누구일까요?", "어딜까요?"].map((title, i) => ({
+      type: "focus",
+      title: "**" + title + "**",
+      label: i + 1 + " / START",
+    })),
+  };
+  const { errors, warnings } = review(d);
+  assert.deepEqual(errors, []);
+  for (const part of [
+    "title emphasis",
+    "question titles",
+    "numbered labels",
+    "Generic transition",
+  ]) {
+    assert.ok(warnings.some((w) => w.includes(part)));
+  }
+  assert.ok(warnings.some((w) => w.includes("1, 2, 3")));
+  assert.equal(
+    review(prepare(file)).warnings.some((w) => w.includes("question titles")),
+    false,
+  );
 });
