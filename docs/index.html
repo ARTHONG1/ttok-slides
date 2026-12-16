@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>똑딱슬라이드 · Ttok Slides</title>
+<meta name="description" content="피클과 뮤즈에 수업 주제를 건네면 퀴즈와 움직이는 모형이 있는 HTML 발표자료를 만드는 에이전트 스킬입니다.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f20;color:#f4f6ff;font:17px/1.65 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.025em}
+main{max-width:1140px;margin:auto;padding:0 5% 56px}header,footer,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:23px 0;border-bottom:1px solid #2b3347}a{color:#9af4df;text-underline-offset:5px}header a,figure a{text-decoration:none}
+b{font-weight:750}i{color:#8fefdb;font-style:normal}section{padding:64px 0 48px}h1{font-size:clamp(38px,5vw,67px);line-height:1.19;letter-spacing:-.06em;margin:.28em 0}h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.05em;margin:0 0 16px}p,small{color:#bbc5da}small{font-size:14px}
+.hero,.gallery{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}.card{padding:22px;border:1px solid #35435d;background:#121d34;border-radius:20px}
+button{font:inherit;font-weight:700;color:inherit;border:0;background:transparent;cursor:pointer;padding:8px 13px;border-radius:10px}button:hover{filter:brightness(1.12)}[aria-pressed=true]{background:#293853;color:#99f6de}
+.tabs{justify-content:start;gap:3px;font-size:15px}textarea{width:100%;height:172px;margin:15px 0;padding:14px;background:#0b1327;color:white;border:1px solid #344465;border-radius:10px;font:15px/1.55 system-ui;resize:vertical;display:block}#copy{background:#90eed8;color:#0b192b;width:100%}
+figure{margin:0}img{width:100%;border-radius:12px;display:block;margin-bottom:13px;border:1px solid #344465}figcaption{font-size:20px;font-weight:bold}figure p{font-size:15px;margin-top:4px}.gallery{align-items:start;gap:20px}footer{border-top:1px solid #2b3347;border-bottom:0;flex-wrap:wrap;font-size:15px}.step{color:#90eed8;font-size:14px;letter-spacing:.12em;font-weight:700}
+@media(max-width:820px){.hero,.gallery{grid-template-columns:1fr;gap:18px}section{padding:30px 0}.card{padding:15px}.tabs{font-size:14px}button{padding:8px 10px}}
+</style>
+<main>
+<header><b><i>◒</i>　똑딱슬라이드</b><a href="https://github.com/ARTHONG1/ttok-slides">GitHub ↗</a></header>
+<section class="hero"><div><span class="step">TTOK SLIDES　/　AGENT SKILL</span><h1>수업 주제 한 줄로<br><i>움직이는 발표자료</i></h1>
+<p>피클이나 뮤즈에 첫 문장을 보내세요. 이어서 수업을 요청하면 학생이 직접 조작하는 모형과 퀴즈, 교사용 노트가 담긴 HTML을 만들 수 있어요.</p>
+<small>웹에서 바로 발표하고, 파일 하나로 보관하세요.</small></div>
+<div class="card"><div class="tabs"><button aria-pressed="true">1　피클</button><button aria-pressed="false">1　뮤즈</button><button aria-pressed="false">2　수업 요청</button></div>
+<textarea id="prompt" readonly aria-label="에이전트에 보낼 문장"></textarea><button id="copy">문장 복사하기</button></div></section>
+<div><span class="step">SHOWCASE</span><h2>발표자료를 직접 열어보세요</h2>
+<div class="gallery">
+<figure><a href="https://arthong1.github.io/ai-agent-vibecoding/"><img src="whale.jpg" alt="노을 속에서 고래가 뛰어오르는 3D 시연"><figcaption>AI 에이전트와 바이브코딩 ↗</figcaption></a><p>제작자의 원작 · 40장　<a href="https://arthong1.github.io/ai-agent-vibecoding/#30">고래 시연 보기</a></p></figure>
+<figure><a href="moon.html"><img src="moon.jpg" alt="달은 왜 매일 다른 모양으로 보일까요?"><figcaption>달은 왜 매일 다른 모양으로 보일까요? ↗</figcaption></a><p>스킬로 만든 과학 수업 · 9장　<a href="moon.html#5">달 움직이기</a>　<a href="moon.html" download>HTML 저장</a></p></figure>
+</div></div>
+<section><span class="step">SHARE</span><h2>내일도 발표하려면 HTML을 저장하세요.</h2><p>“24시간 공개 링크와 QR도 만들어 줘”라고 덧붙이세요. 외부 배포가 가능한 환경에서 공개 링크를 만들 수 있어요. 누구나 열 수 있으니 학생 이름과 사진은 제외하세요. 저장한 HTML은 만료되지 않아요.</p></section>
+<footer><a href="start.md" download>피클·뮤즈용 안내 파일</a><a href="https://github.com/ARTHONG1/ttok-slides/releases/latest/download/ttok-slides.zip">스킬 ZIP</a><a href="https://github.com/ARTHONG1/ttok-slides#readme">다른 에이전트 사용법 ↗</a></footer>
+</main>
+<script>
+const area=document.querySelector('textarea'),copy=document.querySelector('#copy'),tabs=[...document.querySelectorAll('.tabs button')];
+function show(i){
+ tabs.forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ area.value=i===2?'초등 6학년 과학 심화 수업으로 “달은 왜 매일 다른 모양으로 보일까요?”를 20분, 9장으로 만들어 줘. 달을 직접 움직이는 모형과 퀴즈 두 개, 교사용 발문을 넣어 줘. 첫 장 디자인 3가지를 먼저 보여 줘. 선택하면 오프라인 HTML로 완성해 줘.':(i?'뮤즈야':'피클아')+', 똑딱슬라이드 스킬을 설치해 줘. 설치 기능이 없으면 아래 가이드를 읽고 이 대화에서 사용해 줘. 준비되면 수업 주제를 물어봐 줘.\nhttps://arthong1.github.io/ttok-slides/start.md\nhttps://github.com/ARTHONG1/ttok-slides';
+ copy.textContent=i===2?'수업 요청 복사하기':'시작 문장 복사하기'
+}
+tabs.forEach((el,i)=>el.onclick=()=>show(i));show(0);
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);copy.textContent='복사했어요. 대화창에 붙여 넣으세요.'}catch{area.select();copy.textContent='선택한 문장을 복사하세요.'}}
+</script></html>
