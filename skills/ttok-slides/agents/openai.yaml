@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ttok Slides"
+  short_description: "Build interactive, offline HTML slide decks"
+  default_prompt: "Use $ttok-slides to create a ten-minute interactive lesson and give me the standalone HTML."

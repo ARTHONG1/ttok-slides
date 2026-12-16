@@ -1,0 +1,27 @@
+name: Check skill
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish_moon:
+        description: "Publish the public sample on here.now for 24 hours"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - if: github.event_name == 'workflow_dispatch' && inputs.publish_moon
+        working-directory: skills/ttok-slides
+        run: node scripts/publish.mjs assets/examples/moon.json --public-24h demo-qr.svg
